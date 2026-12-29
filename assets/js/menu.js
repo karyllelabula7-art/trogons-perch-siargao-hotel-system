@@ -512,7 +512,11 @@ function catalogWines(items) {
 }
 
 async function loadAdminMenuItems() {
-  const response = await fetch('../../../backend/api/public/menu-catalog.php', { cache: 'no-store' });
+  const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const endpoint = isLocalDevelopment
+    ? `http://${window.location.hostname}:8000/api/public/menu-catalog`
+    : '../../../backend/api/public/menu-catalog.php';
+  const response = await fetch(endpoint, { cache: 'no-store' });
   let result;
   try {
     result = await response.json();

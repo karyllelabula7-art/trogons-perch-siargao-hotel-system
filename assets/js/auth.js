@@ -5,6 +5,10 @@
 
 // ── Path to PHP API (relative to every auth page) ────────────
 const API_BASE = '../../../backend/api/auth/';
+const USE_LOCAL_PYTHON_API = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const AUTH_API_BASE = USE_LOCAL_PYTHON_API
+  ? `http://${window.location.hostname}:8000/api/auth/`
+  : API_BASE;
 
 function getBookingReturnPath() {
   const returnTo = sessionStorage.getItem('tp_booking_return_to');
@@ -212,8 +216,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const toastId = showAuthToast('progress', 'Creating your account…', 'Please wait while we securely set up your account.');
 
       try {
-        const response = await fetch(API_BASE + 'register.php', {
+        const response = await fetch(AUTH_API_BASE + (USE_LOCAL_PYTHON_API ? 'register' : 'register.php'), {
           method: 'POST',
+          credentials: 'include',
+          cache: 'no-store',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ first_name: firstName, last_name: lastName,
                                   email, phone, password, confirm_password: confirmPassword })
@@ -342,8 +348,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const toastId = showAuthToast('progress', 'Signing you in…', 'We are securely checking your account details.');
 
       try {
-        const response = await fetch(API_BASE + 'login.php', {
+        const response = await fetch(AUTH_API_BASE + (USE_LOCAL_PYTHON_API ? 'login' : 'login.php'), {
           method: 'POST',
+          credentials: 'include',
+          cache: 'no-store',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, remember })
         });

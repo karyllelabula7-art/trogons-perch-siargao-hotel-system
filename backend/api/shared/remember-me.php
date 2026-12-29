@@ -42,7 +42,7 @@ function api_revoke_remember_cookie(PDO $pdo): void
     api_clear_remember_cookie();
 }
 
-function api_issue_remember_cookie(PDO $pdo, int $userId): void
+function api_issue_remember_cookie(PDO $pdo, int $userId): string
 {
     api_revoke_remember_cookie($pdo);
     $pdo->exec('DELETE FROM remember_tokens WHERE expires_at <= UTC_TIMESTAMP()');
@@ -71,6 +71,8 @@ function api_issue_remember_cookie(PDO $pdo, int $userId): void
             'message' => 'The persistent sign-in could not be saved. Please try again.',
         ]);
     }
+
+    return $cookieValue;
 }
 
 function api_restore_remembered_session(): void

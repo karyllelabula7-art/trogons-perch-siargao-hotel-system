@@ -1,5 +1,8 @@
 (() => {
-  const endpoint = '../../../backend/api/public/accommodations.php';
+  const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const endpoint = isLocalDevelopment
+    ? 'http://localhost:8000/api/public/accommodations'
+    : '../../../backend/api/public/accommodations.php';
   const favoritesEndpoint = '../../../backend/api/customer/favorites.php';
   const list = document.getElementById('customer-accommodations');
   const state = document.getElementById('rooms-data-state');

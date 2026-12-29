@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Order Confirmation | Trogon's Perch</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/navbar.css?v=20261208b" />
+  <link rel="stylesheet" href="../../../assets/css/footer.css?v=20261123a" />
+  <link rel="stylesheet" href="../../../assets/css/order-confirmation.css?v=20261123a" />
+</head>
+<body>
+  <main class="food-order-confirmation">
+    <header class="food-order-confirmation__header">
+      <span class="section-eyebrow">Trogon's Perch · Food order</span>
+      <h1 id="food-order-title">Checking your payment…</h1>
+      <p id="food-order-message" role="status" aria-live="polite">We are waiting for the payment provider to verify your payment.</p>
+    </header>
+    <section class="food-order-confirmation__summary" aria-label="Order summary">
+      <p><strong>Order reference:</strong> <span id="food-order-reference">—</span></p>
+      <ul id="food-order-items"></ul>
+      <p>Food subtotal: <strong id="food-order-subtotal">—</strong></p>
+      <p>VAT: <strong id="food-order-vat">—</strong></p>
+      <p>Service charge: <strong id="food-order-service">—</strong></p>
+      <p>Delivery fee: <strong id="food-order-delivery-fee">—</strong></p>
+      <p>Payment method: <strong id="food-order-payment-method">—</strong></p>
+      <p id="food-order-delivery-address-row" hidden>Delivery address: <strong id="food-order-delivery-address"></strong></p>
+      <p id="food-order-reservation-row" hidden>Room booking: <strong id="food-order-reservation"></strong></p>
+      <p class="food-order-confirmation__total">Order total: <strong id="food-order-total">—</strong></p>
+      <p class="food-order-confirmation__status" id="food-order-status" role="status" aria-live="polite">Checking payment status…</p>
+    </section>
+    <nav class="food-order-confirmation__actions" aria-label="Next steps">
+      <a class="btn btn-primary" href="../../customer/reservations/reservations.html#customer-food-orders">View My Orders</a>
+      <a class="btn btn-outline" href="menu.html">Place Another Order</a>
+    </nav>
+    <div class="food-order-confirmation__links">
+      <a id="food-order-message-link" href="../../customer/messages/messages.html">Message the resort about this order</a>
+      <a href="../../../index.html">Back to Home</a>
+    </div>
+  </main>
+  <div data-site-footer="compact"></div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/menu-order-confirmation.js?v=20261204a-linked-orders"></script>
+  <script src="../../../assets/js/site-footer.js?v=20261125c"></script>
+</body>
+</html>

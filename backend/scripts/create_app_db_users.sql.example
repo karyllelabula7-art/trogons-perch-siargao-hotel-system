@@ -1,0 +1,23 @@
+-- Copy this template outside the repository, replace the password placeholders,
+-- and replace localhost with the exact database-client host required by deployment.
+-- Run as a database administrator. Do not commit the completed copy.
+
+CREATE USER 'trogons_perch_app'@'localhost'
+  IDENTIFIED BY 'REPLACE_WITH_A_RANDOM_APP_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE
+  ON `trogons_perch_db`.*
+  TO 'trogons_perch_app'@'localhost';
+
+CREATE USER 'trogons_perch_backup'@'localhost'
+  IDENTIFIED BY 'REPLACE_WITH_A_RANDOM_BACKUP_PASSWORD';
+GRANT SELECT, SHOW VIEW, TRIGGER
+  ON `trogons_perch_db`.*
+  TO 'trogons_perch_backup'@'localhost';
+
+-- Optional account for restoring into a dedicated, empty test database only.
+-- Change this schema name if the restore target is different.
+CREATE USER 'trogons_perch_restore'@'localhost'
+  IDENTIFIED BY 'REPLACE_WITH_A_RANDOM_RESTORE_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX, REFERENCES
+  ON `trogons_perch_restore`.*
+  TO 'trogons_perch_restore'@'localhost';

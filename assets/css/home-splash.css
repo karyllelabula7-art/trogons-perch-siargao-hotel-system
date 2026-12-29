@@ -1,0 +1,719 @@
+.home-splash[hidden] {
+  display: none !important;
+}
+
+.home-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding:
+    max(1.75rem, env(safe-area-inset-top))
+    max(2rem, env(safe-area-inset-right))
+    max(1.4rem, env(safe-area-inset-bottom))
+    max(2rem, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #fff;
+  background-color: #14281e;
+  background-image:
+    linear-gradient(90deg, rgba(13, 30, 21, 0.72) 0%, rgba(20, 40, 30, 0.47) 54%, rgba(20, 40, 30, 0.3) 100%),
+    linear-gradient(0deg, rgba(13, 30, 21, 0.72) 0%, transparent 46%, rgba(13, 30, 21, 0.28) 100%),
+    url("../images/background2.jpg");
+  background-size: cover;
+  background-position: center 54%;
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity 450ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-splash::before {
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  content: "";
+  pointer-events: none;
+}
+
+.home-splash.is-leaving {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.home-splash__brand,
+.home-splash__content,
+.home-splash__footer {
+  position: relative;
+  z-index: 1;
+}
+
+.home-splash__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+}
+
+.home-splash__brand img {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(201, 168, 76, 0.78);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+
+.home-splash__content {
+  align-self: center;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.home-splash__intro[hidden],
+.home-splash__email[hidden],
+.home-splash__email form[hidden],
+.home-splash__email-actions[hidden],
+.home-splash__email-link[hidden],
+.home-splash__verified-email[hidden] {
+  display: none !important;
+}
+
+.home-splash__email {
+  position: relative;
+  width: min(100%, 500px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 1rem;
+  color: #183728;
+  background: linear-gradient(145deg, rgba(255, 254, 250, 0.98), rgba(247, 245, 237, 0.97));
+  box-shadow: 0 24px 80px rgba(7, 20, 13, 0.34), 0 3px 12px rgba(7, 20, 13, 0.12);
+  text-align: left;
+  backdrop-filter: blur(18px);
+}
+
+.home-splash__email::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #aa8d45, #e2ca83 48%, #aa8d45);
+  content: "";
+}
+
+.home-splash__progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-splash__progress li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #7d857e;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+
+.home-splash__progress li.is-current,
+.home-splash__progress li.is-complete {
+  color: #234b36;
+}
+
+.home-splash__progress-number {
+  display: inline-grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border: 1px solid #d5d9d1;
+  border-radius: 50%;
+  color: #6f7a70;
+  background: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.home-splash__progress li.is-current .home-splash__progress-number,
+.home-splash__progress li.is-complete .home-splash__progress-number {
+  border-color: #244b36;
+  color: #fff;
+  background: #244b36;
+}
+
+.home-splash__email-kicker {
+  margin: 0 0 0.4rem;
+  color: #88723c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.home-splash__email h2 {
+  margin: 0;
+  color: #173626;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.home-splash__email-copy {
+  max-width: 29rem;
+  margin: 0.55rem 0 1.1rem;
+  color: #59665d;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.home-splash__email label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #294435;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.home-splash__email-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.7rem;
+}
+
+.home-splash__email input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbd4cb;
+  border-radius: 0.7rem;
+  color: #183728;
+  background: #fff;
+  font: 400 1rem/1.3 var(--font-sans);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.home-splash__email input::placeholder {
+  color: #8a938c;
+}
+
+.home-splash__email input:focus-visible {
+  border-color: #987b39;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.22);
+}
+
+.home-splash__email input[readonly] {
+  color: #516158;
+  background: #f0f3ef;
+}
+
+.home-splash__email input[name="code"] {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: 0.32em;
+}
+
+.home-splash__email .home-splash__enter {
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #244b36;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: #244b36;
+  font: 600 0.83rem/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+
+.home-splash__email .home-splash__enter:hover {
+  border-color: #173626;
+  background: #173626;
+}
+
+.home-splash__email .home-splash__enter:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+.home-splash__email .home-splash__enter:focus-visible,
+.home-splash__email-link:focus-visible,
+.home-splash__email-continue:focus-visible {
+  outline: 3px solid rgba(166, 135, 57, 0.52);
+  outline-offset: 3px;
+}
+
+.home-splash__email-status {
+  margin: 0.65rem 0 0;
+  color: #365b42;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.home-splash__email-status:empty {
+  display: none;
+}
+
+.home-splash__email-status.is-error {
+  color: #a2382a;
+}
+
+.home-splash__verified-email {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #d7e3d8;
+  border-radius: 0.65rem;
+  background: #f0f6f0;
+}
+
+.home-splash__verified-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #39734b;
+}
+
+.home-splash__verified-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.home-splash__verified-email > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.home-splash__verified-label {
+  color: #5d6e61;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.home-splash__verified-address {
+  overflow: hidden;
+  color: #203d2c;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-splash__email-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.home-splash__email-actions.is-single {
+  grid-template-columns: 1fr;
+}
+
+.home-splash__email-link,
+.home-splash__email-continue {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbd4cb;
+  border-radius: 0.55rem;
+  color: #244b36;
+  background: transparent;
+  font: 600 0.82rem/1.25 var(--font-sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.home-splash__email-link:hover {
+  border-color: #9eac9f;
+  background: #f0f3ef;
+}
+
+.home-splash__email-continue {
+  border-color: #244b36;
+  color: #fff;
+  background: #244b36;
+}
+
+.home-splash__email-continue:hover {
+  border-color: #173626;
+  background: #173626;
+}
+
+.home-splash__eyebrow {
+  margin: 0 0 1.1rem;
+  color: #e2c978;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.home-splash__content h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: clamp(3.75rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+.home-splash__content h1 em {
+  color: #e6d5a1;
+  font-weight: 400;
+}
+
+.home-splash__copy {
+  max-width: 39rem;
+  margin: 1.5rem auto 2rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.home-splash__enter {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(230, 213, 161, 0.9);
+  border-radius: 999px;
+  color: #183728;
+  background: #f7f3e8;
+  font: 600 0.875rem/1 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.home-splash__enter:hover {
+  background: #e8d9ad;
+  transform: translateY(-2px);
+}
+
+.home-splash__enter:focus-visible,
+.home-splash__skip:focus-visible {
+  outline: 2px solid #e6d5a1;
+  outline-offset: 4px;
+}
+
+.home-splash__enter svg {
+  width: 18px;
+  height: 18px;
+}
+
+.home-splash__account-prompt {
+  margin: 0.75rem 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.home-splash__register-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 0.2rem;
+  color: #f0dda0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.home-splash__register-link:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid #e6d5a1;
+  outline-offset: 2px;
+}
+
+.home-splash__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.72rem;
+  letter-spacing: 0.045em;
+}
+
+.home-splash__skip {
+  min-height: 44px;
+  padding: 0.5rem 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font: 600 0.78rem/1 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 220ms ease, text-shadow 220ms ease, transform 220ms ease;
+}
+
+.home-splash__skip:hover,
+.home-splash__skip:active,
+.home-splash__skip:focus-visible {
+  color: #7ee0a4;
+  text-shadow: 0 0 12px rgba(83, 207, 135, 0.55);
+}
+
+.home-splash__skip span {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+
+.home-splash__skip:hover span,
+.home-splash__skip:focus-visible span {
+  transform: translateX(5px);
+}
+
+.home-splash__skip:active {
+  transform: scale(0.96);
+}
+
+.home-splash__skip:active span {
+  animation: home-splash-skip-press 320ms ease;
+}
+
+.home-splash__skip:focus-visible {
+  outline-color: #7ee0a4;
+}
+
+@keyframes home-splash-skip-press {
+  0%,
+  100% {
+    transform: translateX(5px) scale(1);
+  }
+
+  45% {
+    transform: translateX(10px) scale(0.92);
+  }
+}
+
+body.home-splash-open {
+  overflow: hidden;
+}
+
+body.home-splash-pending {
+  background-color: #14281e;
+}
+
+body.home-splash-pending > :not(.home-splash) {
+  visibility: hidden;
+}
+
+@media (max-width: 700px) {
+  .home-splash {
+    grid-template-rows: auto auto auto;
+    align-content: space-between;
+    padding:
+      max(1.15rem, env(safe-area-inset-top))
+      max(1.15rem, env(safe-area-inset-right))
+      max(0.9rem, env(safe-area-inset-bottom))
+      max(1.15rem, env(safe-area-inset-left));
+    background-image:
+      linear-gradient(0deg, rgba(13, 30, 21, 0.78) 0%, rgba(20, 40, 30, 0.55) 58%, rgba(13, 30, 21, 0.42) 100%),
+      url("../images/background2.jpg");
+    background-position: 58% center;
+  }
+
+  .home-splash::before {
+    inset: 0.55rem;
+  }
+
+  .home-splash__brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .home-splash__content {
+    width: min(100%, 590px);
+    padding: 1.2rem 0;
+  }
+
+  .home-splash__email {
+    padding: clamp(1.1rem, 4vw, 1.6rem);
+  }
+
+  .home-splash__email h2 {
+    font-size: clamp(1.8rem, 7vw, 2.35rem);
+  }
+
+  .home-splash__footer {
+    font-size: 0.66rem;
+    letter-spacing: 0.015em;
+  }
+
+  .home-splash__content h1 {
+    font-size: clamp(3.3rem, 13vw, 5rem);
+  }
+
+  .home-splash__copy {
+    max-width: 31rem;
+    margin: 1.25rem auto 1.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-splash {
+    padding:
+      max(0.9rem, env(safe-area-inset-top))
+      max(0.9rem, env(safe-area-inset-right))
+      max(0.7rem, env(safe-area-inset-bottom))
+      max(0.9rem, env(safe-area-inset-left));
+  }
+
+  .home-splash::before {
+    inset: 0.4rem;
+  }
+
+  .home-splash__brand {
+    gap: 0.55rem;
+    font-size: 1rem;
+  }
+
+  .home-splash__brand img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .home-splash__content {
+    padding: 0.9rem 0;
+  }
+
+  .home-splash__email {
+    border-radius: 0.85rem;
+  }
+
+  .home-splash__progress {
+    margin-bottom: 0.9rem;
+  }
+
+  .home-splash__progress li {
+    gap: 0.4rem;
+    font-size: 0.7rem;
+  }
+
+  .home-splash__email-copy {
+    margin: 0.45rem 0 0.85rem;
+    font-size: 0.83rem;
+  }
+
+  .home-splash__email-row,
+  .home-splash__email-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .home-splash__email .home-splash__enter,
+  .home-splash__email-link,
+  .home-splash__email-continue {
+    width: 100%;
+  }
+
+  .home-splash__verified-email {
+    padding: 0.6rem 0.7rem;
+  }
+
+  .home-splash__footer {
+    gap: 0.55rem;
+    align-items: flex-end;
+    font-size: 0.6rem;
+  }
+
+  .home-splash__footer > span {
+    min-width: 0;
+  }
+
+  .home-splash__skip {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .home-splash {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .home-splash__brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-splash__content {
+    padding: 0.7rem 0;
+  }
+
+  .home-splash__email {
+    padding: 1.15rem 1.5rem;
+  }
+
+  .home-splash__progress {
+    margin-bottom: 0.9rem;
+  }
+
+  .home-splash__email-copy {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .home-splash__content h1 {
+    font-size: clamp(2.5rem, 10vh, 4rem);
+  }
+
+  .home-splash__eyebrow,
+  .home-splash__copy {
+    margin-bottom: 0.75rem;
+  }
+
+  .home-splash__copy {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-splash,
+  .home-splash__enter,
+  .home-splash__skip,
+  .home-splash__email input,
+  .home-splash__email-link,
+  .home-splash__email-continue {
+    transition: none;
+  }
+
+  .home-splash__skip span {
+    transition: none;
+  }
+
+  .home-splash__skip:active span {
+    animation: none;
+  }
+}

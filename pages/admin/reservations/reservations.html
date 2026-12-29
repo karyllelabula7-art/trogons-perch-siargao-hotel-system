@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and review reservations stored in the Trogon's Perch database.">
+  <title>Reservations | Trogon's Perch Admin</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <style>
+    .res-filter-bar { display:flex; gap:10px; padding:16px 36px 0; align-items:center; }
+    .res-filter-bar input,.res-filter-dropdown__trigger { min-height:44px; border:1px solid #e0dcd5; border-radius:8px; padding:0 12px; background:#fff; color:#1a2a20; }
+    .res-filter-bar input { flex:1; min-width:200px; }
+    .res-filter-dropdown { position:relative; flex:0 1 190px; min-width:0; }
+    #reservation-channel-filter { flex-basis:220px; }
+    .res-filter-dropdown__trigger { display:flex; width:100%; min-width:0; align-items:center; justify-content:space-between; gap:10px; text-align:left; font:inherit; cursor:pointer; }
+    .res-filter-dropdown__current { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .res-filter-dropdown__chevron { flex:none; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); }
+    .res-filter-dropdown__options { position:fixed; z-index:1200; top:0; left:0; display:grid; gap:2px; max-height:min(320px,42dvh); overflow-y:auto; overscroll-behavior:contain; padding:5px; border:1px solid #d9ded8; border-radius:10px; background:#fff; box-shadow:0 12px 30px #10201526; }
+    .res-filter-dropdown__option { width:100%; min-height:40px; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:#1a2a20; font:inherit; text-align:left; cursor:pointer; }
+    .res-filter-dropdown__option[aria-selected="true"] { background:#edf4ee; color:#244d35; font-weight:600; }
+    .res-filter-dropdown__option:hover { background:#f3f5f2; }
+    .res-filter-dropdown__option:focus-visible,.res-filter-dropdown__trigger:focus-visible { outline:3px solid #5b8f70; outline-offset:2px; }
+    .res-chips { display:flex; flex-wrap:nowrap; gap:7px; padding:14px 36px 0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#aab8ad transparent; }
+    .res-chips::-webkit-scrollbar { height:6px; }
+    .res-chips::-webkit-scrollbar-track { background:#f0f3ef; border-radius:999px; }
+    .res-chips::-webkit-scrollbar-thumb { background:#aab8ad; border-radius:999px; }
+    .res-chips:focus-visible { outline:2px solid #c8a96e; outline-offset:3px; }
+    .res-chip { flex:0 0 auto; white-space:nowrap; padding:7px 12px; border:1px solid #e0dcd5; border-radius:18px; background:#fff; color:#526258; cursor:pointer; }
+    .res-chip.active { border-color:#1b3a2a; background:#1b3a2a; color:#fff; }
+    .res-table-panel { margin:14px 36px 48px; background:#fff; border:1px solid #e8e4dc; border-radius:14px; overflow:hidden; }
+    .res-table { width:100%; border-collapse:collapse; }
+    .res-table th,.res-table td { padding:12px 14px; border-bottom:1px solid #f0ede8; text-align:left; font-size:0.875rem; vertical-align:top; }
+    .res-table th { background:#faf9f5; color:#6b7a6f; font-size:0.75rem; text-transform:uppercase; letter-spacing:.08em; }
+    .res-table td small { display:block; margin-top:3px; color:#86918a; }
+    .res-row-actions { display:flex; flex-wrap:nowrap; gap:6px; width:max-content; min-width:max-content; }
+    .res-row-actions .admin-button { flex:0 0 auto; white-space:nowrap; }
+    .res-row-actions .res-cancel-button { border-color:#c77a72; color:#8d332b; }
+    .res-pagination { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 18px; color:#6b7a6f; font-size:0.8125rem; }
+    .pag-btns { display:flex; gap:6px; align-items:center; }
+    .pag-btn { padding:6px 10px; border:1px solid #e0dcd5; border-radius:7px; background:#fff; color:#1a2a20; font-size:0.8125rem; cursor:pointer; }
+    .pag-btn:disabled { opacity:.45; cursor:default; }
+    .data-state { min-height:18px; margin:14px 36px 0; color:#6b7a6f; font-size:12px; }
+    .data-state.is-error { color:#9a2020; }
+    .data-empty { padding:24px!important; color:#86918a!important; text-align:center!important; }
+    .fd-dialog { position:fixed; inset:0; box-sizing:border-box; width:min(760px,calc(100vw - 24px)); max-width:calc(100vw - 24px); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); margin:auto; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0; border:0; border-radius:16px; color:#1a2a20; box-shadow:0 24px 80px #10201540; }
+    .fd-dialog::backdrop { background:#10201580; backdrop-filter:blur(3px); }
+    .fd-dialog__header,.fd-dialog__footer { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; }
+    .fd-dialog__header { position:sticky; top:0; z-index:1; border-bottom:1px solid #eeeae2; background:#fff; }
+    .fd-dialog__header h2 { margin:0; font-size:1.2rem; }
+    .fd-dialog__close { border:0; background:transparent; color:#526258; font-size:1.5rem; cursor:pointer; }
+    .fd-dialog__intro { margin:16px 24px 0; color:#6b7a6f; font-size:.875rem; line-height:1.5; }
+    .fd-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:18px 24px; }
+    .fd-form-grid label { display:grid; gap:6px; color:#526258; font-size:.8125rem; font-weight:600; }
+    .fd-form-grid input,.fd-form-grid select,.fd-form-grid textarea { width:100%; min-height:42px; border:1px solid #e0dcd5; border-radius:8px; padding:9px 11px; background:#fff; color:#1a2a20; font:inherit; }
+    .fd-form-grid textarea { min-height:82px; resize:vertical; }
+    .fd-form-grid .fd-wide { grid-column:1/-1; }
+    .fd-checks { display:grid; gap:12px; padding:0 24px 18px; }
+    .fd-checks label { display:flex; align-items:flex-start; gap:9px; color:#526258; font-size:.8125rem; line-height:1.45; }
+    .fd-checks input { margin-top:3px; accent-color:#1b3a2a; }
+    .fd-availability { min-height:18px; margin:0 24px 10px; color:#6b7a6f; font-size:.8125rem; }
+    .fd-availability.is-error { color:#9a2020; }
+    .fd-dialog__footer { position:sticky; bottom:0; justify-content:flex-end; border-top:1px solid #eeeae2; background:#fff; }
+    .fd-dialog__footer .admin-button { min-height:42px; }
+    @media(max-width:992px) { .res-filter-bar,.res-chips { padding-left:16px; padding-right:16px; } .res-table-panel { margin:14px 16px 32px; } .data-state { margin:14px 16px 0; } }
+    @media(max-width:640px) { .res-filter-bar { flex-direction:column; align-items:stretch; } .res-filter-bar input { width:100%; min-width:0; } .res-filter-dropdown { width:100%; flex:0 0 auto; } #reservation-channel-filter { flex:0 0 auto; } .res-pagination { align-items:flex-start; flex-direction:column; } .fd-form-grid { grid-template-columns:1fr; padding:16px; } .fd-form-grid .fd-wide { grid-column:auto; } .fd-dialog__header,.fd-dialog__footer { padding:16px; } .fd-dialog__intro,.fd-availability { margin-left:16px; margin-right:16px; } .fd-checks { padding-left:16px; padding-right:16px; } }
+  </style>
+</head>
+<body class="admin-app">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="reservations"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Reservations</h1>
+          <p>Add reservations, approve requests, or manage, edit, and cancel records while keeping their payment history.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="admin-button button-primary" id="new-front-desk-booking" type="button">Add reservation</button>
+          <span id="admin-heading-user" class="heading-user"></span>
+        </div>
+      </header>
+
+      <div class="res-filter-bar">
+        <input type="search" id="reservation-search" placeholder="Search reference, guest, email, or accommodation" aria-label="Search reservations">
+        <div class="res-filter-dropdown" id="reservation-channel-filter">
+          <span class="admin-sr-only" id="reservation-channel-label">Filter by booking source</span>
+          <select id="reservation-channel" class="admin-sr-only" tabindex="-1" aria-hidden="true" hidden>
+            <option value="">All booking sources</option>
+            <option value="online">Online</option>
+            <option value="front_desk">Front desk (walk-in / phone)</option>
+          </select>
+          <button class="res-filter-dropdown__trigger" id="reservation-channel-trigger" type="button" aria-labelledby="reservation-channel-label reservation-channel-current" aria-haspopup="listbox" aria-expanded="false" aria-controls="reservation-channel-options">
+            <span class="res-filter-dropdown__current" id="reservation-channel-current">All booking sources</span>
+            <span class="res-filter-dropdown__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="res-filter-dropdown__options" id="reservation-channel-options" role="listbox" aria-label="Booking source" hidden></div>
+        </div>
+        <div class="res-filter-dropdown" id="reservation-status-filter">
+          <span class="admin-sr-only" id="reservation-status-label">Filter by status</span>
+          <select id="reservation-status" class="admin-sr-only" tabindex="-1" aria-hidden="true" hidden>
+            <option value="">All statuses</option>
+            <option value="pending_payment">Pending payment</option>
+            <option value="pending_confirmation">Awaiting admin approval</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="checked_in">Checked in</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="expired">Expired</option>
+          </select>
+          <button class="res-filter-dropdown__trigger" id="reservation-status-trigger" type="button" aria-labelledby="reservation-status-label reservation-status-current" aria-haspopup="listbox" aria-expanded="false" aria-controls="reservation-status-options">
+            <span class="res-filter-dropdown__current" id="reservation-status-current">All statuses</span>
+            <span class="res-filter-dropdown__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="res-filter-dropdown__options" id="reservation-status-options" role="listbox" aria-label="Reservation status" hidden></div>
+        </div>
+      </div>
+      <nav class="res-chips" id="reservation-status-counts" aria-label="Reservation counts; scroll horizontally to see every status" tabindex="0"></nav>
+      <p class="data-state admin-page-state" id="admin-reservations-state" role="status" aria-live="polite">Loading reservations…</p>
+
+      <section class="res-table-panel" aria-label="Reservation records">
+        <div class="admin-table-wrap">
+          <table class="res-table admin-table--wide">
+            <caption class="admin-sr-only">Reservation references, booking source, guest details, stay dates, status, and payment totals</caption>
+            <thead>
+              <tr><th scope="col">Reference</th><th scope="col">Source</th><th scope="col">Guest / Contact</th><th scope="col">Accommodation / Unit</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Nights</th><th scope="col">Guests</th><th scope="col">Status</th><th scope="col">Total</th><th scope="col">Paid</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody id="admin-reservations-rows">
+              <tr><td class="data-empty" colspan="12">Loading reservations…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="res-pagination" id="admin-reservations-pagination"></div>
+      </section>
+    </main>
+  </div>
+  <dialog class="fd-dialog" id="front-desk-reservation-dialog" aria-labelledby="front-desk-dialog-title">
+    <div class="fd-dialog__header">
+      <h2 id="front-desk-dialog-title">New front-desk reservation</h2>
+      <button class="fd-dialog__close" id="front-desk-dialog-close" type="button" aria-label="Close booking form">×</button>
+    </div>
+    <p class="fd-dialog__intro">Staff-entered bookings (walk-in, phone, or in person) reserve an actual room and are confirmed immediately. Availability and the final total are checked again when saved.</p>
+    <form id="front-desk-reservation-form">
+      <div class="fd-form-grid">
+        <label>First name
+          <input id="fd-first-name" name="guest_first_name" autocomplete="given-name" maxlength="80" required>
+        </label>
+        <label>Last name
+          <input id="fd-last-name" name="guest_last_name" autocomplete="family-name" maxlength="80" required>
+        </label>
+        <label>Email
+          <input id="fd-email" name="guest_email" type="email" autocomplete="email" maxlength="180" required>
+        </label>
+        <label>Phone (optional)
+          <input id="fd-phone" name="guest_phone" type="tel" autocomplete="tel" maxlength="30">
+        </label>
+        <label>Country
+          <input id="fd-country" name="guest_country" value="Philippines" maxlength="80" required>
+        </label>
+        <label>Accommodation
+          <select id="fd-accommodation" name="accommodation_type_id" required disabled>
+            <option value="">Choose dates to load availability</option>
+          </select>
+        </label>
+        <label>Check-in date
+          <input id="fd-check-in" name="check_in" type="date" required>
+        </label>
+        <label>Check-out date
+          <input id="fd-check-out" name="check_out" type="date" required>
+        </label>
+        <label>Adults
+          <input id="fd-adults" name="adults" type="number" min="1" max="30" value="1" required>
+        </label>
+        <label>Children
+          <input id="fd-children" name="children" type="number" min="0" max="30" value="0" required>
+        </label>
+        <label>Arrival time
+          <input id="fd-check-in-time" name="check_in_time" type="time" value="14:00" required>
+        </label>
+        <label>Departure time
+          <input id="fd-check-out-time" name="check_out_time" type="time" value="11:00" required>
+        </label>
+        <label class="fd-wide">Special requests (optional)
+          <textarea id="fd-special-requests" name="special_requests" maxlength="2000"></textarea>
+        </label>
+        <label class="fd-wide" id="fd-payment-reference-wrap" hidden>Cash receipt / reference (optional)
+          <input id="fd-payment-reference" name="payment_reference" maxlength="160">
+        </label>
+      </div>
+      <div class="fd-checks">
+        <label><input id="fd-airport-transfer" name="airport_transfer" type="checkbox"> Add airport transfer (fee is calculated by the server).</label>
+        <label><input id="fd-payment-collected" name="payment_collected" type="checkbox"> Full cash payment has already been collected. If unchecked, the reservation is confirmed with the balance due at the property.</label>
+        <label><input id="fd-terms-accepted" name="terms_accepted" type="checkbox" required> I confirm the guest has accepted the booking and cancellation terms.</label>
+      </div>
+      <p class="fd-availability" id="front-desk-availability-state" role="status" aria-live="polite"></p>
+      <div class="fd-dialog__footer">
+        <button class="admin-button" id="front-desk-dialog-cancel" type="button">Cancel</button>
+        <button class="admin-button button-primary" id="front-desk-booking-submit" type="submit">Confirm reservation</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-reservations-data.js?v=20261202j"></script>
+</body>
+</html>

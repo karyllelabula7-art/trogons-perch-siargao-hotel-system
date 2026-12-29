@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View reservations linked to your Trogon's Perch account.">
+  <title>My Reservations | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/dashboard.css?v=20261202d">
+</head>
+<body class="customer-app customer-reservations-page">
+  <div class="customer-shell">
+    <aside class="customer-sidebar" id="customer-sidebar" data-current="reservations"></aside>
+    <main class="customer-main">
+      <div class="customer-page">
+        <header class="customer-page-heading">
+          <div>
+            <h1>My Reservations &amp; Orders</h1>
+            <p>Track room bookings and food orders linked to this account.</p>
+          </div>
+          <a class="customer-button is-primary" href="../../public/accommodations/accommodations.html">Explore Accommodations</a>
+        </header>
+
+        <section class="customer-panel" id="customer-food-orders" style="padding:18px;margin-top:24px">
+          <div class="panel-heading">
+            <h2>My Food Orders</h2>
+          </div>
+          <p class="food-order-progress-help">
+            Food orders placed with this account appear here. Status refreshes automatically; online payments are verified automatically, then resort staff confirms and updates preparation.
+          </p>
+          <nav class="reservation-tabs food-order-tabs" aria-label="Food order status">
+            <a class="is-active" href="#all-food-orders" data-food-order-filter="all" aria-current="page">All <b id="food-order-count-all">—</b></a>
+            <a href="#in-progress-food-orders" data-food-order-filter="in_progress">In progress <b id="food-order-count-in-progress">—</b></a>
+            <a href="#completed-food-orders" data-food-order-filter="completed">Completed <b id="food-order-count-completed">—</b></a>
+            <a href="#cancelled-food-orders" data-food-order-filter="cancelled">Cancelled <b id="food-order-count-cancelled">—</b></a>
+          </nav>
+          <p id="customer-food-orders-state" class="data-state" role="status" aria-live="polite">Loading food orders…</p>
+          <div class="admin-table-wrap">
+            <table class="admin-table customer-food-orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">Reference / Date</th>
+                  <th scope="col">Items</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Order progress</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="customer-food-orders-list">
+                <tr><td colspan="5" class="data-empty">Loading food orders…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="customer-panel customer-reservations-panel" aria-labelledby="room-reservations-heading">
+          <div class="panel-heading">
+            <h2 id="room-reservations-heading">Room Reservations</h2>
+          </div>
+          <p class="food-order-progress-help">These filters and counts apply to room bookings only. Progress updates automatically as staff confirms your booking, records check-in, and completes your stay.</p>
+          <nav class="reservation-tabs" aria-label="Room reservation status">
+            <a class="is-active" href="#upcoming" data-reservation-filter="upcoming" aria-current="page">Upcoming <b id="count-upcoming">—</b></a>
+            <a href="#completed" data-reservation-filter="completed">Completed <b id="count-completed">—</b></a>
+            <a href="#cancelled" data-reservation-filter="cancelled">Cancelled <b id="count-cancelled">—</b></a>
+            <a href="#all" data-reservation-filter="">All <b id="count-all">—</b></a>
+          </nav>
+
+          <p id="customer-reservations-state" class="data-state" role="status" aria-live="polite">Loading reservations…</p>
+          <div class="reservation-list" id="customer-reservations-list" aria-live="polite"></div>
+          <div class="reservation-pagination" id="customer-reservations-pagination"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/customer-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/customer-reservations-data.js?v=20261202c"></script>
+</body>
+</html>

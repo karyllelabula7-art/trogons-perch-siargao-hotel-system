@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore room details, current rates, and date-specific availability at Trogon's Perch Siargao." />
+  <title>Accommodation Details — Trogon's Perch | Siargao Island</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/navbar.css?v=20261208b" />
+  <link rel="stylesheet" href="../../../assets/css/nav-user.css?v=20261202b" />
+  <link rel="stylesheet" href="../../../assets/css/accommodations.css" />
+  <link rel="stylesheet" href="../../../assets/css/home.css" />
+  <link rel="stylesheet" href="../../../assets/css/footer.css?v=20261123a" />
+  <style>
+    .details-page-pad {
+      padding: calc(var(--navbar-height) + 3rem) 0 5rem;
+      background-color: var(--color-beige);
+    }
+    .btn-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-forest);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: transform 0.2s ease;
+    }
+    .btn-back-link:hover {
+      transform: translateX(-4px);
+      color: var(--color-gold);
+    }
+    .details-gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+    .details-gallery__main {
+      height: 440px;
+      position: relative;
+      overflow: hidden;
+    }
+    .details-gallery__main img,
+    .details-gallery__sub img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .details-gallery__main:hover img,
+    .details-gallery__sub:hover img {
+      transform: scale(1.04);
+    }
+    .details-gallery__side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .details-gallery__sub {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+    .details-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .details-layout-grid > div {
+      min-width: 0;
+    }
+    .amenities-feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .amenity-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--color-white);
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 40, 28, 0.08);
+      font-size: 0.875rem;
+      color: var(--color-forest-dark);
+      font-weight: 500;
+    }
+    .amenity-feature-item svg {
+      color: var(--color-gold);
+      flex-shrink: 0;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    .spec-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(22, 40, 28, 0.08);
+      font-size: 0.875rem;
+    }
+    .spec-table td:first-child {
+      font-weight: 600;
+      color: var(--color-forest);
+      width: 35%;
+    }
+    .booking-widget-card {
+      position: sticky;
+      top: calc(var(--navbar-height) + 2rem);
+      background: var(--color-white);
+      border-radius: 1.25rem;
+      padding: 2.25rem;
+      border: 1px solid rgba(22, 40, 28, 0.1);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+    }
+    .availability-form {
+      display: grid;
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+    .availability-form label {
+      display: grid;
+      gap: 0.35rem;
+      color: var(--color-forest-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .availability-form input,
+    .availability-form select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid rgba(22, 40, 28, 0.2);
+      border-radius: 8px;
+      background: var(--color-white);
+      color: var(--color-forest-dark);
+    }
+    .availability-form__dates,
+    .availability-form__guests {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 400px) {
+      .availability-form__dates,
+      .availability-form__guests {
+        grid-template-columns: 1fr;
+      }
+    }
+    #room-availability-message {
+      min-height: 1.4rem;
+      margin: 0.75rem 0;
+      color: var(--color-forest);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    #room-availability-message.is-error {
+      color: #a32727;
+    }
+    #room-booking-link[aria-disabled="true"] {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    @media (max-width: 1024px) {
+      .details-gallery { grid-template-columns: 1fr; }
+      .details-gallery__side { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+      .details-layout-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .booking-widget-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar is-transparent" data-transparent="true">
+    <div class="navbar-inner">
+      <a href="../../../index.html" class="navbar-brand">
+        <img src="../../../assets/images/logo.png" alt="Trogon's Perch Logo" class="navbar-brand__logo-img" />
+        <span class="navbar-brand__name">Trogon's Perch</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="../../../index.html" class="nav-link">Home</a></li>
+        <li><a href="../accommodations/accommodations.html" class="nav-link is-active">Accommodations</a></li>
+        <li><a href="../experiences/experiences.html" class="nav-link">Experiences</a></li>
+        <li><a href="../gallery/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="../menu/menu.html" class="nav-link">Menu</a></li>
+        <li><a href="../about/about.html" class="nav-link">About</a></li>
+        <li><a href="../contact/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="../../auth/login/login.html" class="btn-nav-login">Sign In</a>
+        <a href="../booking/step-1-dates.html" class="btn-nav-book">Book Stay</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Details Container -->
+  <main class="details-page-pad" id="room-details-main" style="visibility: hidden;">
+    <div class="container">
+      
+      <!-- Back Navigation -->
+      <a href="../accommodations/accommodations.html" class="btn-back-link">
+        &larr; Back to Accommodations
+      </a>
+
+      <!-- Header Title & Specs -->
+      <div style="margin-bottom: 2rem;">
+        <span class="section-eyebrow">&bull; PRIVATE OCEANFRONT VILLA</span>
+        <h1 class="section-title" style="font-size: 2.75rem; margin-bottom: 0.75rem;">
+          Beachfront <em>Villa</em>
+        </h1>
+        <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--color-text-muted);">
+          <span style="color: var(--color-forest); font-weight: 600; font-size: 1.1rem;">₱14,500 <span style="font-weight: 400; font-size: 0.85rem; color: var(--color-text-muted);">/ night</span></span>
+          <span>&bull; Max 4 Guests</span>
+          <span>&bull; 2 King Beds</span>
+          <span>&bull; 130 m&sup2;</span>
+          <span>&bull; Oceanfront Infinity Pool</span>
+        </div>
+      </div>
+
+      <!-- Photo Gallery Showcase -->
+      <div class="details-gallery">
+        <div class="details-gallery__main">
+          <img src="../../../assets/images/r2.jpg" alt="Beachfront Villa Master Bedroom View" />
+        </div>
+        <div class="details-gallery__side">
+          <div class="details-gallery__sub">
+            <img src="../../../assets/images/r1.jpg" alt="Treetop Canopy Suite Lounge" />
+          </div>
+          <div class="details-gallery__sub">
+            <img src="../../../assets/images/t3.jpg" alt="Forest Hideaway Deck & Pool" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Grid: Details vs Booking Widget -->
+      <div class="details-layout-grid">
+        <!-- Left Column: Room Overview & Specs -->
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--color-forest-dark); margin-bottom: 1rem;">
+            Sanctuary Overview
+          </h2>
+          <p style="color: var(--color-text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Perched directly along Pacifico's tranquil coast, the Beachfront Villa offers unhindered views of Siargao's Pacific sunrise waves. Built with sustainable tropical teak, soaring woven ceilings, and glass accordion doors that open seamlessly onto a private teak deck, plunge pool, and rainforest garden bath.
+          </p>
+
+          <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-forest-dark); margin-top: 2.5rem; margin-bottom: 1rem;">
+            Included Amenities &amp; Services
+          </h3>
+          <div class="amenities-feature-grid">
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Private Ocean Plunge Pool
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Open-Air Rainforest Shower
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Starlink High-Speed Wi-Fi
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              24/7 Dedicated Butler Service
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Daily Gourmet Deck Breakfast
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Organic Cacao &amp; Espresso Bar
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Private Sun Lounge Deck
+            </div>
+            <div class="amenity-feature-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Air-Conditioned Master Bedroom
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-forest-dark); margin-top: 2.5rem; margin-bottom: 1rem;">
+            Villa Specifications
+          </h3>
+          <table class="spec-table">
+            <tr>
+              <td>Total Floor Space</td>
+              <td>130 m&sup2; (Indoor + Outdoor Living Deck)</td>
+            </tr>
+            <tr>
+              <td>Max Guest Capacity</td>
+              <td>4 Adults (Up to 2 Children under 12)</td>
+            </tr>
+            <tr>
+              <td>Bedding Configuration</td>
+              <td>2 Custom King Beds with Organic Linen</td>
+            </tr>
+            <tr>
+              <td>View Type</td>
+              <td>Unobstructed 180&deg; Pacific Ocean Horizon</td>
+            </tr>
+            <tr>
+              <td>Check-in / Check-out</td>
+              <td>Check-in: 2:00 PM &nbsp;|&nbsp; Check-out: 12:00 PM</td>
+            </tr>
+            <tr>
+              <td>Cancellation Policy</td>
+              <td>Full refund up to 7 days prior to arrival date</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Right Column: Sticky Booking Widget -->
+        <div>
+          <div class="booking-widget-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem;">
+              <div>
+                <span style="font-family: var(--font-serif); font-size: 1.85rem; font-weight: 600; color: var(--color-forest);">₱14,500</span>
+                <span style="font-size: 0.85rem; color: var(--color-text-muted);">/ night</span>
+              </div>
+              <span style="font-size: 0.8125rem; color: var(--color-copper); font-weight: 600;">★ 5.0 (48 Reviews)</span>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
+              Reserve your sanctuary stay directly to enjoy complimentary airport transfers and daily artisanal breakfast.
+            </p>
+
+            <a href="../booking/step-1-dates.html" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center; text-align: center; border-radius: 50px; font-weight: 600;">
+              Proceed to Booking &rarr;
+            </a>
+
+            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(22, 40, 28, 0.08); text-align: center; font-size: 0.78125rem; color: var(--color-text-muted);">
+              🔒 Best Rate Guarantee &middot; Instant Confirmation
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Complete Site Footer -->
+  <div data-site-footer="full"></div>
+
+  <script src="../../../assets/js/global.js?v=20261207a"></script>
+  <script src="../../../assets/js/accommodation-details.js?v=20261202b"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../../../assets/js/animations.js?v=20261122d"></script>
+  <script src="../../../assets/js/site-footer.js?v=20261125c"></script>
+</body>
+</html>
+

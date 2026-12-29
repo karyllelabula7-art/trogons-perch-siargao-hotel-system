@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage published property photographs shown in the public Trogon's Perch gallery.">
+  <title>Gallery Management | Trogon's Perch Admin</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="gallery"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Gallery Management</h1>
+          <p>Publish existing JPG, PNG, or WebP files from <code>assets/images</code>. Use a clear title and alt text for guests.</p>
+        </div>
+      </header>
+      <section class="admin-panel admin-page-section" aria-labelledby="gallery-form-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="gallery-form-heading">Add a gallery image</h2></div>
+        <form id="gallery-form">
+          <input type="hidden" name="id">
+          <div class="admin-form-grid">
+            <label class="admin-field">Title
+              <input name="title" maxlength="120" required>
+            </label>
+            <label class="admin-field">Category
+              <input name="category" maxlength="40" placeholder="Property, Rooms, Nature…" required>
+            </label>
+            <label class="admin-field">Image filename
+              <input name="image_file" maxlength="120" placeholder="e.g. t1.jpg" required>
+            </label>
+            <label class="admin-field">Display order
+              <input name="sort_order" type="number" min="0" step="1" value="0" required>
+            </label>
+            <label class="admin-field admin-field--full">Image description (alt text)
+              <input name="alt_text" maxlength="255" required>
+            </label>
+            <div class="admin-field">
+              <span>Visibility</span>
+              <div class="admin-contained-select" data-admin-contained-select data-label="Gallery image visibility">
+                <select name="is_published"><option value="true">Published</option><option value="false">Hidden</option></select>
+              </div>
+            </div>
+          </div>
+          <div class="panel-heading admin-form-actions">
+            <div>
+              <button class="admin-button button-primary" type="submit">Save image</button>
+              <button class="admin-button button-outline" id="gallery-cancel" type="button" hidden>Cancel edit</button>
+            </div>
+            <span id="gallery-form-state" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+      <p class="admin-page-state" id="gallery-state" role="status" aria-live="polite">Loading saved gallery images…</p>
+      <section class="admin-panel admin-page-section admin-page-section--last" aria-label="Saved gallery images">
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--wide">
+            <caption class="admin-sr-only">Saved gallery images and public visibility</caption>
+            <thead><tr><th scope="col">Preview</th><th scope="col">Title / alt text</th><th scope="col">Category</th><th scope="col">Visibility</th><th scope="col">Order</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="gallery-list"><tr><td class="data-empty" colspan="6">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-contained-dropdowns.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-gallery-data.js?v=20261203c"></script>
+</body>
+</html>

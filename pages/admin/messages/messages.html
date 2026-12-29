@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reply to guest questions about bookings and food orders, and review public inquiries.">
+  <title>Guest Messages | Trogon's Perch Admin</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app admin-messages-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="messages"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Guest Messages</h1>
+          <p>Reply to customer questions linked to a booking or food order.</p>
+        </div>
+        <div class="heading-actions"><span class="heading-user"></span></div>
+      </header>
+
+      <section class="admin-panel transaction-messages-panel" aria-labelledby="transaction-messages-heading">
+        <div class="transaction-messages-heading">
+          <div>
+            <h2 id="transaction-messages-heading">Transaction conversations</h2>
+            <p>New guest messages appear automatically. Replies are visible in the customer's Messages page.</p>
+          </div>
+        </div>
+        <div class="admin-message-layout" data-transaction-messages data-role="admin"
+             data-endpoint="../../../backend/api/admin/messages.php">
+          <aside class="admin-thread-list" aria-label="Guest transaction conversations">
+            <label for="admin-message-search">Search conversations</label>
+            <input id="admin-message-search" type="search" data-thread-search
+                   placeholder="Guest, reference, or message">
+            <p class="message-list-state" data-thread-state role="status" aria-live="polite"></p>
+            <div data-thread-list></div>
+          </aside>
+          <section class="admin-chat-panel" aria-label="Selected guest conversation">
+            <header class="admin-chat-header" data-thread-header>
+              <strong>Select a guest conversation</strong>
+            </header>
+            <div class="admin-chat-messages" data-thread-messages aria-live="polite"></div>
+            <p class="message-compose-state" data-message-status role="status" aria-live="polite"></p>
+            <form class="admin-chat-compose" data-message-form>
+              <textarea data-message-input rows="2" maxlength="2000"
+                        placeholder="Write a reply about this transaction…" aria-label="Your reply" disabled></textarea>
+              <button class="btn btn-primary" data-message-submit type="submit" disabled>Send reply</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="admin-panel inquiry-panel" aria-labelledby="inquiries-heading">
+        <div class="inquiry-heading">
+          <div>
+            <h2 id="inquiries-heading">Public contact inquiries</h2>
+            <p>These are submitted from the public contact form and are not linked to a guest account.</p>
+          </div>
+          <span id="inquiries-state" role="status" aria-live="polite">Loading saved inquiries…</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table inquiries-table">
+            <caption class="admin-sr-only">Public inquiries submitted through the website contact form</caption>
+            <thead>
+              <tr><th scope="col">Guest</th><th scope="col">Subject</th><th scope="col">Message</th><th scope="col">Received</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="inquiries-list">
+              <tr><td class="data-empty" colspan="5">Loading inquiries…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/transaction-messages.js?v=20261202e"></script>
+  <script src="../../../assets/js/admin-contained-dropdowns.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-inquiries.js?v=20261203c"></script>
+</body>
+</html>

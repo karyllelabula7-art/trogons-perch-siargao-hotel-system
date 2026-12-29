@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Accommodations | Trogon's Perch</title>
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app admin-accommodations-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="accommodations"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Manage Accommodations</h1>
+          <p>Set up accommodation types, physical units, and date-specific nightly rates.</p>
+        </div>
+        <div class="heading-actions"><span class="heading-user"></span></div>
+      </header>
+      <p class="admin-page-state" id="accommodation-state" role="status" aria-live="polite">Loading saved inventory…</p>
+
+      <section class="admin-panel admin-page-section" aria-labelledby="type-form-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="type-form-heading">Accommodation type</h2></div>
+        <form id="type-form">
+          <input type="hidden" id="type-id">
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="type-name">Name</label>
+              <input id="type-name" name="name" type="text" maxlength="160" required>
+            </div>
+            <div class="admin-field">
+              <label for="type-slug">Slug</label>
+              <input id="type-slug" name="slug" type="text" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="160" required aria-describedby="slug-help">
+              <small id="slug-help">Lowercase letters, numbers, and single hyphens.</small>
+            </div>
+            <div class="admin-field">
+              <label for="type-category">Category</label>
+              <input id="type-category" name="category" type="text" maxlength="80" required>
+            </div>
+            <div class="admin-field">
+              <label for="type-capacity">Maximum guests</label>
+              <input id="type-capacity" name="max_guests" type="number" min="1" max="65535" step="1" required>
+            </div>
+            <div class="admin-field">
+              <label for="type-status">Status</label>
+              <select id="type-status" name="status" required>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="type-cover">Cover image path (optional)</label>
+              <input id="type-cover" name="cover_image" type="text" maxlength="255" placeholder="Path to an existing image">
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="type-description">Description (optional)</label>
+              <textarea id="type-description" name="description" maxlength="16000" rows="4"></textarea>
+            </div>
+          </div>
+          <div class="panel-heading admin-form-actions admin-form-actions--tight">
+            <div><button class="admin-button button-primary" id="type-submit" type="submit">Save accommodation type</button>
+              <button class="admin-button button-outline" id="type-cancel" type="button" hidden>Cancel edit</button></div>
+            <span id="type-state" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel admin-page-section" aria-labelledby="unit-form-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="unit-form-heading">Physical unit</h2></div>
+        <form id="unit-form">
+          <input type="hidden" id="unit-id">
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="unit-type">Accommodation type</label>
+              <select id="unit-type" name="accommodation_type_id" required></select>
+            </div>
+            <div class="admin-field">
+              <label for="unit-code">Unit code</label>
+              <input id="unit-code" name="unit_code" type="text" maxlength="80" pattern="[\p{L}\p{N}][\p{L}\p{N} ._-]*" required>
+            </div>
+            <div class="admin-field">
+              <label for="unit-status">Status</label>
+              <select id="unit-status" name="status" required>
+                <option value="active">Active</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-heading admin-form-actions admin-form-actions--tight">
+            <div><button class="admin-button button-primary" id="unit-submit" type="submit">Add physical unit</button>
+              <button class="admin-button button-outline" id="unit-cancel" type="button" hidden>Cancel edit</button></div>
+            <span id="unit-state" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel admin-page-section" aria-labelledby="rate-form-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="rate-form-heading">Nightly rate</h2></div>
+        <form id="rate-form">
+          <input type="hidden" id="rate-id">
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="rate-type">Accommodation type</label>
+              <select id="rate-type" name="accommodation_type_id" required></select>
+            </div>
+            <div class="admin-field">
+              <label for="rate-date">Stay date</label>
+              <input id="rate-date" name="stay_date" type="date" required>
+            </div>
+            <div class="admin-field">
+              <label for="rate-amount">Nightly amount (whole PHP pesos)</label>
+              <input id="rate-amount" name="amount_pesos" type="number" min="0" step="1" required>
+            </div>
+          </div>
+          <div class="panel-heading admin-form-actions admin-form-actions--tight">
+            <div><button class="admin-button button-primary" id="rate-submit" type="submit">Save nightly rate</button>
+              <button class="admin-button button-outline" id="rate-cancel" type="button" hidden>Cancel edit</button></div>
+            <span id="rate-state" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel admin-page-section" aria-labelledby="types-list-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="types-list-heading">Saved accommodation types</h2></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--wide">
+            <caption class="admin-sr-only">Saved accommodation types and public visibility</caption>
+            <thead><tr><th scope="col">Name / slug</th><th scope="col">Category</th><th scope="col">Capacity</th><th scope="col">Status</th><th scope="col">Active units</th><th scope="col">Description</th><th scope="col">Cover image path</th><th scope="col">Action</th></tr></thead>
+            <tbody id="types-list"><tr><td colspan="8">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel admin-page-section" aria-labelledby="units-list-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="units-list-heading">Saved physical units</h2></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <caption class="admin-sr-only">Physical accommodation units and maintenance status</caption>
+            <thead><tr><th scope="col">Accommodation type</th><th scope="col">Unit code</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+            <tbody id="units-list"><tr><td colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel admin-page-section admin-page-section--last" aria-labelledby="rates-list-heading">
+        <div class="admin-panel__header"><h2 class="admin-panel__title" id="rates-list-heading">Saved nightly rates</h2></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <caption class="admin-sr-only">Saved nightly rates by accommodation and stay date</caption>
+            <thead><tr><th scope="col">Accommodation type</th><th scope="col">Stay date</th><th scope="col">Nightly amount</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+            <tbody id="rates-list"><tr><td colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-accommodations-data.js?v=20261203a"></script>
+</body>
+</html>

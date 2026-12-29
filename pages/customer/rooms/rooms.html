@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore accommodations published by Trogon's Perch.">
+  <title>Explore Accommodations | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/dashboard.css?v=20261202b">
+</head>
+<body class="customer-app">
+  <div class="customer-shell">
+    <aside class="customer-sidebar" id="customer-sidebar" data-current="rooms"></aside>
+    <main class="customer-main">
+      <div class="customer-page">
+        <header class="customer-page-heading">
+          <div>
+            <h1>Explore Accommodations</h1>
+            <p>Published accommodation details from the property database.</p>
+          </div>
+          <span class="customer-datetime" id="rooms-datetime"></span>
+        </header>
+        <p id="rooms-data-state" class="data-state" role="status" aria-live="polite">Loading accommodations…</p>
+        <div class="room-results" id="customer-accommodations" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/customer-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/customer-rooms-data.js?v=20261202a"></script>
+</body>
+</html>

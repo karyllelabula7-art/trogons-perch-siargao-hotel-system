@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reservation Detail | Trogon's Perch Admin</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app admin-reservation-detail-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="reservations"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1 id="reservation-detail-title">Reservation Detail</h1>
+          <p>Reservation, payment, and status history from the database</p>
+        </div>
+        <a class="admin-button button-outline" href="reservations.html">Back to Reservations</a>
+      </header>
+      <p class="reservation-detail-state" id="reservation-detail-state" role="status" aria-live="polite">
+        Loading reservation…
+      </p>
+      <div class="reservation-detail-grid" id="reservation-detail-grid" hidden>
+        <section class="reservation-detail-panel">
+          <h2>Guest</h2>
+          <dl id="reservation-guest-details"></dl>
+        </section>
+        <section class="reservation-detail-panel">
+          <h2>Stay</h2>
+          <dl id="reservation-stay-details"></dl>
+        </section>
+        <section class="reservation-detail-panel">
+          <h2>Charges</h2>
+          <dl id="reservation-charge-details"></dl>
+        </section>
+        <section class="reservation-detail-panel">
+          <h2>Payment Records</h2>
+          <div class="admin-table-wrap reservation-payment-wrap" tabindex="0" aria-label="Payment records table; scroll horizontally to see all columns">
+            <table class="admin-table reservation-payment-table">
+              <caption class="admin-sr-only">Payment and refund records for this reservation</caption>
+              <thead><tr><th scope="col">Type</th><th scope="col">Method</th><th scope="col">Status</th><th scope="col">Amount</th><th scope="col">Reference</th><th scope="col">Note</th><th scope="col">Date</th><th scope="col">Action</th></tr></thead>
+              <tbody id="reservation-payment-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="reservation-detail-panel reservation-detail-wide">
+          <h2>Status History</h2>
+          <ol id="reservation-history"></ol>
+        </section>
+      </div>
+      <div class="reservation-actions" id="reservation-actions" hidden>
+        <section class="reservation-action-panel" id="reservation-edit-panel" hidden>
+          <h2>Edit reservation</h2>
+          <p id="reservation-edit-policy">Available before check-in. Date or room changes use current nightly rates; the paid amount is not automatically refunded or collected. Record any approved payment or refund separately.</p>
+          <form id="reservation-edit-form">
+            <label for="reservation-edit-unit">Room / unit
+              <select id="reservation-edit-unit" required></select>
+            </label>
+            <div class="reservation-edit-fields">
+              <label for="reservation-edit-check-in">Check-in
+                <input id="reservation-edit-check-in" type="date" required>
+              </label>
+              <label for="reservation-edit-check-out">Check-out
+                <input id="reservation-edit-check-out" type="date" required>
+              </label>
+              <label for="reservation-edit-adults">Adults
+                <input id="reservation-edit-adults" type="number" min="1" step="1" required>
+              </label>
+              <label for="reservation-edit-children">Children
+                <input id="reservation-edit-children" type="number" min="0" step="1" required>
+              </label>
+            </div>
+            <label for="reservation-edit-first-name">First name
+              <input id="reservation-edit-first-name" maxlength="80" required>
+            </label>
+            <label for="reservation-edit-last-name">Last name
+              <input id="reservation-edit-last-name" maxlength="80" required>
+            </label>
+            <label for="reservation-edit-email">Email
+              <input id="reservation-edit-email" type="email" maxlength="180" required>
+            </label>
+            <label for="reservation-edit-phone">Phone
+              <input id="reservation-edit-phone" maxlength="30">
+            </label>
+            <label for="reservation-edit-country">Country
+              <input id="reservation-edit-country" maxlength="80" required>
+            </label>
+            <label for="reservation-edit-date-of-birth">Date of birth
+              <input id="reservation-edit-date-of-birth" type="date">
+            </label>
+            <label for="reservation-edit-requests">Special requests
+              <textarea id="reservation-edit-requests" maxlength="2000"></textarea>
+            </label>
+            <label for="reservation-edit-reason">Reason for edit
+              <textarea id="reservation-edit-reason" maxlength="500" required></textarea>
+            </label>
+            <button class="admin-button button-primary" type="submit" id="reservation-edit-save">Save reservation changes</button>
+            <span class="reservation-action-state" id="reservation-edit-state" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+        <section class="reservation-action-panel" id="early-checkout-panel" hidden>
+          <h2>Record early checkout</h2>
+          <p>Use this after the guest has actually left. It releases the remaining room dates but keeps the original booking amount; record any approved refund separately.</p>
+          <form id="early-checkout-form">
+            <label for="early-checkout-date">Actual checkout date
+              <input id="early-checkout-date" type="date" required>
+            </label>
+            <label for="early-checkout-time">Actual checkout time
+              <input id="early-checkout-time" type="time" required>
+            </label>
+            <label for="early-checkout-reason">Reason / note
+              <textarea id="early-checkout-reason" maxlength="400" required></textarea>
+            </label>
+            <button class="admin-button button-primary" type="submit" id="early-checkout-save">Record early checkout</button>
+            <span class="reservation-action-state" id="early-checkout-state" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+        <section class="reservation-action-panel">
+          <h2>Reservation status</h2>
+          <p>Completing the online booking confirms the reservation; it does not complete the stay. Staff can mark Checked In on or after arrival and Completed on or after checkout. Every change is recorded in the reservation history.</p>
+          <form id="reservation-status-form">
+            <label for="reservation-next-status">Next status
+              <select id="reservation-next-status" required></select>
+            </label>
+            <label for="reservation-status-reason">Reason
+              <textarea id="reservation-status-reason" maxlength="500" required></textarea>
+            </label>
+            <button class="admin-button button-primary" type="submit" id="reservation-status-save">Save status</button>
+            <span class="reservation-action-state" id="reservation-status-state" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+        <section class="reservation-action-panel" id="cash-collection-panel">
+          <h2>Record cash collection</h2>
+          <p>Record cash only after it has actually been collected. The full remaining balance must be entered.</p>
+          <form id="cash-collection-form">
+            <label for="cash-collection-amount">Amount collected (PHP)
+              <input id="cash-collection-amount" type="number" min="1" step="1" required>
+            </label>
+            <label for="cash-collection-reference">Receipt / reference (optional)
+              <input id="cash-collection-reference" maxlength="160">
+            </label>
+            <label for="cash-collection-note">Note
+              <input id="cash-collection-note" maxlength="500" required>
+            </label>
+            <button class="admin-button button-primary" type="submit" id="cash-collection-save">Record collection</button>
+            <span class="reservation-action-state" id="cash-collection-state" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+        <section class="reservation-action-panel" id="refund-panel">
+          <h2>Record a refund</h2>
+          <p>The refund starts as pending. Mark it verified only after the funds have actually been returned.</p>
+          <form id="refund-form">
+            <label for="refund-amount">Amount (PHP)
+              <input id="refund-amount" type="number" min="1" step="1" required>
+            </label>
+            <label for="refund-method">Refund method
+              <select id="refund-method" required>
+                <option value="cash_on_arrival">Cash</option>
+                <option value="card_paymongo">Card</option>
+                <option value="gcash_paymongo">GCash</option>
+                <option value="paymaya_paymongo">Maya</option>
+                <option value="grabpay_paymongo">GrabPay</option>
+                <option value="shopeepay_paymongo">ShopeePay</option>
+                <option value="card_xendit">Card (Xendit)</option>
+                <option value="gcash_xendit">GCash (Xendit)</option>
+              </select>
+            </label>
+            <label for="refund-reference">Refund / transfer reference (optional)
+              <input id="refund-reference" maxlength="160">
+            </label>
+            <label for="refund-note">Reason
+              <input id="refund-note" maxlength="500" required>
+            </label>
+            <button class="admin-button button-primary" type="submit" id="refund-save">Save pending refund</button>
+            <span class="reservation-action-state" id="refund-state" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-reservation-detail.js?v=20261202d"></script>
+</body>
+</html>

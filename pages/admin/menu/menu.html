@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Catalog | Trogon's Perch Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app admin-menu-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="menu"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Menu Catalog</h1>
+          <p>Add, edit, publish, and archive food, drinks, wines, and premium items shown on the public menu</p>
+        </div>
+        <div class="heading-actions"><span class="heading-user"></span></div>
+      </header>
+      <section class="admin-page">
+        <p id="menu-catalog-state" role="status" aria-live="polite">Loading menu items…</p>
+        <section class="admin-panel">
+          <div class="admin-panel__header"><h2 class="admin-panel__title" id="menu-form-heading">Add a food item</h2></div>
+          <form id="menu-catalog-form">
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="menu-category">Category</label>
+                <select id="menu-category" name="category" required>
+                  <option value="breakfast">Breakfast</option>
+                  <option value="pizza">Pizza</option>
+                  <option value="specials">Monthly Specials</option>
+                  <option value="crudos">Crudos</option>
+                  <option value="salads">Salads</option>
+                  <option value="mains">Mains</option>
+                  <option value="pasta">Pasta</option>
+                  <option value="desserts">Desserts</option>
+                  <optgroup label="Drinks">
+                    <option value="drinks_fruit_shake">Fruit Shake</option>
+                    <option value="drinks_fruit_juice">Fruit Juice</option>
+                    <option value="drinks_coffee_tea">Coffee &amp; Tea</option>
+                    <option value="drinks_water_soda">Water &amp; Soda</option>
+                    <option value="drinks_add_ons">Drink Add-ons</option>
+                    <option value="drinks_classic_cocktails">Classic Cocktails</option>
+                    <option value="drinks_signature_cocktails">Signature Cocktails</option>
+                    <option value="drinks_beer">Beer</option>
+                    <option value="drinks_mocktails">Mocktails</option>
+                  </optgroup>
+                  <optgroup label="Wines">
+                    <option value="wines_red_wine">Red Wine</option>
+                    <option value="wines_white_wine">White Wine</option>
+                    <option value="wines_sparkling_wine">Sparkling Wine</option>
+                    <option value="wines_rose">Rosé</option>
+                  </optgroup>
+                  <optgroup label="Premium">
+                    <option value="premium_cuts">Premium Cuts</option>
+                    <option value="premium_sides">Sides</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="menu-name">Item name</label>
+                <input id="menu-name" name="name" maxlength="160" required />
+              </div>
+              <div class="admin-field">
+                <label for="menu-price">Display price</label>
+                <input id="menu-price" name="display_price" maxlength="40" placeholder="₱500" required />
+              </div>
+              <div class="admin-field">
+                <label for="menu-order-option">Order option (optional)</label>
+                <input id="menu-order-option" name="order_option" maxlength="80" placeholder="Glass, Bottle, Carafe…" />
+              </div>
+              <div class="admin-field">
+                <label for="menu-tag">Tag (optional)</label>
+                <input id="menu-tag" name="tag" maxlength="40" placeholder="Best Seller, Vegan…" />
+              </div>
+              <div class="admin-field">
+                <label for="menu-image">Image key (optional)</label>
+                <input id="menu-image" name="image_key" maxlength="120" placeholder="product-filename" />
+                <small>Use an existing image in assets/images/menu/products without the .jpg suffix.</small>
+              </div>
+              <div class="admin-field admin-field--full">
+                <label for="menu-description">Description (optional)</label>
+                <textarea id="menu-description" name="description" maxlength="1000" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="admin-button-row">
+              <button class="admin-button button-primary" type="submit" id="menu-save-button">Add item</button>
+              <button class="admin-button button-soft" type="button" id="menu-cancel-edit" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+        <section class="admin-panel">
+          <div class="admin-panel__header"><h2 class="admin-panel__title">Menu items</h2></div>
+          <div class="admin-table-toolbar">
+            <label class="admin-table-search">
+              <span class="admin-sr-only">Search menu items</span>
+              <input id="menu-catalog-search" type="search" placeholder="Search item name, category, or tag">
+            </label>
+            <div class="admin-contained-select admin-table-filter-dropdown" data-admin-contained-select data-label="Filter menu items by visibility" data-trigger-class="admin-table-filter">
+              <select id="menu-catalog-visibility" class="admin-table-filter">
+                <option value="">All visibility</option>
+                <option value="published">Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <span id="menu-catalog-filter-count" class="admin-table-toolbar__count" aria-live="polite"></span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <caption class="admin-sr-only">Admin-managed food and drink items</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Visibility</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="menu-catalog-list"><tr><td class="data-empty" colspan="5">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-contained-dropdowns.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-menu-catalog.js?v=20261203c"></script>
+</body>
+</html>

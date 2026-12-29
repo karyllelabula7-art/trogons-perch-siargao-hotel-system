@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore luxury oceanfront villas, canopy suites, and cliffside lofts at Trogon's Perch in Siargao Island." />
+  <title>Accommodations — Trogon's Perch | Siargao Island</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261207e" />
+  <link rel="stylesheet" href="../../../assets/css/navbar.css?v=20261208b" />
+  <link rel="stylesheet" href="../../../assets/css/nav-user.css?v=20261202b" />
+  <link rel="stylesheet" href="../../../assets/css/accommodations.css?v=20261207b" />
+  <link rel="stylesheet" href="../../../assets/css/home.css" />
+  <link rel="stylesheet" href="../../../assets/css/footer.css?v=20261123a" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar is-transparent" data-transparent="true">
+    <div class="navbar-inner">
+      <a href="../../../index.html" class="navbar-brand">
+        <img src="../../../assets/images/logo.png" alt="Trogon's Perch Logo" class="navbar-brand__logo-img" />
+        <span class="navbar-brand__name">Trogon's Perch</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="../../../index.html" class="nav-link">Home</a></li>
+        <li><a href="accommodations.html" class="nav-link is-active">Accommodations</a></li>
+        <li><a href="../experiences/experiences.html" class="nav-link">Experiences</a></li>
+        <li><a href="../gallery/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="../menu/menu.html" class="nav-link">Menu</a></li>
+        <li><a href="../about/about.html" class="nav-link">About</a></li>
+        <li><a href="../contact/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="../../auth/login/login.html" class="btn-nav-login">Sign In</a>
+        <a href="../booking/step-1-dates.html" class="btn-nav-book">Book Stay</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero" style="background-image: url('../../../assets/images/t4.jpg');">
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="page-hero__content">
+      <span class="section-eyebrow">&bull; SANCTUARY SPACES</span>
+      <h1 class="page-hero__title">Our <em>Accommodations</em></h1>
+      <p class="page-hero__subtitle">
+        Private oceanfront villas, canopy suites, and cliffside hideaways designed for coastal silence and island harmony.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Accommodations Grid Section -->
+  <section class="section-pad accommodations-section" style="background-color: var(--color-beige);">
+    <div class="container">
+      <div class="accom-section-header">
+        <div>
+          <span class="section-eyebrow">&bull; SILENT LUXURY SPACES</span>
+          <h2 class="section-title">Select Your <em>Sanctuary</em></h2>
+        </div>
+        <a href="../booking/step-1-dates.html" class="btn-link-arrow">Book your stay &rarr;</a>
+      </div>
+
+      <form class="room-availability-form accom-availability-form" id="room-availability-form">
+        <label>
+          <span>Check-in</span>
+          <input type="date" name="check_in" required />
+        </label>
+        <label>
+          <span>Check-out</span>
+          <input type="date" name="check_out" required />
+        </label>
+        <label>
+          <span>Guests</span>
+          <select name="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6">6 guests</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Check availability</button>
+      </form>
+      <p class="room-availability-message" id="room-availability-message" role="status" aria-live="polite">
+        Availability will update automatically when you choose dates and guests.
+      </p>
+      <div class="catalog-category-filters" id="public-room-filters" aria-label="Filter accommodations" hidden></div>
+      <p id="public-room-state" role="status" aria-live="polite">Loading published accommodations…</p>
+      <div class="accom-card-grid" id="public-room-catalog" hidden>
+        <!-- Card 1: Treetop Canopy Suite -->
+        <article class="accom-card-v2">
+          <div class="accom-card-v2__img">
+            <span class="accom-badge">CANOPY VIEW</span>
+            <img src="../../../assets/images/r1.jpg" alt="Treetop Canopy Suite interior" />
+          </div>
+          <div class="accom-card-v2__body">
+            <span class="accom-card-v2__category-sub">SUITE SANCTUARY</span>
+            <h3 class="accom-card-v2__title">Treetop Canopy Suite</h3>
+            <div class="accom-card-v2__specs">
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 2 Guests</span>
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4v16M2 8h20M2 17h20M22 4v16"/></svg> 1 King</span>
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3z"/></svg> 75 m&sup2;</span>
+            </div>
+            <div class="accom-card-v2__footer">
+              <div class="accom-card-v2__price">
+                <span class="accom-card-v2__price-num">₱9,800</span>
+                <span class="accom-card-v2__price-label">PER NIGHT</span>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <a href="../accommodation-details/accommodation-details.html?id=canopy-suite" class="btn btn-outline btn-sm">View Details</a>
+                <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book Stay</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Oceanfront Villa -->
+        <article class="accom-card-v2">
+          <div class="accom-card-v2__img">
+            <span class="accom-badge">OCEANFRONT</span>
+            <img src="../../../assets/images/r2.jpg" alt="Oceanfront Villa interior" />
+          </div>
+          <div class="accom-card-v2__body">
+            <span class="accom-card-v2__category-sub">PRIVATE VILLA</span>
+            <h3 class="accom-card-v2__title">Oceanfront Villa</h3>
+            <div class="accom-card-v2__specs">
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 4 Guests</span>
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4v16M2 8h20M2 17h20M22 4v16"/></svg> 2 Kings</span>
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3z"/></svg> 130 m&sup2;</span>
+            </div>
+            <div class="accom-card-v2__footer">
+              <div class="accom-card-v2__price">
+                <span class="accom-card-v2__price-num">₱14,500</span>
+                <span class="accom-card-v2__price-label">PER NIGHT</span>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <a href="../accommodation-details/accommodation-details.html?id=oceanfront-villa" class="btn btn-outline btn-sm">View Details</a>
+                <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book Stay</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Forest Hideaway Loft -->
+        <article class="accom-card-v2">
+          <div class="accom-card-v2__img">
+            <span class="accom-badge">CLIFFSIDE</span>
+            <img src="../../../assets/images/t3.jpg" alt="Forest Hideaway Loft interior" />
+          </div>
+          <div class="accom-card-v2__body">
+            <span class="accom-card-v2__category-sub">FOREST HIDEAWAY</span>
+            <h3 class="accom-card-v2__title">Forest Hideaway Loft</h3>
+            <div class="accom-card-v2__specs">
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 2 Guests</span>
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4v16M2 8h20M2 17h20M22 4v16"/></svg> 1 Queen</span>
+              <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3z"/></svg> 65 m&sup2;</span>
+            </div>
+            <div class="accom-card-v2__footer">
+              <div class="accom-card-v2__price">
+                <span class="accom-card-v2__price-num">₱11,200</span>
+                <span class="accom-card-v2__price-label">PER NIGHT</span>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <a href="../accommodation-details/accommodation-details.html?id=forest-hideaway" class="btn btn-outline btn-sm">View Details</a>
+                <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book Stay</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Additional bookable room examples -->
+        <article class="accom-card-v2">
+          <div class="accom-card-v2__img">
+            <span class="accom-badge">GARDEN COTTAGE</span>
+            <img src="../../../assets/images/t6.jpg" alt="Palm Breeze Cottage" />
+          </div>
+          <div class="accom-card-v2__body">
+            <span class="accom-card-v2__category-sub">PRIVATE COTTAGE</span>
+            <h3 class="accom-card-v2__title">Palm Breeze Cottage</h3>
+            <div class="accom-card-v2__specs">
+              <span>2 Guests</span>
+              <span>1 Queen Bed</span>
+              <span>58 m&sup2;</span>
+            </div>
+            <div class="accom-card-v2__footer">
+              <div class="accom-card-v2__price">
+                <span class="accom-card-v2__price-num">₱14,500</span>
+                <span class="accom-card-v2__price-label">PER NIGHT</span>
+              </div>
+              <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book Stay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="accom-card-v2">
+          <div class="accom-card-v2__img">
+            <span class="accom-badge">PANORAMIC VIEW</span>
+            <img src="../../../assets/images/t4.jpg" alt="Overlook Glamping Dome" />
+          </div>
+          <div class="accom-card-v2__body">
+            <span class="accom-card-v2__category-sub">GLAMPING DOME</span>
+            <h3 class="accom-card-v2__title">Overlook Glamping Dome</h3>
+            <div class="accom-card-v2__specs">
+              <span>2 Guests</span>
+              <span>1 King Bed</span>
+              <span>48 m&sup2;</span>
+            </div>
+            <div class="accom-card-v2__footer">
+              <div class="accom-card-v2__price">
+                <span class="accom-card-v2__price-num">₱12,000</span>
+                <span class="accom-card-v2__price-label">PER NIGHT</span>
+              </div>
+              <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book Stay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="accom-card-v2">
+          <div class="accom-card-v2__img">
+            <span class="accom-badge">FOREST VIEW</span>
+            <img src="../../../assets/images/t8.jpg" alt="Forest Family Cabin" />
+          </div>
+          <div class="accom-card-v2__body">
+            <span class="accom-card-v2__category-sub">FAMILY CABIN</span>
+            <h3 class="accom-card-v2__title">Forest Family Cabin</h3>
+            <div class="accom-card-v2__specs">
+              <span>4 Guests</span>
+              <span>2 Queen Beds</span>
+              <span>92 m&sup2;</span>
+            </div>
+            <div class="accom-card-v2__footer">
+              <div class="accom-card-v2__price">
+                <span class="accom-card-v2__price-num">₱18,500</span>
+                <span class="accom-card-v2__price-label">PER NIGHT</span>
+              </div>
+              <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book Stay</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Site Footer -->
+  <div data-site-footer="full"></div>
+
+  <script src="../../../assets/js/global.js?v=20261207a"></script>
+  <script src="../../../assets/js/booking-auth.js?v=20261123a"></script>
+  <script src="../../../assets/js/public-room-catalog.js?v=20261202b"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../../../assets/js/animations.js?v=20261122d"></script>
+  <script src="../../../assets/js/site-footer.js?v=20261125c"></script>
+</body>
+</html>

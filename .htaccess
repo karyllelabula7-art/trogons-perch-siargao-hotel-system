@@ -1,0 +1,16 @@
+SetEnv FIREBASE_WEB_API_KEY "AIzaSyDkb8zkDTn6qRc28O81u010lZweLXG3SIQ"
+
+Options -Indexes
+
+<FilesMatch "(?i)(^\.env(?:\..*)?$|\.(?:sql|md|ps1|log|bak|backup|ini|sh|lock)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy-Report-Only "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>

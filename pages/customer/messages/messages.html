@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Message the Trogon's Perch team about your booking or food order.">
+  <title>Transaction Messages | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/dashboard.css?v=20261202c">
+</head>
+<body class="customer-app">
+  <div class="customer-shell">
+    <aside class="customer-sidebar" id="customer-sidebar" data-current="messages"></aside>
+    <main class="customer-main">
+      <div class="customer-page">
+        <header class="customer-page-heading">
+          <div>
+            <h1>Transaction Messages</h1>
+            <p>Ask the resort team about a specific booking or food order. Replies appear here.</p>
+          </div>
+        </header>
+
+        <div class="messages-layout" data-transaction-messages data-role="guest"
+             data-endpoint="../../../backend/api/customer/messages.php">
+          <aside class="customer-panel message-list" aria-label="Your transactions">
+            <label class="message-list-heading" for="customer-message-search">Bookings and orders</label>
+            <input class="message-search" id="customer-message-search" type="search" data-thread-search
+                   placeholder="Search transactions…" aria-label="Search transaction conversations">
+            <p class="message-list-state" data-thread-state role="status" aria-live="polite">Loading your transactions…</p>
+            <div data-thread-list></div>
+          </aside>
+
+          <section class="customer-panel chat-panel" aria-label="Transaction conversation">
+            <header class="chat-header" data-thread-header>
+              <strong>Select a booking or food order</strong>
+            </header>
+            <div class="chat-messages" data-thread-messages aria-live="polite"></div>
+            <p class="message-compose-state" data-message-status role="status" aria-live="polite"></p>
+            <form class="chat-compose" data-message-form>
+              <textarea data-message-input rows="2" maxlength="2000"
+                        placeholder="Write a message about this transaction…" aria-label="Your message" disabled></textarea>
+              <button class="send-message" data-message-submit type="submit" aria-label="Send message" disabled>➤</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/customer-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/transaction-messages.js?v=20261202d"></script>
+</body>
+</html>

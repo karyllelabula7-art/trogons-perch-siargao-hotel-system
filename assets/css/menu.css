@@ -1,0 +1,1940 @@
+/* ============================================================
+   TROGON'S PERCH — FOOD & DRINKS MENU PAGE
+   ============================================================ */
+
+.menu-booking-order-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 1.5rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(31, 61, 46, 0.16);
+  border-radius: 0.9rem;
+  background: var(--color-forest-pale, #eef4f0);
+  color: var(--color-forest-dark, #172b20);
+}
+
+.menu-booking-order-context[hidden] {
+  display: none;
+}
+
+.menu-booking-order-context strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.menu-booking-order-context p,
+.menu-booking-order-context span {
+  margin: 0;
+  color: var(--color-text-mid, #3c4e42);
+  font-size: 0.875rem;
+}
+
+.menu-order-reservation {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(31, 61, 46, 0.16);
+  border-radius: 0.75rem;
+  background: var(--color-forest-pale, #eef4f0);
+}
+
+.menu-order-reservation[hidden] {
+  display: none;
+}
+
+.menu-order-reservation strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.menu-order-reservation p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .menu-booking-order-context {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-right: 1rem;
+    margin-left: 1rem;
+  }
+}
+
+/* ── Department / Top-Level Category Filter ──────────────── */
+.menu-dept-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.menu-dept-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-border-light, #e8e4dc);
+  background: var(--color-white, #ffffff);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-mid, #3c4e42);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-base, 0.22s ease);
+}
+
+.menu-dept-btn:hover {
+  border-color: var(--color-forest, #1f3d2e);
+  color: var(--color-forest, #1f3d2e);
+  background: var(--color-forest-pale, #eef4f0);
+  transform: translateY(-1px);
+}
+
+.menu-dept-btn.is-active {
+  background: var(--color-forest, #1f3d2e);
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-forest, #1f3d2e);
+  box-shadow: 0 4px 14px rgba(31, 61, 46, 0.22);
+}
+
+.menu-dept-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+.menu-dept-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.menu-search {
+  max-width: 760px;
+  margin: 0 auto 1.75rem;
+}
+
+.menu-search__control {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 60px;
+  padding: 0.45rem 0.65rem 0.45rem 1.25rem;
+  border: 1px solid rgba(31, 61, 46, 0.14);
+  border-radius: var(--radius-full);
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(26, 42, 32, 0.07);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.menu-search__control:focus-within {
+  border-color: var(--color-forest);
+  box-shadow: 0 0 0 4px rgba(31, 61, 46, 0.09), 0 12px 30px rgba(26, 42, 32, 0.07);
+}
+
+.menu-search__control > svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: 0 0 auto;
+  color: var(--color-copper);
+}
+
+.menu-search__control input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-dark);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.menu-search__control input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.menu-search__control button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-forest-pale);
+  color: var(--color-forest);
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.menu-search__control button[hidden] {
+  display: none;
+}
+
+.menu-search__status {
+  margin: 0.8rem 1.25rem 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.menu-room-card[hidden],
+.menu-card[hidden],
+.menu-drink-item[hidden],
+.menu-wine-item[hidden],
+.menu-addons__item[hidden],
+.menu-drink-category[hidden],
+.menu-wine-section[hidden],
+.menu-addons[hidden] {
+  display: none !important;
+}
+
+/* ── Menu Category Tabs ─────────────────────────────────── */
+.menu-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.menu-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--color-gray-200, #e2ddd5);
+  background: transparent;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #6a6a6a);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.menu-tab:hover {
+  border-color: var(--color-forest, #1f3d2e);
+  color: var(--color-forest, #1f3d2e);
+  background: rgba(31, 61, 46, 0.04);
+}
+.menu-tab.is-active {
+  background: var(--color-forest, #1f3d2e);
+  color: #fff;
+  border-color: var(--color-forest, #1f3d2e);
+}
+.menu-tab__icon {
+  display: inline-grid;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  place-items: center;
+}
+.menu-tab__icon svg { width: 100%; height: 100%; }
+
+/* ── Menu Section ───────────────────────────────────────── */
+.menu-section {
+  display: none;
+  animation: menuFadeIn 0.35s ease;
+}
+.menu-section.is-visible { display: block; }
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.menu-section__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.menu-section__title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-text-dark, #1a1a1a);
+  margin-bottom: 0.3rem;
+}
+.menu-section__subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #888);
+  letter-spacing: 0.02em;
+}
+
+/* ── Rooms & Accommodations Grid ─────────────────────────── */
+.menu-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.menu-room-section { margin: 0 0 3.75rem; }
+.menu-room-section[hidden],
+#menu-catalog[hidden],
+.menu-tab[hidden] { display: none; }
+.menu-dept-btn:focus-visible {
+  outline: 3px solid rgba(184, 115, 58, 0.4);
+  outline-offset: 3px;
+}
+
+.menu-room-card {
+  background: var(--color-white, #ffffff);
+  border-radius: var(--radius-lg, 16px);
+  border: 1px solid var(--color-border-light, #e8e4dc);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(26,42,32,0.06));
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base, 0.25s ease), box-shadow var(--transition-base, 0.25s ease);
+}
+
+.menu-room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md, 0 12px 28px rgba(26,42,32,0.12));
+}
+
+.menu-room-card__img-wrap {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: #14281e;
+}
+
+.menu-room-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.menu-room-card:hover .menu-room-card__img {
+  transform: scale(1.05);
+}
+
+.menu-room-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  background: rgba(18, 34, 24, 0.85);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-room-card__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-room-card__category {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-copper, #b8733a);
+  margin-bottom: 0.35rem;
+}
+
+.menu-room-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-text-dark, #1a2a20);
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.menu-room-card__specs {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #697669);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border-light, #e8e4dc);
+  flex-wrap: wrap;
+}
+
+.menu-room-card__specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.menu-room-card__desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-mid, #3c4e42);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.menu-room-card__perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.menu-room-perk {
+  display: inline-block;
+  font-size: 0.6875rem;
+  color: var(--color-forest, #1f3d2e);
+  background: var(--color-forest-pale, #eef4f0);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.menu-room-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-light, #e8e4dc);
+  gap: 0.75rem;
+}
+
+.menu-room-card__price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-room-card__price {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-forest, #1f3d2e);
+  line-height: 1;
+}
+
+.menu-room-card__price-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #697669);
+  margin-top: 0.2rem;
+}
+
+.menu-room-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Food Grid ──────────────────────────────────────────── */
+.menu-food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Food Card ──────────────────────────────────────────── */
+.menu-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+  transition: transform 0.22s, box-shadow 0.22s;
+  position: relative;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+}
+.menu-card__image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f6f2eb 60%, #ede8de);
+}
+.menu-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Broken/missing image fallback — shows a styled placeholder */
+.menu-card__img[src*="menu/"]:not([src=""]) {
+  min-height: 0;
+}
+.menu-card__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #f0ece4, #e8e2d8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.menu-card__img-wrap::after {
+  content: '🍽️';
+  font-size: 2.5rem;
+  opacity: 0.35;
+}
+.menu-card__body {
+  padding: 1rem 1.1rem 1.15rem;
+}
+.menu-card__tags {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.menu-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+.menu-tag--bestseller { background: #fef3c7; color: #92400e; }
+.menu-tag--vegetarian { background: #d1fae5; color: #065f46; }
+.menu-tag--vegan      { background: #dbeafe; color: #1e40af; }
+.menu-tag--new        { background: #ede9fe; color: #5b21b6; }
+
+.menu-card__name {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text-dark, #1a1a1a);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+.menu-card__desc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #888);
+  line-height: 1.45;
+  margin-bottom: 0.6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.menu-card__price {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-forest, #1f3d2e);
+}
+
+/* ── Drinks List (no image grid) ────────────────────────── */
+.menu-drinks-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+.menu-drink-category {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 1.5rem 1.6rem;
+}
+.menu-drink-category__title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-dark, #1a1a1a);
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--color-forest, #1f3d2e);
+  margin-bottom: 0.8rem;
+}
+.menu-drink-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed rgba(0,0,0,0.06);
+}
+.menu-drink-item:last-child { border-bottom: none; }
+.menu-drink-item__name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-dark, #1a1a1a);
+}
+.menu-drink-item__name .menu-tag {
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+.menu-drink-item__price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-forest, #1f3d2e);
+  white-space: nowrap;
+  margin-left: 1rem;
+}
+.menu-drink-item__note {
+  font-size: 0.72rem;
+  color: var(--color-text-muted, #888);
+  font-style: italic;
+}
+
+/* ── Wine Table ─────────────────────────────────────────── */
+.menu-wine-section {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.menu-wine-section__title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-dark, #1a1a1a);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-forest, #1f3d2e);
+}
+.menu-wine-origin {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-forest, #1f3d2e);
+  margin-top: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+.menu-wine-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.4rem 0 0.4rem 0.5rem;
+  border-bottom: 1px dashed rgba(0,0,0,0.05);
+}
+.menu-wine-item:last-child { border-bottom: none; }
+.menu-wine-item__name {
+  font-size: 0.83rem;
+  color: #444;
+  flex: 1;
+}
+.menu-wine-item__prices {
+  display: flex;
+  gap: 1.5rem;
+  white-space: nowrap;
+}
+.menu-wine-item__prices span {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-forest, #1f3d2e);
+  min-width: 60px;
+  text-align: right;
+}
+.wine-price-header {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: 0 0 0.3rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.wine-price-header span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #888);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ── Add-ons Row ────────────────────────────────────────── */
+.menu-addons {
+  margin-top: 1.5rem;
+  background: var(--color-beige, #f6f2eb);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+}
+.menu-addons__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-dark, #1a1a1a);
+  margin-bottom: 0.5rem;
+}
+.menu-addons__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem 0.7rem;
+}
+.menu-addons__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(31, 61, 46, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  color: #555;
+}
+.menu-addons__item > span {
+  min-width: 0;
+}
+.menu-addons__item .menu-card__order-controls {
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+.menu-addons__item strong { font-weight: 600; }
+
+/* ── Footer Note ────────────────────────────────────────── */
+.menu-footer-note {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #888);
+}
+.menu-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .menu-food-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-drinks-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) {
+  .menu-food-grid { grid-template-columns: 1fr; }
+  .menu-tabs { gap: 0.35rem; }
+  .menu-tab { padding: 0.45rem 0.85rem; font-size: 0.72rem; }
+  .menu-section__title { font-size: 1.5rem; }
+}
+
+/* ── Refined restaurant presentation ───────────────────── */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(430px, 62vh, 620px);
+  padding: calc(var(--navbar-height) + 4rem) 1.5rem 5rem;
+  background-color: var(--color-forest-dark);
+  background-position: center 54%;
+  background-size: cover;
+  text-align: center;
+}
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(13, 27, 20, 0.48), rgba(13, 27, 20, 0.72));
+}
+.page-hero__content {
+  width: min(100%, 760px);
+}
+.page-hero .section-eyebrow {
+  margin-bottom: 1rem;
+  color: #e7bd87;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+.page-hero__title {
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.page-hero__title em {
+  color: #e7bd87;
+  font-weight: 300;
+}
+.page-hero__subtitle {
+  max-width: 58ch;
+  margin: 1.35rem auto 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(0.94rem, 1.5vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.menu-page {
+  padding: 3.75rem 0 5.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.78), transparent 48%),
+    var(--color-beige);
+}
+.menu-tabs-shell {
+  position: sticky;
+  top: calc(var(--navbar-height) + 0.75rem);
+  z-index: 20;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 3.75rem;
+  padding: 0.5rem;
+  border: 1px solid rgba(31, 61, 46, 0.1);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 32px rgba(26, 42, 32, 0.1);
+  backdrop-filter: blur(14px);
+}
+.menu-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  gap: 0.25rem;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menu-tabs::-webkit-scrollbar { display: none; }
+.menu-tabs-control {
+  display: none;
+}
+.menu-tabs-control[hidden] { display: none !important; }
+.menu-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.5rem 0.55rem;
+  gap: 0.3rem;
+  border-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+  text-transform: none;
+  white-space: nowrap;
+}
+.menu-tab__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--color-copper, #b8733a);
+}
+.menu-tab.is-active .menu-tab__icon {
+  color: #e7bd87;
+}
+.menu-tab:focus-visible {
+  outline: 3px solid rgba(184, 115, 58, 0.4);
+  outline-offset: 3px;
+}
+
+.menu-section {
+  animation-duration: 0.28s;
+}
+.menu-section__header {
+  margin-bottom: 2.5rem;
+}
+.menu-section__title {
+  font-size: clamp(2.4rem, 4vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.menu-section__header::after {
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 1rem auto 0;
+  background: var(--color-copper);
+  content: "";
+}
+.menu-section__subtitle {
+  margin-top: 0.55rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.035em;
+}
+
+.menu-food-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(31, 61, 46, 0.09);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(26, 42, 32, 0.045);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.menu-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(184, 115, 58, 0.28);
+  box-shadow: 0 16px 36px rgba(26, 42, 32, 0.12);
+}
+.menu-card__img {
+  aspect-ratio: 1.55;
+  background: linear-gradient(135deg, #f4eee4, #e8dfd1);
+}
+.menu-card__img.is-placeholder {
+  min-height: 160px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23b8733a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Ccircle cx='24' cy='24' r='10' opacity='.55'/%3E%3Cpath d='M9 10v10m-3-10v5a3 3 0 0 0 6 0v-5m-3 8v20m29-28c-4 3-6 7-6 12v4h6V10Zm0 16v12'/%3E%3C/svg%3E")
+      center / 42px 42px no-repeat,
+    linear-gradient(135deg, #f4eee4, #e8dfd1);
+}
+.menu-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+.menu-card__tags {
+  min-height: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+.menu-tag {
+  border-radius: 3px;
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+}
+.menu-tag--bestseller {
+  background: #f9f0e2;
+  color: #95602e;
+}
+.menu-card__name {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.menu-card__desc {
+  flex: 1;
+  margin-bottom: 1rem;
+  color: var(--color-text-mid);
+  font-size: var(--type-size-sm);
+  line-height: var(--type-leading-copy);
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.menu-card__price {
+  align-self: flex-start;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border-light);
+  color: var(--color-forest);
+  font-size: 1.2rem;
+}
+
+.menu-drinks-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.menu-wines-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.menu-section[hidden] { display: none; }
+.menu-drink-category,
+.menu-wine-section {
+  border: 1px solid rgba(31, 61, 46, 0.09);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 20px rgba(26, 42, 32, 0.045);
+}
+.menu-drink-category {
+  padding: 1.5rem 1.65rem;
+}
+.menu-drink-category__title,
+.menu-wine-section__title {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+.menu-drink-category__title {
+  border-bottom-color: var(--color-border-light);
+}
+.menu-drink-item {
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(31, 61, 46, 0.07);
+}
+.menu-drink-item__name {
+  color: var(--color-text-mid);
+  font-size: 0.84rem;
+}
+.menu-drink-item__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.menu-drink-item__content .menu-tag {
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+.menu-drink-item__note {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+.menu-drink-item__price {
+  color: var(--color-forest);
+  font-size: 0.84rem;
+}
+.menu-wine-section {
+  padding: 1.5rem 1.65rem;
+}
+.menu-wine-section__title {
+  margin-bottom: 1rem;
+}
+.menu-wine-origin {
+  color: var(--color-copper);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+.menu-wine-item {
+  padding: 0.65rem 0 0.65rem 0.25rem;
+  border-bottom: 1px solid rgba(31, 61, 46, 0.07);
+}
+.menu-wine-item__name {
+  color: var(--color-text-mid);
+}
+.menu-wine-item__prices span {
+  color: var(--color-forest);
+}
+.wine-price-header {
+  border-bottom-color: var(--color-border-light);
+}
+.menu-addons {
+  border: 1px solid rgba(31, 61, 46, 0.08);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.62);
+  padding: 1.15rem 1.35rem;
+}
+.menu-footer-note {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top-color: rgba(31, 61, 46, 0.12);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 992px) {
+  .menu-food-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu-rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+}
+@media (max-width: 768px) {
+  .page-hero {
+    min-height: 460px;
+    padding-top: calc(var(--navbar-height) + 3.25rem);
+  }
+  .menu-page { padding-top: 2.5rem; }
+  .menu-tabs-shell {
+    top: calc(var(--navbar-height) + 0.5rem);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.25rem;
+    border-radius: 10px;
+  }
+  .menu-tabs-control {
+    display: inline-flex;
+    width: 34px;
+    min-width: 34px;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: var(--color-forest, #1f3d2e);
+    background: transparent;
+    cursor: pointer;
+  }
+  .menu-tabs-control:disabled {
+    color: var(--color-gray-400, #a5aaa5);
+    cursor: default;
+  }
+  .menu-tabs-control:focus-visible {
+    outline: 2px solid rgba(184, 115, 58, 0.6);
+    outline-offset: 1px;
+  }
+  .menu-tabs-control svg { width: 18px; height: 18px; }
+  .menu-dept-filter {
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .menu-dept-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.78rem;
+  }
+  .menu-tabs {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .menu-tabs::-webkit-scrollbar { display: none; }
+  .menu-tab { flex: 0 0 auto; scroll-snap-align: start; }
+  .menu-drinks-columns,
+  .menu-wines-grid { grid-template-columns: 1fr; }
+  .menu-food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 993px) and (max-width: 1150px) {
+  .navbar-links,
+  .navbar-actions { display: none; }
+  .navbar-hamburger { display: flex; }
+}
+@media (max-width: 576px) {
+  .page-hero {
+    min-height: 420px;
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+  .page-hero__title { font-size: clamp(3.25rem, 15vw, 4.5rem); }
+  .page-hero__subtitle { font-size: 0.9rem; }
+  .menu-tabs-shell { margin-bottom: 2.75rem; }
+  .menu-tab { min-height: 40px; padding: 0.5rem 0.75rem; font-size: 0.72rem; }
+  .menu-food-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .menu-rooms-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .menu-card__img { aspect-ratio: 1.7; }
+  .menu-card__img.is-placeholder { min-height: 150px; }
+  .menu-section__title { font-size: 2.4rem; }
+  .menu-drink-category,
+  .menu-wine-section { padding: 1.2rem; }
+  .menu-wine-item { align-items: flex-start; gap: 0.75rem; }
+  .menu-wine-item__prices { gap: 0.7rem; }
+  .menu-wine-item__prices span,
+  .wine-price-header span { min-width: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-section,
+  .menu-card,
+  .menu-tab { animation: none; transition: none; }
+}
+
+.menu-card__order-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border-light);
+}
+.menu-card__order-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.menu-card__order-controls .menu-add-button {
+  min-height: 36px;
+  padding: 0.4rem 0.65rem;
+}
+.menu-card__order-controls .menu-qty-btn {
+  width: 32px;
+  height: 32px;
+}
+.menu-card__order-row .menu-card__price {
+  padding-top: 0;
+  border-top: 0;
+}
+.menu-add-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-forest);
+  border-radius: 4px;
+  background: var(--color-forest);
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.menu-add-button:hover {
+  border-color: var(--color-copper);
+  background: var(--color-copper);
+}
+.menu-add-button:disabled {
+  border-color: #b7b9b5;
+  background: #e8e8e5;
+  color: #646963;
+  cursor: not-allowed;
+}
+.menu-add-button:focus-visible {
+  outline: 3px solid rgba(184, 115, 58, 0.45);
+  outline-offset: 3px;
+}
+.menu-add-button--compact {
+  min-height: 34px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.7rem;
+}
+.menu-drink-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+.menu-drink-item__price {
+  white-space: nowrap;
+}
+.menu-wine-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.7fr);
+  align-items: center;
+  gap: 1rem;
+}
+.menu-wine-item__prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.menu-wine-item__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.navbar-cart-button {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(31, 61, 46, 0.16);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-forest, #1f3d2e);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.navbar-cart-button:hover {
+  border-color: var(--color-forest, #1f3d2e);
+  background: var(--color-forest, #1f3d2e);
+  color: #fff;
+}
+.navbar-cart-button svg {
+  width: 22px;
+  height: 22px;
+}
+.navbar-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  padding: 0 4px;
+  background: var(--color-copper, #b8733a);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.menu-order-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* ── Menu stay booking ──────────────────────────────────── */
+
+/* ── Quantity Stepper Controls ─────────────────────────── */
+.menu-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid rgba(31, 61, 46, 0.16);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(26, 42, 32, 0.05);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.menu-qty-stepper.has-items {
+  border-color: var(--color-forest, #1f3d2e);
+  box-shadow: 0 5px 14px rgba(31, 61, 46, 0.12);
+}
+.menu-qty-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: #f7f8f5;
+  cursor: pointer;
+  color: var(--color-forest, #1f3d2e);
+  transition: background 180ms ease, color 180ms ease;
+  padding: 0;
+}
+.menu-qty-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.menu-qty-btn:hover:not(:disabled) {
+  background: var(--color-copper-pale, #fdf6ee);
+  color: var(--color-copper, #b8733a);
+}
+.menu-qty-btn:disabled {
+  color: #a6aaa6;
+  background: #fafaf8;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+.menu-qty-btn--plus {
+  background: var(--color-forest, #1f3d2e);
+  color: #fff;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0 8px 8px 0;
+}
+.menu-qty-btn--plus:hover:not(:disabled) {
+  background: var(--color-copper, #b8733a);
+  color: #fff;
+}
+.menu-qty-btn--minus {
+  border-right: 1px solid rgba(31, 61, 46, 0.08);
+  border-radius: 8px 0 0 8px;
+}
+.menu-qty-value {
+  min-width: 2.15rem;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-forest, #1f3d2e);
+  user-select: none;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  letter-spacing: -0.01em;
+}
+.menu-qty-value.is-zero {
+  color: #7a817b;
+}
+.menu-qty-unavailable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: #e8e8e5;
+  color: #646963;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: not-allowed;
+}
+@media (max-width: 576px) {
+  .menu-qty-btn { width: 32px; height: 32px; }
+  .menu-qty-btn svg { width: 13px; height: 13px; }
+  .menu-qty-value { min-width: 1.6rem; font-size: 0.78rem; }
+}
+
+.menu-room-section {
+  margin: 0 0 3.25rem;
+}
+.menu-stay {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid rgba(31, 61, 46, 0.1);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 252, 247, 0.88));
+  box-shadow: 0 18px 48px rgba(26, 42, 32, 0.06);
+}
+.menu-stay__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.7fr);
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(31, 61, 46, 0.1);
+}
+.menu-stay .section-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  color: var(--color-copper, #b8733a);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.menu-stay .menu-section__title {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
+}
+.menu-stay__lead {
+  max-width: 46ch;
+  margin: 0.7rem 0 0;
+  color: var(--color-text-mid, #3c4e42);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.menu-stay__points {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-stay__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(31, 61, 46, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-forest, #1f3d2e);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.menu-stay__points li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-copper, #b8733a);
+}
+#menu-room-state {
+  margin: 0 0 1.15rem;
+  color: var(--color-text-muted, #697669);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+#menu-room-state.is-error {
+  color: #b42318;
+}
+.menu-room-card {
+  border: 1px solid rgba(31, 61, 46, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(26, 42, 32, 0.05);
+}
+.menu-room-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(184, 115, 58, 0.35);
+  box-shadow: 0 22px 44px rgba(26, 42, 32, 0.12);
+}
+.menu-room-card__img-wrap {
+  height: 248px;
+}
+.menu-room-card__img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent, rgba(12, 24, 18, 0.38));
+  pointer-events: none;
+}
+.menu-room-card__img-wrap.is-empty {
+  display: grid;
+  place-items: end start;
+  padding: 1.15rem;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(231, 189, 135, 0.28), transparent 42%),
+    linear-gradient(145deg, #1b3a2b, #0e2218);
+}
+.menu-room-card__placeholder {
+  position: relative;
+  z-index: 1;
+  max-width: 16ch;
+  color: #fff;
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+.menu-room-badge {
+  top: 0.9rem;
+  left: 0.9rem;
+  background: rgba(255, 252, 247, 0.94);
+  color: var(--color-forest, #1f3d2e);
+  border-color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.1em;
+}
+.menu-room-card__body {
+  padding: 1.25rem 1.3rem 1.3rem;
+  gap: 0;
+}
+.menu-room-card__title {
+  min-height: 2.6em;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
+  font-size: 1.45rem;
+}
+.menu-room-card__desc {
+  display: -webkit-box;
+  min-height: 3.9em;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.menu-room-card__specs {
+  gap: 0.45rem;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.menu-room-card__specs span {
+  padding: 0.32rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-forest-pale, #eef4f0);
+  color: var(--color-forest, #1f3d2e);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.menu-room-card__footer {
+  align-items: stretch;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  gap: 0.9rem;
+}
+.menu-room-card__price {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.menu-room-card__price-label {
+  max-width: 16ch;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: none;
+  font-weight: 500;
+}
+.menu-room-card__actions {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 0.55rem;
+}
+.menu-room-card__actions .btn {
+  width: 100%;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.menu-room-empty {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+  border: 1px dashed rgba(31, 61, 46, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(231, 189, 135, 0.16), transparent 55%),
+    #fff;
+  text-align: center;
+}
+.menu-room-empty__eyebrow {
+  color: var(--color-copper, #b8733a);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.menu-room-empty__title {
+  margin: 0;
+  color: var(--color-forest, #1f3d2e);
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+}
+.menu-room-empty__copy {
+  max-width: 46ch;
+  margin: 0 0 0.5rem;
+  color: var(--color-text-muted, #697669);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+@media (max-width: 768px) {
+  .menu-stay__intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .menu-stay__points {
+    grid-template-columns: 1fr;
+  }
+  .menu-room-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .menu-room-card__title,
+  .menu-room-card__desc {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu-card__order-row { align-items: flex-start; }
+  .menu-add-button:not(.menu-add-button--compact) { min-height: 38px; padding: 0.45rem 0.7rem; }
+  .menu-drink-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .menu-drink-item .menu-add-button { grid-column: 2; justify-self: end; }
+  .menu-wine-item { grid-template-columns: 1fr; gap: 0.65rem; }
+  .menu-wine-item__prices { max-width: 240px; justify-self: end; width: 100%; }
+
+  .menu-addons {
+    margin-top: 1.25rem;
+    padding: 1rem;
+  }
+
+  .menu-addons__title {
+    margin-bottom: 0.75rem;
+  }
+
+  .menu-addons__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .menu-addons__item {
+    width: 100%;
+    min-height: 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(31, 61, 46, 0.08);
+  }
+
+  .menu-addons__item:last-child {
+    border-bottom: 0;
+  }
+
+  .menu-addons__item > span {
+    min-width: 0;
+  }
+
+  .menu-addons__item .menu-card__order-controls {
+    justify-content: flex-end;
+  }
+
+  .menu-addons__item .menu-qty-stepper {
+    height: 36px;
+  }
+
+  .menu-addons__item .menu-qty-btn {
+    width: 32px;
+    height: 36px;
+  }
+
+  .menu-addons__item .menu-qty-value {
+    min-width: 1.5rem;
+    height: 36px;
+  }
+
+  .menu-addons__item .menu-add-button {
+    min-height: 36px;
+    padding: 0.38rem 0.58rem;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 900px) {
+  .menu-addons__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Refined food & drink product cards ─────────────────── */
+.menu-food-grid {
+  gap: 1.25rem;
+}
+
+.menu-card {
+  border: 1px solid #e8e1d6;
+  border-radius: 13px;
+  background: #fffdfa;
+  box-shadow: 0 2px 6px rgba(26, 42, 32, 0.08);
+  overflow: hidden;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 115, 58, 0.4);
+  box-shadow: 0 9px 22px rgba(26, 42, 32, 0.12);
+}
+
+.menu-card__image-wrap {
+  position: relative;
+  aspect-ratio: 1.25;
+  background: #ede7dc;
+}
+
+.menu-card__image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(to top, rgba(20, 40, 30, 0.16), transparent);
+  pointer-events: none;
+}
+
+.menu-card__img {
+  aspect-ratio: auto;
+  transition: transform 500ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.menu-card:hover .menu-card__img {
+  transform: scale(1.045);
+}
+
+.menu-card__body {
+  min-height: 320px;
+  padding: 1.1rem 1.15rem 1rem;
+}
+
+.menu-card__category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+  color: var(--color-copper);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.menu-card__category::before {
+  width: 14px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--color-copper);
+  content: "";
+}
+
+.menu-card__tags {
+  min-height: 0;
+  margin: -0.1rem 0 0.45rem;
+}
+
+.menu-card__tags:empty {
+  display: none;
+}
+
+.menu-tag {
+  border-radius: 999px;
+  padding: 0.28rem 0.58rem;
+  box-shadow: inset 0 0 0 1px rgba(149, 96, 46, 0.08);
+}
+
+.menu-card__name {
+  margin-bottom: 0.42rem;
+  color: #174b3a;
+  font-family: var(--font-serif);
+  font-size: 1.72rem;
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.menu-card__desc {
+  min-height: 4.65em;
+  margin-bottom: 0.85rem;
+  color: #46564d;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.menu-card__order-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #e5ded2;
+}
+
+.menu-card__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+}
+
+.menu-card__price {
+  color: #173c2e;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.menu-card__price-note {
+  color: #46564d;
+  font-size: 0.82rem;
+}
+
+.menu-card__order-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.menu-card .menu-qty-stepper {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  height: 46px;
+  border: 1px solid #ded7cb;
+  border-radius: 5px;
+  background: #f7f4ed;
+  box-shadow: none;
+}
+
+.menu-card .menu-qty-btn,
+.menu-card__order-controls .menu-qty-btn {
+  width: 34px;
+  height: 44px;
+  background: transparent;
+  color: #46564d;
+}
+
+.menu-card .menu-qty-btn--minus,
+.menu-card .menu-qty-btn--plus {
+  border: 0;
+  border-radius: 0;
+}
+
+.menu-card .menu-qty-btn--plus {
+  background: transparent;
+  color: #173c2e;
+}
+
+.menu-card .menu-qty-btn:hover:not(:disabled) {
+  background: #edf3ee;
+  color: #173c2e;
+}
+
+.menu-card .menu-qty-btn--plus:hover:not(:disabled) {
+  background: #edf3ee;
+  color: #173c2e;
+}
+
+.menu-card .menu-qty-value {
+  min-width: 2rem;
+  height: 44px;
+  background: transparent;
+  color: #173c2e;
+  font-size: 0.86rem;
+}
+
+.menu-card__order-controls .menu-add-button {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 5px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.88rem;
+  box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+  .menu-food-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .menu-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .menu-food-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .menu-card__body {
+    min-height: 320px;
+  }
+
+  .menu-card__name {
+    font-size: 1.8rem;
+  }
+
+  .menu-card__order-row {
+    align-items: center;
+  }
+
+  .menu-card__order-controls {
+    gap: 0.35rem;
+  }
+
+  .menu-card__order-controls .menu-qty-stepper {
+    height: 42px;
+  }
+
+  .menu-card__order-controls .menu-qty-btn {
+    width: 32px;
+    height: 40px;
+  }
+
+  .menu-card__order-controls .menu-qty-value {
+    min-width: 1.75rem;
+    height: 40px;
+  }
+
+  .menu-card__order-controls .menu-add-button {
+    min-width: 58px;
+    min-height: 42px;
+    padding: 0.5rem 0.72rem;
+  }
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Trogon's Perch full food, drinks, and wine menu, featuring fresh island ingredients and Siargao flavors." />
+  <title>Food & Drinks Menu — Trogon's Perch | Siargao Island</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261207e" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/navbar.css?v=20261208b" />
+  <link rel="stylesheet" href="../../../assets/css/nav-user.css?v=20261202b" />
+  <link rel="stylesheet" href="../../../assets/css/menu.css?v=20261207h-linked-orders" />
+  <link rel="stylesheet" href="../../../assets/css/home.css" />
+  <link rel="stylesheet" href="../../../assets/css/footer.css?v=20261123a" />
+</head>
+<body data-order-actions-auth-required="true">
+  <nav class="navbar is-transparent" data-transparent="true">
+    <div class="navbar-inner">
+      <a href="../../../index.html" class="navbar-brand">
+        <img src="../../../assets/images/logo.png" alt="Trogon's Perch Logo" class="navbar-brand__logo-img" />
+        <span class="navbar-brand__name">Trogon's Perch</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="../../../index.html" class="nav-link">Home</a></li>
+        <li><a href="../accommodations/accommodations.html" class="nav-link">Accommodations</a></li>
+        <li><a href="../experiences/experiences.html" class="nav-link">Experiences</a></li>
+        <li><a href="../gallery/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="menu.html" class="nav-link is-active">Menu</a></li>
+        <li><a href="../about/about.html" class="nav-link">About</a></li>
+        <li><a href="../contact/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="../../auth/login/login.html" class="btn-nav-login">Sign In</a>
+        <a href="../booking/step-1-dates.html" class="btn-nav-book">Book Stay</a>
+      </div>
+      <div class="navbar-hamburger" aria-label="Toggle menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="navbar-mobile-menu">
+    <a href="../../../index.html" class="mobile-nav-link">Home</a>
+    <a href="../accommodations/accommodations.html" class="mobile-nav-link">Accommodations</a>
+    <a href="../experiences/experiences.html" class="mobile-nav-link">Experiences</a>
+    <a href="../gallery/gallery.html" class="mobile-nav-link">Gallery</a>
+    <a href="menu.html" class="mobile-nav-link is-active">Menu</a>
+    <a href="../about/about.html" class="mobile-nav-link">About</a>
+    <a href="../contact/contact.html" class="mobile-nav-link">Contact</a>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-actions">
+      <a href="../../auth/login/login.html" class="btn btn-outline">Sign In</a>
+      <a href="../booking/step-1-dates.html" class="btn btn-primary">Book Stay</a>
+    </div>
+  </div>
+
+  <header class="page-hero" style="background-image: url('../../../assets/images/view2.jpg');">
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="page-hero__content">
+      <span class="section-eyebrow">&bull; ISLAND-INSPIRED DINING</span>
+      <h1 class="page-hero__title">Sanctuary <em>Menu</em></h1>
+      <p class="page-hero__subtitle">
+        Fresh island ingredients, Siargao flavors, and thoughtful dishes for every part of your stay.
+      </p>
+    </div>
+  </header>
+
+  <aside class="menu-booking-order-context" id="menu-booking-order-context" role="status" hidden>
+    <div>
+      <strong>Ordering for your room booking</strong>
+      <p id="menu-booking-order-context-details">Checking your confirmed booking…</p>
+    </div>
+    <span>Optional food order · separate checkout</span>
+  </aside>
+
+  <section class="section-pad menu-page">
+    <div class="container">
+      <form class="menu-search" id="menu-search-form" role="search">
+        <label class="sr-only" for="menu-search-input">Search rooms, food, and drinks</label>
+        <div class="menu-search__control">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="menu-search-input"
+            name="q"
+            placeholder="Search rooms, dishes, drinks, and more"
+            autocomplete="off" />
+          <button type="button" id="menu-search-clear" aria-label="Clear search" hidden>×</button>
+        </div>
+        <p class="menu-search__status" id="menu-search-status" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <!-- Department / Category Group Filter -->
+      <div class="menu-dept-filter" id="menu-dept-filter" role="group" aria-label="Filter menu by department">
+        <button type="button" class="menu-dept-btn is-active" data-dept="all" aria-pressed="true">
+          <span class="menu-dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+          <span>All Offerings</span>
+        </button>
+        <button type="button" class="menu-dept-btn" data-dept="rooms" aria-pressed="false">
+          <span class="menu-dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7a2 2 0 0 1 2-2h6v16"/><path d="M13 21V3h6a2 2 0 0 1 2 2v16"/><path d="M7 9h2m-2 4h2m4-4h2m-2 4h2"/></svg></span>
+          <span>Rooms & Villas</span>
+        </button>
+        <button type="button" class="menu-dept-btn" data-dept="food" aria-pressed="false">
+          <span class="menu-dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
+          <span>Food Menu</span>
+        </button>
+        <button type="button" class="menu-dept-btn" data-dept="drinks" aria-pressed="false">
+          <span class="menu-dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8h14z"/><path d="M5 3l3.057 3.5"/></svg></span>
+          <span>Drinks & Wines</span>
+        </button>
+      </div>
+
+      <section class="menu-room-section" id="menu-rooms" aria-labelledby="menu-rooms-title">
+        <div class="menu-stay">
+          <div class="menu-stay__intro">
+            <div>
+              <span class="section-eyebrow">Direct reservation</span>
+              <h2 class="menu-section__title" id="menu-rooms-title">Rooms &amp; Villas</h2>
+              <p class="menu-stay__lead">Browse the rooms, then choose your dates to check live availability and starting nightly rates.</p>
+            </div>
+            <ul class="menu-stay__points">
+              <li>Published room inventory</li>
+              <li>Date-specific availability</li>
+              <li>Online reservations</li>
+            </ul>
+          </div>
+          <form class="room-availability-form" id="room-availability-form">
+            <label>
+              <span>Check-in</span>
+              <input type="date" name="check_in" required />
+            </label>
+            <label>
+              <span>Check-out</span>
+              <input type="date" name="check_out" required />
+            </label>
+            <label>
+              <span>Guests</span>
+              <select name="guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary">Check availability</button>
+          </form>
+          <p class="room-availability-message" id="room-availability-message" role="status" aria-live="polite">
+            Choose dates and check availability to see which rooms are open.
+          </p>
+        <p id="menu-room-state" role="status" aria-live="polite">Loading published accommodations…</p>
+        <div class="menu-rooms-grid" id="menu-room-catalog" hidden>
+          <article class="menu-room-card">
+            <div class="menu-room-card__img-wrap">
+              <span class="menu-room-badge">Canopy View</span>
+              <img class="menu-room-card__img" src="../../../assets/images/r1.jpg" alt="Treetop Canopy Suite" loading="lazy" />
+            </div>
+            <div class="menu-room-card__body">
+              <span class="menu-room-card__category">Suite Sanctuary</span>
+              <h3 class="menu-room-card__title">Treetop Canopy Suite</h3>
+              <p class="menu-room-card__desc">A quiet canopy suite for two, with a king bed and a view into the trees.</p>
+              <div class="menu-room-card__specs"><span>Up to 2 guests</span><span>75 m²</span></div>
+              <div class="menu-room-card__footer">
+                <div class="menu-room-card__price-wrap">
+                  <span class="menu-room-card__price">Live rate</span>
+                  <span class="menu-room-card__price-label">Confirmed when you choose dates</span>
+                </div>
+                <div class="menu-room-card__actions">
+                  <a href="../accommodation-details/accommodation-details.html?id=canopy-suite" class="btn btn-outline btn-sm">Details</a>
+                  <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book stay</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="menu-room-card">
+            <div class="menu-room-card__img-wrap">
+              <span class="menu-room-badge">Oceanfront</span>
+              <img class="menu-room-card__img" src="../../../assets/images/r2.jpg" alt="Oceanfront Villa" loading="lazy" />
+            </div>
+            <div class="menu-room-card__body">
+              <span class="menu-room-card__category">Private Villa</span>
+              <h3 class="menu-room-card__title">Oceanfront Villa</h3>
+              <p class="menu-room-card__desc">A private oceanfront villa with room for four and two king beds.</p>
+              <div class="menu-room-card__specs"><span>Up to 4 guests</span><span>130 m²</span></div>
+              <div class="menu-room-card__footer">
+                <div class="menu-room-card__price-wrap">
+                  <span class="menu-room-card__price">Live rate</span>
+                  <span class="menu-room-card__price-label">Confirmed when you choose dates</span>
+                </div>
+                <div class="menu-room-card__actions">
+                  <a href="../accommodation-details/accommodation-details.html?id=oceanfront-villa" class="btn btn-outline btn-sm">Details</a>
+                  <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book stay</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="menu-room-card">
+            <div class="menu-room-card__img-wrap">
+              <span class="menu-room-badge">Cliffside</span>
+              <img class="menu-room-card__img" src="../../../assets/images/t3.jpg" alt="Forest Hideaway Loft" loading="lazy" />
+            </div>
+            <div class="menu-room-card__body">
+              <span class="menu-room-card__category">Forest Hideaway</span>
+              <h3 class="menu-room-card__title">Forest Hideaway Loft</h3>
+              <p class="menu-room-card__desc">A cliffside loft for two, set back in the forest with a queen bed.</p>
+              <div class="menu-room-card__specs"><span>Up to 2 guests</span><span>65 m²</span></div>
+              <div class="menu-room-card__footer">
+                <div class="menu-room-card__price-wrap">
+                  <span class="menu-room-card__price">Live rate</span>
+                  <span class="menu-room-card__price-label">Confirmed when you choose dates</span>
+                </div>
+                <div class="menu-room-card__actions">
+                  <a href="../accommodation-details/accommodation-details.html?id=forest-hideaway" class="btn btn-outline btn-sm">Details</a>
+                  <a href="../booking/step-1-dates.html" class="btn btn-primary btn-sm">Book stay</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <div id="menu-catalog">
+        <div class="menu-tabs-shell">
+          <button class="menu-tabs-control menu-tabs-control--previous" type="button" aria-label="Previous menu categories" hidden>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m12.5 4.5-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Menu categories"></div>
+          <button class="menu-tabs-control menu-tabs-control--next" type="button" aria-label="Next menu categories" hidden>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m7.5 4.5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div id="menu-sections"></div>
+      </div>
+      <div class="menu-footer-note">
+        <p>Food-order charges are calculated using the current settings and shown in your cart before checkout. Direct reservations include complimentary daily island breakfast.</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-site-footer="full"></div>
+
+  <script src="../../../assets/js/menu.js?v=20261207b-linked-orders"></script>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/global.js?v=20261207a-linked-orders-pending-food"></script>
+  <script src="../../../assets/js/booking-auth.js?v=20261123a"></script>
+  <script src="../../../assets/js/public-room-catalog.js?v=20261202b"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../../../assets/js/animations.js?v=20261122d"></script>
+  <script src="../../../assets/js/site-footer.js?v=20261125c"></script>
+</body>
+</html>

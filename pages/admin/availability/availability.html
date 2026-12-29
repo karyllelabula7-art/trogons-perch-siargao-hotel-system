@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Availability &amp; Maintenance | Trogon's Perch Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <style>
+    .availability-form { margin:18px 36px 0; padding:20px; }
+    .availability-form__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .availability-form label { display:grid; gap:5px; color:#526258; font-size:0.8125rem; }
+    .availability-form input,.availability-form select { width:100%; min-height:38px; border:1px solid #e0dcd5; border-radius:8px; padding:8px 10px; background:#fff; color:#1a2a20; }
+    .availability-form__actions { display:flex; gap:8px; align-items:center; margin-top:12px; }
+    .availability-form__state { color:#6b7a6f; font-size:12px; }
+    .availability-form__state.is-error { color:#9a2020; }
+    .availability-row-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    .availability-calendar-panel { margin:18px 36px 0; }
+    .availability-calendar-toolbar { display:flex; align-items:center; gap:8px; }
+    .availability-calendar-toolbar button,.availability-calendar-filter select { min-height:36px; border:1px solid #d7ddd7; border-radius:8px; padding:0 11px; color:#244333; background:#fff; font:inherit; font-size:0.8125rem; }
+    .availability-calendar-toolbar button { cursor:pointer; }
+    .availability-calendar-toolbar button:hover { background:#f3f7f4; }
+    .availability-calendar-month { min-width:150px; color:#1a2a20; text-align:center; font-weight:700; }
+    .availability-calendar-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; }
+    .availability-calendar-filter { display:flex; align-items:center; gap:8px; color:#526258; font-size:0.8125rem; }
+    .availability-calendar-filter > .admin-contained-select { width:auto; min-width:180px; }
+    .availability-calendar-filter-control { border-color:#d7ddd7; color:#244333; font-size:0.8125rem; }
+    .availability-calendar-legend { display:flex; flex-wrap:wrap; gap:8px 14px; padding:0 20px 14px; color:#526258; font-size:0.75rem; }
+    .availability-calendar-legend span { display:inline-flex; align-items:center; gap:6px; }
+    .availability-calendar-swatch { width:12px; height:12px; border-radius:3px; border:1px solid transparent; }
+    .availability-calendar-swatch.is-available { background:#edf6f1; border-color:#cfe4d7; }
+    .availability-calendar-swatch.is-booked { background:#dceaf7; border-color:#bfd5ea; }
+    .availability-calendar-swatch.is-hold { background:#fff1dc; border-color:#f1d4a9; }
+    .availability-calendar-swatch.is-blocked { background:#fbe8e5; border-color:#edc4be; }
+    .availability-calendar-swatch.is-offline { background:#ebece9; border-color:#d6d9d4; }
+    .availability-calendar-note { margin:0 20px 12px; color:#6b7a6f; font-size:0.75rem; line-height:1.5; }
+    .availability-calendar-wrap { max-height:70vh; overflow:auto; border-top:1px solid #f0ede8; }
+    .availability-calendar { width:max-content; min-width:100%; border-collapse:separate; border-spacing:3px; table-layout:fixed; }
+    .availability-calendar th,.availability-calendar td { width:48px; min-width:48px; padding:5px 3px; text-align:center; }
+    .availability-calendar thead th { position:sticky; top:0; z-index:2; height:48px; color:#526258; background:#faf9f6; font-size:0.7rem; }
+    .availability-calendar thead th small { display:block; margin-top:3px; color:#86918a; font-size:0.625rem; font-weight:500; }
+    .availability-calendar .availability-calendar-unit { position:sticky; left:0; z-index:3; width:230px; min-width:230px; padding:8px 12px; text-align:left; background:#fff; }
+    .availability-calendar thead .availability-calendar-unit { z-index:4; background:#faf9f6; }
+    .availability-calendar-unit strong,.availability-calendar-unit small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .availability-calendar-unit strong { color:#244333; font-size:0.8125rem; line-height:1.35; }
+    .availability-calendar-unit small { margin-top:4px; color:#718078; font-size:0.7rem; line-height:1.35; }
+    .availability-calendar-day { height:38px; border:1px solid transparent; border-radius:6px; cursor:default; font-size:0.625rem; font-weight:700; }
+    .availability-calendar-day.is-available { background:#edf6f1; border-color:#cfe4d7; }
+    .availability-calendar-day.is-booked { color:#1e5897; background:#dceaf7; border-color:#bfd5ea; }
+    .availability-calendar-day.is-hold { color:#9a6020; background:#fff1dc; border-color:#f1d4a9; }
+    .availability-calendar-day.is-blocked { color:#9a3e34; background:#fbe8e5; border-color:#edc4be; }
+    .availability-calendar-day.is-offline,.availability-calendar-day.is-past { color:#747a75; background:#ebece9; border-color:#d6d9d4; }
+    .availability-calendar-day.is-checkout { color:#2e7a52; background:#f1f8f3; border-color:#cfe4d7; }
+    .availability-calendar-day.is-conflict { color:#fff; background:#a92d2d; border-color:#8f1c1c; }
+    .availability-calendar-day.is-outside { visibility:hidden; }
+    @media(max-width:992px) { .availability-form { margin:18px 16px 0; } }
+    @media(max-width:640px) { .availability-form__grid { grid-template-columns:1fr; } }
+    @media(max-width:992px) { .availability-calendar-panel { margin:18px 16px 0; } }
+    @media(max-width:640px) {
+      .availability-calendar-controls { align-items:stretch; flex-direction:column; padding:12px; }
+      .availability-calendar-toolbar { justify-content:center; }
+      .availability-calendar-month { flex:1; min-width:0; }
+      .availability-calendar-filter { align-items:stretch; flex-direction:column; }
+      .availability-calendar-filter > .admin-contained-select { width:100%; }
+      .availability-calendar-filter select { width:100%; }
+      .availability-calendar-legend,.availability-calendar-note { margin-right:12px; margin-left:12px; padding-right:0; padding-left:0; }
+      .availability-calendar-wrap { max-height:65vh; }
+      .availability-calendar .availability-calendar-unit { width:190px; min-width:190px; padding:8px 10px; }
+      .availability-calendar th,.availability-calendar td { width:44px; min-width:44px; }
+    }
+    @media(max-width:640px) {
+      .availability-calendar-panel .admin-panel__header { align-items:stretch; flex-direction:column; }
+      .availability-calendar-toolbar { width:100%; display:grid; grid-template-columns:36px minmax(0,1fr) 36px auto; gap:6px; }
+      .availability-calendar-toolbar button { min-width:0; padding:0 7px; }
+      .availability-calendar-month { min-width:0; overflow-wrap:anywhere; font-size:.75rem; }
+    }
+  </style>
+</head>
+<body class="admin-app">
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="admin-sidebar" data-current="availability"></aside>
+
+  <main class="admin-main">
+    <header class="page-heading">
+      <div>
+        <h1>Availability &amp; Maintenance</h1>
+        <p>Reservations and maintenance blocks recorded in the database</p>
+      </div>
+    </header>
+    <p class="admin-page-state" id="availability-state" role="status" aria-live="polite">Loading saved availability records…</p>
+    <section class="admin-panel admin-page-section availability-calendar-panel" aria-labelledby="availability-calendar-heading">
+      <div class="admin-panel__header">
+        <h2 class="admin-panel__title" id="availability-calendar-heading">Room availability calendar</h2>
+        <div class="availability-calendar-toolbar" aria-label="Calendar month controls">
+          <button type="button" id="availability-previous-month" aria-label="Previous month">‹</button>
+          <span class="availability-calendar-month" id="availability-calendar-month" aria-live="polite"></span>
+          <button type="button" id="availability-next-month" aria-label="Next month">›</button>
+          <button type="button" id="availability-current-month">Today</button>
+        </div>
+      </div>
+      <div class="availability-calendar-controls">
+        <div class="availability-calendar-filter">
+          <span>Filter by room type</span>
+          <div class="admin-contained-select" data-admin-contained-select data-label="Filter by room type" data-trigger-class="availability-calendar-filter-control">
+            <select id="availability-calendar-unit-filter"><option value="">All room types</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="availability-calendar-legend" aria-label="Calendar legend">
+        <span><i class="availability-calendar-swatch is-available" aria-hidden="true"></i>Available</span>
+        <span><i class="availability-calendar-swatch is-booked" aria-hidden="true"></i>Confirmed / checked in</span>
+        <span><i class="availability-calendar-swatch is-hold" aria-hidden="true"></i>Active payment hold</span>
+        <span><i class="availability-calendar-swatch is-blocked" aria-hidden="true"></i>Maintenance / owner hold</span>
+        <span><i class="availability-calendar-swatch is-offline" aria-hidden="true"></i>Inactive unit / past date</span>
+      </div>
+      <p class="availability-calendar-note">Each row is one room unit. A stay occupies its check-in date up to, but not including, its check-out date. Expired payment holds stop blocking availability automatically; the calendar refreshes every 30 seconds. Swipe horizontally on smaller screens to view more dates.</p>
+      <div class="availability-calendar-wrap" id="availability-calendar-wrap" role="region" aria-label="Room availability by unit and date" tabindex="0">
+        <table class="availability-calendar" id="availability-calendar">
+          <caption class="admin-sr-only">Room availability by unit for the selected month. Scroll horizontally to view all dates.</caption>
+          <thead id="availability-calendar-head"></thead>
+          <tbody id="availability-calendar-body"><tr><td class="data-empty">Loading room availability…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="admin-panel admin-page-section availability-form" aria-labelledby="availability-form-heading">
+      <div class="admin-panel__header"><h2 class="admin-panel__title" id="availability-form-heading">Availability block</h2></div>
+      <form id="availability-block-form">
+        <input type="hidden" id="availability-block-id">
+        <div class="availability-form__grid">
+          <label for="availability-unit">Accommodation unit
+            <select id="availability-unit" required></select>
+          </label>
+          <label for="availability-start">Start date
+            <input id="availability-start" type="date" required>
+          </label>
+          <label for="availability-end">End date (exclusive)
+            <input id="availability-end" type="date" required>
+          </label>
+          <label for="availability-type">Block type
+            <select id="availability-type" required>
+              <option value="maintenance">Maintenance</option>
+              <option value="owner_hold">Owner hold</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label for="availability-reason">Reason (optional)
+            <input id="availability-reason" type="text" maxlength="500">
+          </label>
+        </div>
+        <div class="availability-form__actions">
+          <button class="admin-button button-primary" type="submit" id="availability-block-save">Create block</button>
+          <button class="admin-button button-outline" type="button" id="availability-block-cancel" hidden>Cancel edit</button>
+          <span class="availability-form__state" id="availability-form-state" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+    <section class="admin-panel admin-page-section admin-page-section--last" aria-label="Reservations and availability blocks">
+      <div class="admin-table-wrap">
+        <table class="admin-table admin-table--wide">
+          <caption class="admin-sr-only">Reservations and manually-created availability blocks</caption>
+          <thead><tr><th scope="col">Record</th><th scope="col">Unit</th><th scope="col">Dates</th><th scope="col">Details</th><th scope="col">Action</th></tr></thead>
+          <tbody id="availability-events"><tr><td class="data-empty" colspan="5">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+<script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+<script src="../../../assets/js/admin-contained-dropdowns.js?v=20261203a"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="../../../assets/js/animations.js"></script>
+<script src="../../../assets/js/admin-availability-data.js?v=20261203c"></script>
+</body>
+</html>

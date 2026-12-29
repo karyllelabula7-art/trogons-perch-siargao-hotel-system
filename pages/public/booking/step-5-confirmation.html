@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Step 5: Reservation confirmation and check-in details — Trogon's Perch Siargao." />
+  <title>Step 5: Confirmation — Trogon's Perch Booking</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/navbar.css?v=20261208b" />
+  <link rel="stylesheet" href="../../../assets/css/nav-user.css?v=20261202b" />
+  <link rel="stylesheet" href="../../../assets/css/booking-flow.css?v=20261202c-linked-orders" />
+  <link rel="stylesheet" href="../../../assets/css/footer.css?v=20261123a" />
+</head>
+<body class="booking-page" data-booking-auth-required="true">
+
+  <!-- Site Luxury Navbar -->
+  <nav class="navbar is-transparent" data-transparent="true">
+    <div class="navbar-inner">
+      <a href="../../../index.html" class="navbar-brand">
+        <img src="../../../assets/images/logo.png" alt="Trogon's Perch Logo" class="navbar-brand__logo-img" />
+        <span class="navbar-brand__name">Trogon's Perch</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="../../../index.html" class="nav-link">Home</a></li>
+        <li><a href="../accommodations/accommodations.html" class="nav-link">Accommodations</a></li>
+        <li><a href="../experiences/experiences.html" class="nav-link">Experiences</a></li>
+        <li><a href="../gallery/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="../about/about.html" class="nav-link">About</a></li>
+        <li><a href="../contact/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="../../customer/dashboard/dashboard.html" class="btn-nav-login">My Account</a>
+        <a href="../../../index.html" class="btn-nav-book">Back to Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Step Progress Indicator Bar -->
+  <div class="booking-progress-bar">
+    <div class="container">
+      <ul class="booking-progress-steps">
+        <li class="progress-step is-complete">
+          <span class="step-num-badge">&check;</span>
+          <span>Dates &amp; Guests</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step is-complete">
+          <span class="step-num-badge">&check;</span>
+          <span>Select Room</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step is-complete">
+          <span class="step-num-badge">&check;</span>
+          <span>Guest Info</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step is-complete">
+          <span class="step-num-badge">&check;</span>
+          <span>Summary</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step is-active">
+          <span class="step-num-badge">5</span>
+          <span>Confirmation</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <section class="section-pad" style="background-color: var(--color-beige); min-height: 75vh;">
+    <div class="container" style="text-align: center;">
+      
+      <div style="width: 72px; height: 72px; border-radius: 50%; background-color: var(--color-forest); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(22, 40, 28, 0.25);">
+        &check;
+      </div>
+
+      <h1 id="booking-confirmation-title" class="section-title">Checking payment status…</h1>
+      <p id="booking-confirmation-message" class="section-subtitle" style="margin-bottom: 3rem; max-width: 64ch; margin-left: auto; margin-right: auto;">
+        We are checking your reservation. This page will update when its status is confirmed.
+      </p>
+
+      <div class="confirmation-card-box">
+        <div style="text-align: left;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--color-copper); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 0.25rem;">RESERVATION REFERENCE</div>
+          <div id="booking-confirmation-reference" style="font-family: var(--font-sans); font-size: 1.6rem; font-weight: 700; color: var(--color-forest-dark); border-bottom: 1px solid rgba(22, 40, 28, 0.08); padding-bottom: 1rem; margin-bottom: 1.25rem;">—</div>
+
+          <h3 id="booking-confirmation-room" style="font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--color-forest-dark); margin-bottom: 0.5rem;">—</h3>
+          <p id="booking-confirmation-check-in" style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.25rem;"></p>
+          <p id="booking-confirmation-check-out" style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.25rem;"></p>
+          <p id="booking-confirmation-guests" style="font-size: 0.85rem; color: var(--color-text-muted); border-bottom: 1px solid rgba(22, 40, 28, 0.08); padding-bottom: 1.25rem; margin-bottom: 1.25rem;"></p>
+
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.875rem; color: var(--color-text-muted);">Full Reservation Amount</span>
+            <span id="booking-confirmation-total" style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--color-forest);">—</span>
+          </div>
+        </div>
+
+        <div class="reservation-status-box" style="display:flex;align-items:center;justify-content:center;min-height:180px;padding:1.5rem;">
+          <div>
+            <div style="font-size: 0.8125rem; font-weight: 700; color: var(--color-forest-dark); margin-bottom: 0.4rem;">Reservation status</div>
+            <div id="booking-confirmation-status" role="status" style="font-size: 0.875rem; color: var(--color-text-muted);">Checking with payment provider…</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="booking-food-order" id="booking-food-order" hidden>
+        <div>
+          <h2 id="booking-food-order-heading">Would you like food during your stay?</h2>
+          <p id="booking-food-order-description">Order from the menu for this room booking. Food checkout and payment are separate, and you can skip this anytime.</p>
+        </div>
+        <a id="booking-food-order-action" class="btn btn-primary" href="../menu/menu.html">Choose food for this stay</a>
+      </aside>
+
+      <div class="booking-confirmation-actions" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 3.5rem; flex-wrap: wrap;">
+        <button id="booking-print-receipt" class="btn btn-outline" type="button" disabled style="border-radius: 50px; padding: 0.85rem 1.75rem;">
+          🖨 Download Receipt
+        </button>
+        <a href="../../customer/dashboard/dashboard.html" class="btn btn-primary" style="border-radius: 50px; padding: 0.85rem 1.75rem;">View My Reservations</a>
+        <a id="booking-confirmation-message-link" href="../../customer/messages/messages.html" class="btn-link" style="font-size: 0.9rem; margin-left: 1rem; color: var(--color-forest-dark); text-decoration: underline;">Message the resort about this booking</a>
+        <a href="../../../index.html" class="btn-link" style="font-size: 0.9rem; margin-left: 1rem; color: var(--color-forest-dark); text-decoration: underline;">Back to Home</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Complete Site Footer -->
+  <div data-site-footer="full"></div>
+
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/global.js?v=20261207a"></script>
+  <script src="../../../assets/js/booking-auth.js?v=20261123a"></script>
+  <script src="../../../assets/js/booking-flow.js?v=20261204a-linked-orders-pending-food"></script>
+  <script src="../../../assets/js/booking-receipt.js?v=20261217a"></script>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../../../assets/js/animations.js?v=20261122d"></script>
+</body>
+</html>

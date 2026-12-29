@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configure resort contact details, booking holds, food charges, payment availability, and admin alerts.">
+  <title>Settings | Trogon's Perch Admin</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <style>
+    .backup-restore-section { margin-bottom: 36px; }
+    .backup-restore-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 20px;
+    }
+    .backup-restore-card {
+      padding: 18px;
+      border: 1px solid #e0e4df;
+      border-radius: 12px;
+      background: #fafbf9;
+    }
+    .backup-restore-card h3 {
+      color: #1a2a20;
+      font: 600 1rem var(--font-sans);
+    }
+    .backup-restore-card p {
+      margin-top: 7px;
+      color: #68796d;
+      font-size: .8125rem;
+      line-height: 1.55;
+    }
+    .backup-restore-card .admin-button { margin-top: 14px; }
+    .backup-restore-file {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid #d8ded8;
+      border-radius: 8px;
+      background: #fff;
+      color: #34493b;
+      font: inherit;
+      font-size: .8125rem;
+    }
+    .backup-restore-state {
+      margin: 0 20px 20px;
+      padding: 12px 14px;
+      border: 1px solid #dce5dc;
+      border-radius: 9px;
+      color: #34493b;
+      background: #f8faf7;
+      font-size: .8125rem;
+      line-height: 1.5;
+    }
+    .backup-restore-state.is-error {
+      border-color: #e6bbbb;
+      color: #8e2929;
+      background: #fff7f7;
+    }
+    @media (max-width: 680px) {
+      .backup-restore-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="admin-app">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="settings"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Settings</h1>
+          <p>These saved settings apply to new bookings, food orders, guest contact details, and admin alerts.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="admin-button button-outline" id="system-status-refresh" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.7 16a8 8 0 0 0 13.7 1.5L20 12M4 17v-5h5M19.3 8A8 8 0 0 0 5.6 6.5L4 12"/></svg>
+            <span>Refresh status</span>
+          </button>
+        </div>
+      </header>
+
+      <p class="admin-page-state" id="settings-state" role="status" aria-live="polite">Loading saved settings…</p>
+      <form id="system-settings-form" aria-busy="true">
+        <section class="admin-panel system-settings-section" aria-labelledby="contact-settings-title">
+          <div class="admin-panel__header">
+            <h2 class="admin-panel__title" id="contact-settings-title">Resort contact details</h2>
+          </div>
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="resort-email">Public email</label>
+              <input id="resort-email" name="resort_email" type="email" maxlength="180" required>
+            </div>
+            <div class="admin-field">
+              <label for="resort-phone">Public phone</label>
+              <input id="resort-phone" name="resort_phone" type="tel" maxlength="30" required>
+            </div>
+            <div class="admin-field admin-field--full">
+              <label for="resort-address">Resort address</label>
+              <input id="resort-address" name="resort_address" type="text" maxlength="255" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel system-settings-section" aria-labelledby="booking-settings-title">
+          <div class="admin-panel__header">
+            <h2 class="admin-panel__title" id="booking-settings-title">Booking rules</h2>
+          </div>
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="booking-hold-minutes">Payment hold duration</label>
+              <div class="system-settings-input-suffix">
+                <input id="booking-hold-minutes" name="booking_hold_minutes" type="number" min="5" max="120" step="1" required>
+                <span>minutes</span>
+              </div>
+              <small>Applies to new unpaid reservations only. Existing holds keep their original expiry time.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel system-settings-section" aria-labelledby="food-settings-title">
+          <div class="admin-panel__header">
+            <h2 class="admin-panel__title" id="food-settings-title">Food order charges</h2>
+          </div>
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="food-vat-percent">VAT</label>
+              <div class="system-settings-input-suffix">
+                <input id="food-vat-percent" name="food_vat_percent" type="number" min="0" max="30" step="0.01" required>
+                <span>%</span>
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="food-service-percent">Service charge</label>
+              <div class="system-settings-input-suffix">
+                <input id="food-service-percent" name="food_service_percent" type="number" min="0" max="30" step="0.01" required>
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+          <p class="system-settings-help">These charges apply to new food orders only. Saved orders keep their original totals.</p>
+        </section>
+
+        <section class="admin-panel system-settings-section" aria-labelledby="payment-settings-title">
+          <div class="admin-panel__header">
+            <h2 class="admin-panel__title" id="payment-settings-title">Payment availability</h2>
+          </div>
+          <div class="system-settings-toggle-grid">
+            <label class="system-settings-toggle">
+              <input name="gcash_enabled" type="checkbox">
+              <span><strong>GCash</strong><small>Allow GCash for new bookings and food orders.</small></span>
+            </label>
+            <label class="system-settings-toggle">
+              <input name="card_enabled" type="checkbox">
+              <span><strong>Credit / debit card</strong><small>Allow card payments for new bookings and food orders.</small></span>
+            </label>
+          </div>
+          <p class="system-settings-help">Cash-at-property and cash-on-delivery options are not affected. Disabling a method does not change existing transactions.</p>
+        </section>
+
+        <section class="admin-panel system-settings-section" aria-labelledby="notification-settings-title">
+          <div class="admin-panel__header">
+            <h2 class="admin-panel__title" id="notification-settings-title">Admin dashboard alerts</h2>
+          </div>
+          <div class="system-settings-toggle-grid">
+            <label class="system-settings-toggle">
+              <input name="notify_reservations" type="checkbox">
+              <span><strong>Reservations</strong><small>Show new and updated reservation alerts.</small></span>
+            </label>
+            <label class="system-settings-toggle">
+              <input name="notify_food_orders" type="checkbox">
+              <span><strong>Food orders and payments</strong><small>Show submitted food orders and payment alerts.</small></span>
+            </label>
+            <label class="system-settings-toggle">
+              <input name="notify_guest_messages" type="checkbox">
+              <span><strong>Guest messages</strong><small>Show unread transaction messages.</small></span>
+            </label>
+            <label class="system-settings-toggle">
+              <input name="notify_contact_inquiries" type="checkbox">
+              <span><strong>Contact inquiries</strong><small>Show submitted contact inquiries.</small></span>
+            </label>
+          </div>
+          <p class="system-settings-help">These controls filter the admin Notifications feed. They do not enable email or SMS delivery.</p>
+        </section>
+
+        <div class="system-settings-actions">
+          <button class="admin-button button-primary" id="system-settings-save" type="submit" disabled>Save settings</button>
+        </div>
+      </form>
+
+      <section class="admin-panel system-setup-section">
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title">Connected services</h2>
+        </div>
+        <p>Check whether required services are configured. Credentials stay in server configuration and are never shown here.</p>
+        <p class="admin-page-state" id="system-status-state" role="status" aria-live="polite">Checking service configuration…</p>
+        <section id="system-status-grid" class="system-status-grid" aria-label="Connected services" aria-busy="true"></section>
+      </section>
+      <section class="admin-panel system-setup-section backup-restore-section" aria-labelledby="backup-restore-title">
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title" id="backup-restore-title">Backup &amp; Restore</h2>
+        </div>
+        <p>Download a complete SQL backup or restore the database from a backup created by this tool.</p>
+        <div class="backup-restore-grid">
+          <article class="backup-restore-card">
+            <h3>Create database backup</h3>
+            <p>Downloads all database tables and transaction records as a SQL file. Keep this file in a secure location.</p>
+            <button class="admin-button button-outline" id="backup-download-btn" type="button">Download backup</button>
+          </article>
+          <article class="backup-restore-card">
+            <h3>Restore database</h3>
+            <p>Replace the current database with a backup file. This is destructive and cannot be undone without another backup.</p>
+            <form id="backup-restore-form">
+              <label for="backup-file">Database backup file (.sql)</label>
+              <input class="backup-restore-file" id="backup-file" name="backup_file" type="file" accept=".sql,text/plain,application/sql" required>
+              <button class="admin-button button-primary" id="backup-restore-btn" type="submit">Restore database</button>
+            </form>
+          </article>
+        </div>
+        <p class="backup-restore-state" id="backup-restore-state" role="status" aria-live="polite">
+          Backup and restore actions are available only to administrators.
+        </p>
+      </section>
+      <section class="admin-panel system-setup-section">
+        <h2>Other operations</h2>
+        <div class="system-shortcuts">
+          <a class="admin-button button-outline" href="../accommodations/accommodations.html">Accommodations &amp; rates</a>
+          <a class="admin-button button-outline" href="../availability/availability.html">Availability blocks</a>
+          <a class="admin-button button-outline" href="../menu/menu.html">Food menu</a>
+          <a class="admin-button button-outline" href="../orders/orders.html">Food orders</a>
+          <a class="admin-button button-outline" href="../profile/profile.html">Admin account &amp; password</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-system-settings.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-backup-restore.js?v=20261214a"></script>
+  <script src="../../../assets/js/admin-system-status.js?v=20261122f"></script>
+</body>
+</html>

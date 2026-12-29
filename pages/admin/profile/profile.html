@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trogon's Perch admin profile — manage your account details, security, and preferences.">
+  <title>Admin Profile | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app">
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="admin-sidebar" data-current="profile"></aside>
+
+  <main class="admin-main">
+
+    <!-- ═══ Page Heading ═══ -->
+    <header class="page-heading">
+      <div>
+        <h1>Admin Profile</h1>
+        <p>Manage the details associated with your admin account</p>
+      </div>
+      <div class="heading-actions">
+        <span class="heading-user" id="admin-heading-user"></span>
+      </div>
+    </header>
+
+    <!-- ═══ Profile Layout ═══ -->
+    <div class="profile-layout">
+
+      <!-- ── Left Column: Identity Card ── -->
+      <aside class="profile-sidebar">
+
+        <!-- Identity Card -->
+        <article class="admin-panel profile-identity-card">
+          <div class="profile-cover">
+            <div class="profile-cover-bg" id="profile-cover-bg"></div>
+            <button class="profile-cover-edit" id="profile-cover-edit" type="button" aria-label="Change profile background">
+              Change cover
+            </button>
+            <div class="profile-avatar-wrap">
+              <img class="profile-avatar" id="profile-avatar" src="../../../assets/images/logo.svg" alt="Trogon's Perch logo">
+              <button class="profile-avatar-edit" id="profile-avatar-edit" type="button" aria-label="Change profile photo">✎</button>
+            </div>
+          </div>
+          <input id="profile-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <input id="profile-cover-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="profile-identity">
+            <h2 id="display-name">Loading admin profile…</h2>
+            <span class="profile-role-badge">Admin</span>
+            <p class="profile-member-since" id="profile-member-since">Loading account details…</p>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="profile-quick-stats">
+            <div class="profile-stat">
+              <strong id="profile-bookings-count">—</strong>
+              <small>Reservations on record</small>
+            </div>
+            <div class="profile-stat">
+              <strong id="profile-guests-count">—</strong>
+              <small>Unique guests</small>
+            </div>
+            <div class="profile-stat">
+              <strong id="profile-status-value">—</strong>
+              <small>Account status</small>
+            </div>
+          </div>
+          <p class="profile-image-state" id="profile-image-state" role="status" aria-live="polite"></p>
+
+        </article>
+
+        <!-- Recent Activity -->
+        <article class="admin-panel profile-activity-card">
+          <h3>Recent Activity</h3>
+          <p class="activity-intro">Latest changes recorded from the admin panel.</p>
+          <ul class="activity-list" id="profile-activity-list">
+            <li class="activity-item">Loading recorded activity…</li>
+          </ul>
+        </article>
+
+      </aside>
+
+      <!-- ── Right Column: Edit Forms ── -->
+      <div class="profile-main-col">
+
+        <!-- Personal Information -->
+        <article class="admin-panel profile-form-card" id="personal-info-card">
+          <div class="profile-card-header">
+            <div>
+              <h3>Personal Information</h3>
+              <p>These details are saved to your admin account.</p>
+            </div>
+            <span class="profile-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          </div>
+
+          <form id="personal-info-form">
+            <div class="profile-form-grid">
+              <label class="profile-field">
+                <span>First Name</span>
+                <input type="text" id="first-name" autocomplete="given-name" required>
+              </label>
+              <label class="profile-field">
+                <span>Last Name</span>
+                <input type="text" id="last-name" autocomplete="family-name" required>
+              </label>
+              <label class="profile-field">
+                <span>Email Address</span>
+                <input type="email" id="email" autocomplete="email" required>
+              </label>
+              <label class="profile-field">
+                <span>Phone Number</span>
+                <input type="tel" id="phone" autocomplete="tel">
+              </label>
+            </div>
+
+            <div class="profile-form-actions">
+              <span class="profile-saved-text" id="profile-state" role="status" aria-live="polite"></span>
+              <button class="admin-button button-outline" id="discard-personal" type="button">Discard</button>
+              <button class="admin-button button-primary" id="save-personal" type="submit">Save Changes</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Security & Password -->
+        <article class="admin-panel profile-form-card" id="security-card">
+          <div class="profile-card-header">
+            <div>
+              <h3>Security &amp; Password</h3>
+              <p>Verify your current password before setting a new one.</p>
+            </div>
+            <span class="profile-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
+          </div>
+
+          <form id="security-form">
+            <div class="profile-form-grid">
+              <label class="profile-field profile-field--full">
+                <span>Current Password</span>
+                <div class="password-input-wrap">
+                  <input type="password" id="current-password" autocomplete="current-password" required>
+                  <button type="button" class="password-toggle" data-target="current-password" aria-label="Show current password" aria-pressed="false">Show</button>
+                </div>
+              </label>
+              <label class="profile-field">
+                <span>New Password</span>
+                <div class="password-input-wrap">
+                  <input type="password" id="new-password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                  <button type="button" class="password-toggle" data-target="new-password" aria-label="Show new password" aria-pressed="false">Show</button>
+                </div>
+              </label>
+              <label class="profile-field">
+                <span>Confirm New Password</span>
+                <div class="password-input-wrap">
+                  <input type="password" id="confirm-password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                  <button type="button" class="password-toggle" data-target="confirm-password" aria-label="Show password confirmation" aria-pressed="false">Show</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="password-strength-wrap" id="password-strength-wrap">
+              <div class="password-strength-track" id="password-strength-track" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                <div class="password-strength-bar" id="password-strength-bar"></div>
+              </div>
+              <span class="password-strength-label" id="password-strength-label"></span>
+            </div>
+
+            <div class="profile-form-actions">
+              <span class="profile-saved-text" id="security-state" role="status" aria-live="polite"></span>
+              <button class="admin-button button-primary" id="save-security" type="submit">Update Password</button>
+            </div>
+          </form>
+        </article>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+<script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="../../../assets/js/animations.js"></script>
+<script src="../../../assets/js/admin-profile-data.js?v=20261202d"></script>
+</body>
+</html>

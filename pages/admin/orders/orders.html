@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Orders | Trogon's Perch Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <style>
+    .order-actions { display:grid; gap:8px; min-width:0; }
+    .order-refund-pending { display:grid; gap:5px; padding-top:6px; border-top:1px solid #e8e4dc; }
+    .order-refund-dialog { position:fixed; inset:0; box-sizing:border-box; width:min(540px,calc(100vw - 24px)); max-width:calc(100vw - 24px); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); margin:auto; overflow-y:auto; overscroll-behavior:contain; padding:0; border:0; border-radius:16px; color:#1a2a20; box-shadow:0 24px 80px #10201540; }
+    .order-refund-dialog::backdrop { background:#10201580; backdrop-filter:blur(3px); }
+    .order-refund-dialog__header,.order-refund-dialog__footer { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; }
+    .order-refund-dialog__header { border-bottom:1px solid #eeeae2; }
+    .order-refund-dialog__header h2 { margin:0; font-size:1.2rem; }
+    .order-refund-dialog__intro { margin:14px 24px 0; color:#6b7a6f; font-size:.875rem; line-height:1.5; }
+    .order-refund-dialog__close { border:0; background:transparent; color:#526258; font-size:1.5rem; cursor:pointer; }
+    .order-refund-form { margin:0; }
+    .order-refund-form__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:18px 24px; }
+    .order-refund-form label { display:grid; gap:6px; color:#526258; font-size:.8125rem; font-weight:600; }
+    .order-refund-form input,.order-refund-form select,.order-refund-form textarea { width:100%; min-height:42px; border:1px solid #e0dcd5; border-radius:8px; padding:9px 11px; background:#fff; color:#1a2a20; font:inherit; }
+    .order-refund-form textarea { min-height:82px; resize:vertical; }
+    .order-refund-form__wide { grid-column:1/-1; }
+    .order-refund-dialog__footer { justify-content:flex-end; border-top:1px solid #eeeae2; }
+    .admin-order-status-filter { position:relative; width:100%; min-width:0; }
+    .admin-order-status-filter__trigger { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-width:0; min-height:42px; padding:8px 12px; border:1px solid #d9ded8; border-radius:8px; background:#fff; color:#1a2a20; font:inherit; text-align:left; cursor:pointer; }
+    .admin-order-status-filter__trigger:focus-visible,.admin-order-status-filter__option:focus-visible { outline:3px solid #5b8f70; outline-offset:2px; }
+    .admin-order-status-filter__current { min-width:0; overflow-wrap:anywhere; }
+    .admin-order-status-filter__chevron { flex:none; width:10px; height:10px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); }
+    .admin-order-status-filter__options { position:fixed; z-index:1200; top:0; left:0; display:grid; gap:2px; max-height:min(320px,42dvh); overflow-y:auto; overscroll-behavior:contain; padding:5px; border:1px solid #d9ded8; border-radius:10px; background:#fff; box-shadow:0 12px 30px #10201526; }
+    .admin-order-status-filter__option { width:100%; min-height:40px; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:#1a2a20; font:inherit; text-align:left; cursor:pointer; }
+    .admin-order-status-filter__option[aria-selected="true"] { background:#edf4ee; color:#244d35; font-weight:600; }
+    .admin-order-status-filter__option:hover { background:#f3f5f2; }
+    .admin-order-status-filter__option[aria-selected="true"]:hover { background:#e4efe6; }
+    @media(max-width:640px) { .order-refund-form__grid { grid-template-columns:1fr; padding:16px; } .order-refund-form__wide { grid-column:auto; } .order-refund-dialog__header,.order-refund-dialog__footer { padding:16px; } .order-refund-dialog__intro { margin-left:16px; margin-right:16px; } }
+  </style>
+</head>
+<body class="admin-app admin-orders-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="orders"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Food Orders</h1>
+          <p>Submitted food orders, payments, refunds, and preparation status. Refunds are recorded separately and never erase the order.</p>
+          <p>COD orders wait for staff confirmation. Online orders must be verified before acceptance. Save each next step to move an order through confirmed, preparing, ready, and completed; customers see progress on My Food Orders.</p>
+        </div>
+        <div class="heading-actions"><span class="heading-user"></span></div>
+      </header>
+      <p class="admin-page-state" id="menu-orders-state" role="status" aria-live="polite">Loading saved orders…</p>
+      <section class="admin-panel admin-page-section admin-page-section--last" aria-label="Saved food orders">
+        <div class="admin-panel__header"><h2 class="admin-panel__title">Saved food orders</h2></div>
+        <div class="admin-table-toolbar">
+          <label class="admin-table-search">
+            <span class="admin-sr-only">Search food orders</span>
+            <input id="menu-orders-search" type="search" placeholder="Search reference, guest, or item">
+          </label>
+          <div class="admin-order-status-filter" id="menu-orders-status-filter">
+            <span class="admin-sr-only" id="menu-orders-status-label">Filter food orders by status</span>
+            <select id="menu-orders-status" class="admin-sr-only" tabindex="-1" aria-hidden="true" hidden>
+              <option value="">All order statuses</option>
+              <option value="pending_payment">Pending payment</option>
+              <option value="paid">Paid</option>
+              <option value="pending_confirmation">Pending confirmation</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <button id="menu-orders-status-trigger" class="admin-order-status-filter__trigger" type="button" aria-labelledby="menu-orders-status-label menu-orders-status-current" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu-orders-status-options">
+              <span class="admin-order-status-filter__current" id="menu-orders-status-current">All order statuses</span>
+              <span class="admin-order-status-filter__chevron" aria-hidden="true"></span>
+            </button>
+            <div class="admin-order-status-filter__options" id="menu-orders-status-options" role="listbox" aria-label="Order status" hidden></div>
+          </div>
+          <span id="menu-orders-filter-count" class="admin-table-toolbar__count" aria-live="polite"></span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--wide admin-orders-table">
+            <caption class="admin-sr-only">Saved food orders, payments, fulfillment details, and available actions</caption>
+            <thead>
+              <tr><th scope="col">Reference / Date</th><th scope="col">Customer</th><th scope="col">Order items</th><th scope="col">Details</th><th scope="col">Status</th><th scope="col">Update</th></tr>
+            </thead>
+            <tbody id="menu-orders-list">
+              <tr><td class="data-empty" colspan="6">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="order-refund-dialog" id="order-refund-dialog" aria-labelledby="order-refund-title" aria-describedby="order-refund-intro">
+    <div class="order-refund-dialog__header">
+      <h2 id="order-refund-title">Record refund</h2>
+      <button class="order-refund-dialog__close" id="order-refund-dialog-close" type="button" aria-label="Close refund form">×</button>
+    </div>
+    <p class="order-refund-dialog__intro" id="order-refund-intro"></p>
+    <form class="order-refund-form" id="order-refund-form">
+      <div class="order-refund-form__grid">
+        <label>Amount (PHP)
+          <input id="order-refund-amount" name="amount_pesos" type="number" min="1" step="1" required>
+        </label>
+        <label>Refund method
+          <select name="method" required>
+            <option value="gcash_paymongo">GCash (PayMongo)</option>
+            <option value="card_paymongo">Card (PayMongo)</option>
+            <option value="gcash_xendit">GCash (Xendit)</option>
+            <option value="card_xendit">Card (Xendit)</option>
+            <option value="cash">Cash</option>
+          </select>
+        </label>
+        <label class="order-refund-form__wide">Transfer reference (optional)
+          <input name="external_reference" maxlength="160">
+        </label>
+        <label class="order-refund-form__wide">Reason
+          <textarea name="note" maxlength="500" required></textarea>
+        </label>
+      </div>
+      <div class="order-refund-dialog__footer">
+        <button class="btn btn-outline btn-sm" id="order-refund-dialog-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary btn-sm" type="submit">Save pending refund</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-contained-dropdowns.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-orders-data.js?v=20261204a-linked-orders"></script>
+</body>
+</html>

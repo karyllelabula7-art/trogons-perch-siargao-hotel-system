@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review new bookings, food orders, guest messages, and account activity.">
+  <title>Notifications | Trogon's Perch Admin</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+</head>
+<body class="admin-app admin-notifications-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="notifications"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Notifications</h1>
+          <p>Review new reservations, food orders, payments, refunds, guest messages, and contact inquiries.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="admin-button button-outline" id="notifications-refresh" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.7 16a8 8 0 0 0 13.7 1.5L20 12M4 17v-5h5M19.3 8A8 8 0 0 0 5.6 6.5L4 12"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+      <p class="admin-page-state" id="notifications-state" role="status" aria-live="polite">Loading saved database events…</p>
+      <section id="notifications-layout" class="notification-feed" aria-label="Recent notifications" aria-live="polite" hidden></section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-notifications-data.js?v=20261202a"></script>
+</body>
+</html>

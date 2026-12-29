@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Trogon's Perch — Luxury Coastal Sanctuary & Eco-Resort in Siargao Island, Philippines. Experience quiet luxury." />
+    <title>Trogon's Perch | Siargao Island Sanctuary</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/favicon.svg?v=3" />
+    <link rel="stylesheet" href="assets/css/global.css?v=20261122d" />
+    <link rel="stylesheet" href="assets/css/navbar.css?v=20261208b" />
+    <link rel="stylesheet" href="assets/css/nav-user.css?v=20261202b" />
+    <link rel="stylesheet" href="assets/css/home.css?v=20261208d" />
+    <link rel="stylesheet" href="assets/css/home-splash.css?v=20261207a" />
+    <link rel="stylesheet" href="assets/css/toast-notifications.css?v=20261202a" />
+    <link rel="stylesheet" href="assets/css/footer.css?v=20261123a" />
+    <script src="assets/js/toast-notifications.js?v=20261202a" defer></script>
+    <script src="assets/js/home-splash.js?v=20261208a" defer></script>
+  </head>
+  <body>
+    <nav class="navbar is-transparent" data-transparent="true">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="assets/images/logo.png"
+            alt="Trogon's Perch Logo"
+            class="navbar-brand__logo-img" />
+          <span class="navbar-brand__name">Trogon's Perch</span>
+        </a>
+
+        <ul class="navbar-links">
+          <li><a href="index.html" class="nav-link is-active">Home</a></li>
+          <li>
+            <a
+              href="pages/public/accommodations/accommodations.html"
+              class="nav-link"
+              >Accommodations</a
+            >
+          </li>
+          <li>
+            <a href="pages/public/experiences/experiences.html" class="nav-link"
+              >Experiences</a
+            >
+          </li>
+          <li>
+            <a href="pages/public/gallery/gallery.html" class="nav-link"
+              >Gallery</a
+            >
+          </li>
+          <li>
+            <a href="pages/public/menu/menu.html" class="nav-link">Menu</a>
+          </li>
+          <li>
+            <a href="pages/public/about/about.html" class="nav-link">About</a>
+          </li>
+          <li>
+            <a href="pages/public/contact/contact.html" class="nav-link"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <a href="pages/auth/login/login.html" class="btn-nav-login"
+            >Sign In</a
+          >
+          <a href="pages/public/booking/step-1-dates.html" class="btn-nav-book"
+            >Book Stay</a
+          >
+        </div>
+
+        <div class="navbar-hamburger" aria-label="Toggle menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="navbar-mobile-menu">
+      <a href="index.html" class="mobile-nav-link is-active">Home</a>
+      <a
+        href="pages/public/accommodations/accommodations.html"
+        class="mobile-nav-link"
+        >Accommodations</a
+      >
+      <a
+        href="pages/public/experiences/experiences.html"
+        class="mobile-nav-link"
+        >Experiences</a
+      >
+      <a href="pages/public/gallery/gallery.html" class="mobile-nav-link"
+        >Gallery</a
+      >
+      <a href="pages/public/menu/menu.html" class="mobile-nav-link">Menu</a>
+      <a href="pages/public/about/about.html" class="mobile-nav-link">About</a>
+      <a href="pages/public/contact/contact.html" class="mobile-nav-link"
+        >Contact</a
+      >
+      <div class="mobile-nav-divider"></div>
+      <div class="mobile-nav-actions">
+        <a href="pages/auth/login/login.html" class="btn btn-outline"
+          >Sign In</a
+        >
+        <a href="pages/public/booking/step-1-dates.html" class="btn btn-primary"
+          >Book Stay</a
+        >
+      </div>
+    </div>
+
+    <section class="hero-home">
+      <div class="hero-home__layout">
+        <div class="hero-home__content reveal">
+          <span class="hero-home__eyebrow">A PRIVATE ISLAND RETREAT</span>
+          <h1 class="hero-home__title">
+            Your Tropical Sanctuary <em>in Siargao</em>
+          </h1>
+          <p class="hero-home__subtitle">
+            Exclusive oceanfront villas and eco-luxury suites surrounded by
+            native palms. Experience quiet luxury where coastal silence meets
+            authentic island living.
+          </p>
+          <div class="hero-home__actions">
+            <a
+              href="pages/public/accommodations/accommodations.html"
+              class="hero-home__primary-link">
+              Explore our stays <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#booking-availability" class="hero-home__secondary-link">
+              Plan your visit
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-home__visual reveal">
+          <img
+            class="hero-home__image"
+            src="assets/images/hero-bg.jpg"
+            alt="Infinity pool overlooking the ocean at Trogon's Perch"
+            fetchpriority="high" />
+          <figcaption class="hero-home__visual-caption">
+            <span class="hero-home__visual-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </span>
+            <span>
+              <strong>Pacifico, Siargao</strong>
+              <small>Where the island slows down</small>
+            </span>
+          </figcaption>
+          <span class="hero-home__visual-seal" aria-hidden="true">
+            <span>SIARGAO</span>
+            <small>ISLAND LIVING</small>
+          </span>
+        </figure>
+      </div>
+    </section>
+
+    <div class="booking-bar-container reveal" id="booking-availability">
+      <form class="booking-bar-card">
+        <div class="booking-bar__item">
+          <span class="booking-bar__label">Check-in</span>
+          <input
+            type="date"
+            id="home-booking-checkin"
+            class="booking-bar__input"
+            required />
+        </div>
+        <div class="booking-bar__item">
+          <span class="booking-bar__label">Check-out</span>
+          <input
+            type="date"
+            id="home-booking-checkout"
+            class="booking-bar__input"
+            required />
+        </div>
+        <div class="booking-bar__item">
+          <span class="booking-bar__label">Guests</span>
+          <select class="booking-bar__input" id="home-booking-guests">
+            <option value="1">1 Adult, 0 Children</option>
+            <option value="2" selected>2 Adults, 0 Children</option>
+            <option value="3">3 Adults, 0 Children</option>
+            <option value="4">4 Adults, 0 Children</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">
+          Check Availability
+        </button>
+      </form>
+    </div>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="philosophy-grid">
+          <div class="reveal">
+            <span class="section-eyebrow">OUR PHILOSOPHY &amp; SANCTUARY</span>
+            <h2 class="section-title">
+              Sown in the wild beauty of <em>Siargao's native palms.</em>
+            </h2>
+            <p class="section-subtitle">
+              Trogon's Perch was born out of a desire to create a mindful escape
+              by celebrating the island's unique architecture and flora. Nestled
+              away from crowded tourist strips in pure silence, each sanctuary
+              villa blends handcrafted bamboo architecture with modern tropical
+              luxury.
+            </p>
+
+            <div class="philosophy-bullets">
+              <div class="philosophy-bullet">
+                <span class="philosophy-bullet__num">1</span>
+                <div>
+                  <h4 class="philosophy-bullet__title">
+                    Unspoiled Coastal Location
+                  </h4>
+                  <p class="philosophy-bullet__desc">
+                    Tucked between coconut groves and quiet shores, offering
+                    unmatched privacy.
+                  </p>
+                </div>
+              </div>
+              <div class="philosophy-bullet">
+                <span class="philosophy-bullet__num">2</span>
+                <div>
+                  <h4 class="philosophy-bullet__title">
+                    Native Sustainable Architecture
+                  </h4>
+                  <p class="philosophy-bullet__desc">
+                    Handcrafted with local coconut wood, woven rattan, and
+                    natural stone finishings.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy-image-box reveal">
+            <img
+              src="assets/images/t5.jpg"
+              alt="Trogon's Perch building at golden hour" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="amenities-strip" aria-label="Resort amenities">
+      <div class="amenities-strip__wrapper" role="region" aria-roledescription="carousel" aria-label="Resort amenities carousel">
+        <div class="amenities-strip__viewport" aria-label="Amenity slides">
+          <div class="amenities-strip__track" id="amenities-strip-track">
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2 12h20M2 17h20M2 7h20" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Oceanfront Pools</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Private Water Shuttles</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Coastal Dining &amp; Bar</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Pure Forest Sauna</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">In-room Massages</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Sanctuary Concierge</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Sunset Yoga Deck</span>
+            </div>
+            <div class="amenity-item">
+              <div class="amenity-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-3.3 3.3-2-.5c-.3-.1-.7 0-.9.2l-.4.4c-.2.2-.2.6 0 .8l2.7 2.7c.2.2.6.2.8 0l.4-.4c.2-.2.3-.6.2-.9l-.5-2L9.5 15l3.7 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z" />
+                </svg>
+              </div>
+              <span class="amenity-item__label">Airport Transfers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="accom-section-header reveal">
+          <div>
+            <span class="section-eyebrow">&bull; ACCOMMODATIONS</span>
+            <h2 class="section-title">
+              Curated Spaces for <em>Silent Luxury</em>
+            </h2>
+          </div>
+          <a
+            href="pages/public/accommodations/accommodations.html"
+            class="btn-link-arrow"
+            >View All Accommodations &rarr;</a
+          >
+        </div>
+        <div class="catalog-category-filters" id="public-room-filters" aria-label="Filter accommodations" hidden></div>
+        <p id="public-room-state" role="status" aria-live="polite">Loading published accommodations…</p>
+        <div class="accom-card-grid" id="public-room-catalog" hidden></div>
+      </div>
+    </section>
+
+
+
+    <section class="section-pad" style="background-color: var(--color-beige)">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">EXPERIENCES &amp; TOURS</span>
+          <h2 class="section-title">
+            Untouched Paths &amp; <em>Curated Journeys</em>
+          </h2>
+        </div>
+
+        <div class="exp-grid-4">
+          <div class="exp-card-tall reveal">
+            <img
+              class="exp-card-tall__bg"
+              src="assets/images/t4.jpg"
+              alt="Trogon's Perch infinity pool at sunset" />
+            <div class="exp-card-tall__overlay"></div>
+            <div class="exp-card-tall__content">
+              <span class="exp-card-tall__cat">Pool &amp; Lounge</span>
+              <h3 class="exp-card-tall__title">Infinity Pool Sunset Lounge</h3>
+              <a
+                href="pages/public/experiences/experiences.html"
+                class="exp-card-tall__link"
+                >Explore &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="exp-card-tall reveal">
+            <img
+              class="exp-card-tall__bg"
+              src="assets/images/g2.jpg"
+              alt="Trogon's Perch gym with ocean view" />
+            <div class="exp-card-tall__overlay"></div>
+            <div class="exp-card-tall__content">
+              <span class="exp-card-tall__cat">Fitness &amp; Wellness</span>
+              <h3 class="exp-card-tall__title">
+                On-site Gym &amp; Wellness Studio
+              </h3>
+              <a
+                href="pages/public/experiences/experiences.html"
+                class="exp-card-tall__link"
+                >Explore &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="exp-card-tall reveal">
+            <img
+              class="exp-card-tall__bg"
+              src="assets/images/t5.jpg"
+              alt="Trogon's Perch golden hour resort view" />
+            <div class="exp-card-tall__overlay"></div>
+            <div class="exp-card-tall__content">
+              <span class="exp-card-tall__cat">Sunset &amp; Relaxation</span>
+              <h3 class="exp-card-tall__title">Private Golden Hour Retreat</h3>
+              <a
+                href="pages/public/experiences/experiences.html"
+                class="exp-card-tall__link"
+                >Explore &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="exp-card-tall reveal">
+            <img
+              class="exp-card-tall__bg"
+              src="assets/images/d1.jpg"
+              alt="Romantic oceanview dining setup" />
+            <div class="exp-card-tall__overlay"></div>
+            <div class="exp-card-tall__content">
+              <span class="exp-card-tall__cat">Culinary &amp; Dining</span>
+              <h3 class="exp-card-tall__title">Private Oceanview Dining</h3>
+              <a
+                href="pages/public/experiences/experiences.html"
+                class="exp-card-tall__link"
+                >Explore &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">GALLERY &amp; MOMENTS</span>
+          <h2 class="section-title">Life Around <em>Trogon's Perch</em></h2>
+        </div>
+
+        <div class="gallery-grid-8">
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/t4.jpg" alt="Infinity pool at sunset" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/t1.jpg" alt="Trogon's Perch restaurant" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/r1.jpg" alt="Oceanfront room" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/r2.jpg" alt="Bedroom interior" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/f6.jpg" alt="Grilled fish dish" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/f5.jpg" alt="Gourmet burrata dish" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/g1.jpg" alt="Gym with ocean view" />
+          </div>
+          <div class="gallery-thumb reveal">
+            <img src="assets/images/d1.jpg" alt="Oceanview dining table" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="background-color: var(--color-cream)">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">TESTIMONIALS &amp; REVIEWS</span>
+          <h2 class="section-title">Beloved by <em>Wandering Spirits</em></h2>
+        </div>
+
+        <div class="reviews-grid-3">
+          <div class="review-card reveal">
+            <div class="review-card__stars">★★★★★</div>
+            <p class="review-card__quote">
+              "From the moment we arrived, we knew this was special. Waking up
+              to bird songs, the soft bamboo architecture, and private ocean
+              views made our honeymoon unforgettable."
+            </p>
+            <div>
+              <p class="review-card__author">Hannah &amp; David M.</p>
+              <p class="review-card__location">Sydney, Australia</p>
+            </div>
+          </div>
+
+          <div class="review-card reveal">
+            <div class="review-card__stars">★★★★★</div>
+            <p class="review-card__quote">
+              "Trogon's Perch strikes the perfect balance between raw nature and
+              refined luxury. The private surf guide service was the absolute
+              highlight of our trip."
+            </p>
+            <div>
+              <p class="review-card__author">Alexander K.</p>
+              <p class="review-card__location">Hamburg, Germany</p>
+            </div>
+          </div>
+
+          <div class="review-card reveal">
+            <div class="review-card__stars">★★★★★</div>
+            <p class="review-card__quote">
+              "Peaceful, sustainable, and utterly gorgeous. Watching the sunrise
+              from our Canopy Suite with local cacao was coastal living at its
+              finest."
+            </p>
+            <div>
+              <p class="review-card__author">Elena &amp; Patrick R.</p>
+              <p class="review-card__location">Tokyo, Japan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="location-box-v2 reveal">
+          <div class="location-box-v2__media">
+            <img
+              src="assets/images/t2.jpg"
+              alt="Siargao ocean view at Trogon's Perch" />
+            <div class="location-box-v2__overlay-center">
+              <a
+                href="https://maps.google.com/?q=1+Purok+Barangay+Pacifico,+San+Isidro,+Siargao+Island"
+                data-resort-map
+                target="_blank"
+                class="btn-view-more"
+                >View More &rarr;</a
+              >
+            </div>
+            <div class="location-box-v2__badge">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong>Barangay Pacifico</strong>
+                <span>San Isidro, Siargao Island</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-box-v2__content">
+            <span class="location-box-v2__eyebrow"
+              >&bull; LOCATION &amp; ARRIVAL</span
+            >
+            <h2 class="location-box-v2__title">
+              Find Your Way to <em>Trogon's Perch</em>
+            </h2>
+
+            <div class="location-info-list">
+              <div class="location-info-item">
+                <div class="location-info-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="location-info-label">RESORT ADDRESS</h4>
+                  <p class="location-info-text" data-resort-contact="address">
+                    1 Purok Barangay Pacifico, Siargao, San Isidro, Philippines,
+                    8420
+                  </p>
+                </div>
+              </div>
+
+              <div class="location-info-item">
+                <div class="location-info-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+                    <path
+                      d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-3.3 3.3-2-.5c-.3-.1-.7 0-.9.2l-.4.4c-.2.2-.2.6 0 .8l2.7 2.7c.2.2.6.2.8 0l.4-.4c.2-.2.3-.6.2-.9l-.5-2L9.5 15l3.7 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="location-info-label">HOW TO REACH US</h4>
+                  <p class="location-info-text">
+                    35-minute drive from Sayak Airport (IAO). Private
+                    air-conditioned transfers arranged upon request.
+                  </p>
+                </div>
+              </div>
+
+              <div class="location-info-item">
+                <div class="location-info-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.44 2 2 0 0 1 3.54 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="location-info-label">DIRECT CONTACT</h4>
+                  <p class="location-info-text">
+                    <a href="tel:+639151228619" data-resort-contact="phone">0915 122 8619</a>
+                    &nbsp;&middot;&nbsp;
+                    <a href="mailto:trogonsperchsiargao@gmail.com" data-resort-contact="email"
+                      >trogonsperchsiargao@gmail.com</a
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-tags">
+              <span>Reservations</span>
+              <span>Outdoor Seating</span>
+              <span>Online Booking</span>
+              <span>Dine-in</span>
+            </div>
+
+            <a
+              href="https://maps.google.com/?q=1+Purok+Barangay+Pacifico,+San+Isidro,+Siargao+Island"
+              data-resort-map
+              target="_blank"
+              class="btn-location-map">
+              Open in Google Maps &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div data-site-footer="full"></div>
+
+    <div class="modal" id="booking-modal" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-container">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+
+        <ol class="booking-modal-progress" aria-label="Booking progress">
+          <li class="is-active" data-progress-step="1"><span>1</span><small>Stay</small></li>
+          <li data-progress-step="2"><span>2</span><small>Dates</small></li>
+          <li data-progress-step="3"><span>3</span><small>Details</small></li>
+          <li data-progress-step="4"><span>4</span><small>Review</small></li>
+          <li data-progress-step="5"><span>5</span><small>Done</small></li>
+        </ol>
+
+        <div class="booking-step" data-step="1">
+          <span class="section-eyebrow">Step 1 of 5</span>
+          <h2 class="section-title">Choose <em>Accommodation</em></h2>
+          <div class="field-group">
+            <label class="field-label" for="booking-accommodation">Select Villa or Suite</label>
+            <select class="field-input" id="booking-accommodation">
+              <option value="1">Beachfront Villa — ₱14,500 / night</option>
+              <option value="2">Treetop Canopy Suite — ₱9,800 / night</option>
+              <option value="3">Forest Hideaway Loft — ₱11,200 / night</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-step" data-step="2" style="display: none">
+          <span class="section-eyebrow">Step 2 of 5</span>
+          <h2 class="section-title">Select <em>Dates &amp; Guests</em></h2>
+          <div class="grid-2 booking-modal-fields">
+            <div class="field-group">
+              <label class="field-label" for="booking-checkin">Check-in</label>
+              <input type="date" class="field-input" id="booking-checkin" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="booking-checkout">Check-out</label>
+              <input type="date" class="field-input" id="booking-checkout" required />
+            </div>
+            <div class="field-group booking-modal-fields__guests">
+              <label class="field-label" for="booking-guests">Guests</label>
+              <select class="field-input" id="booking-guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-step" data-step="3" style="display: none">
+          <span class="section-eyebrow">Step 3 of 5</span>
+          <h2 class="section-title">Guest <em>Information</em></h2>
+          <div class="grid-2 booking-modal-fields">
+            <div class="field-group">
+              <label class="field-label" for="booking-first-name">First Name</label>
+              <input
+                type="text"
+                class="field-input"
+                id="booking-first-name"
+                placeholder="Alex"
+                required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="booking-last-name">Last Name</label>
+              <input
+                type="text"
+                class="field-input"
+                id="booking-last-name"
+                placeholder="Takahashi"
+                required />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="booking-email">Email Address</label>
+            <input
+              type="email"
+              class="field-input"
+              id="booking-email"
+              placeholder="alex@wanderlust.com"
+              required />
+          </div>
+        </div>
+
+        <div class="booking-step" data-step="4" style="display: none">
+          <span class="section-eyebrow">Step 4 of 5</span>
+          <h2 class="section-title">Review <em>Reservation</em></h2>
+          <div class="booking-review-card">
+            <p><strong>Accommodation</strong><span id="booking-summary-accommodation">Beachfront Villa</span></p>
+            <p><strong>Dates</strong><span id="booking-summary-dates">Select your stay dates</span></p>
+            <p><strong>Guests</strong><span id="booking-summary-guests">2 guests</span></p>
+            <p><strong>Rate per night</strong><span id="booking-summary-rate">₱14,500</span></p>
+            <p class="booking-review-card__total"><strong>Estimated stay total</strong><span id="booking-summary-total">Select dates to see total</span></p>
+          </div>
+        </div>
+
+        <div class="booking-step" data-step="5" style="display: none">
+          <span class="section-eyebrow">Step 5 of 5 — Confirmed</span>
+          <h2 class="section-title" style="color: var(--color-forest)">
+            Booking <em>Confirmed!</em>
+          </h2>
+          <p style="margin-bottom: 1rem">
+            Thank you for choosing Trogon's Perch. Your reservation reference
+            number is:
+          </p>
+          <div
+            style="
+              background: var(--color-forest-pale);
+              color: var(--color-forest);
+              font-family: var(--font-serif);
+              font-size: 1.5rem;
+              font-weight: 700;
+              text-align: center;
+              padding: 1rem;
+              border-radius: var(--radius-md);
+              margin-bottom: 1.5rem;
+            "
+            id="booking-ref-number">
+            TP-SIARGAO-849201
+          </div>
+        </div>
+
+        <div class="booking-modal-actions">
+          <button
+            class="btn btn-outline"
+            id="booking-prev-btn"
+            style="display: none">
+            Back
+          </button>
+          <button class="btn btn-primary" id="booking-next-btn">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"></script>
+    <script src="assets/js/global.js?v=20261207a"></script>
+    <script src="assets/js/booking-auth.js"></script>
+    <script src="assets/js/booking.js"></script>
+    <script src="assets/js/public-room-catalog.js?v=20261202b"></script>
+    <script src="assets/js/amenities-carousel.js?v=20261123c"></script>
+    <script src="assets/js/animations.js?v=20261122d"></script>
+    <script src="assets/js/form-validation.js?v=20261202a"></script>
+    <script src="assets/js/site-footer.js?v=20261125c"></script>
+</body>
+</html>

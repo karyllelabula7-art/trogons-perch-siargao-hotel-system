@@ -1,0 +1,222 @@
+/* ============================================================
+   TROGON'S PERCH — NAVBAR USER AVATAR BUTTON STYLES
+   Appended to navbar.css — user account pill & dropdown
+   ============================================================ */
+
+/* ── User Avatar Pill ────────────────────────────────────── */
+.nav-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(31, 61, 46, 0.08);
+  border: 1.5px solid rgba(31, 61, 46, 0.35);
+  border-radius: 50px;
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  transition: background 0.22s, border-color 0.22s, transform 0.18s;
+  color: inherit;
+  height: 42px;
+}
+.nav-user-btn:hover {
+  background: rgba(31, 61, 46, 0.15);
+  border-color: rgba(31, 61, 46, 0.6);
+  transform: translateY(-1px);
+}
+.nav-user-btn:focus-visible {
+  outline: 3px solid rgba(184, 115, 58, 0.5);
+  outline-offset: 3px;
+}
+.nav-user-btn__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-forest, #1f3d2e), var(--color-forest-mid, #2d5a3d));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.nav-user-btn__avatar-wrap {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+}
+.nav-user-btn__avatar-wrap .nav-user-btn__avatar {
+  width: 100%;
+  height: 100%;
+}
+.nav-user-btn__avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nav-user-btn__unread-badge,
+.nav-user-message-count {
+  display: inline-flex;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  background: #b94b3b;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nav-user-btn__unread-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  z-index: 1;
+  min-width: 19px;
+  height: 19px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.nav-user-message-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border-color: transparent;
+}
+.nav-user-btn__unread-badge[hidden],
+.nav-user-message-count[hidden] {
+  display: none !important;
+}
+.nav-user-btn__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Caret */
+.nav-user-btn::after {
+  content: '▾';
+  font-size: 0.7rem;
+  margin-left: 0.1rem;
+  opacity: 0.7;
+}
+
+/* ── Dropdown Menu ───────────────────────────────────────── */
+.nav-user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 200px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+  padding: 0.5rem 0;
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-user-btn.is-open .nav-user-dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.nav-user-dropdown__header {
+  padding: 0.6rem 1rem 0.5rem;
+  border-bottom: 1px solid #f0ece5;
+  margin-bottom: 0.3rem;
+}
+.nav-user-dropdown__header strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+.nav-user-dropdown__header span {
+  font-size: 0.75rem;
+  color: #888;
+}
+.nav-user-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.83rem;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.nav-user-dropdown a:hover { background: #faf7f2; }
+.nav-user-dropdown a svg { flex-shrink: 0; opacity: 0.6; }
+.nav-user-dropdown .dropdown-divider {
+  height: 1px;
+  background: #f0ece5;
+  margin: 0.35rem 0;
+}
+.nav-user-dropdown .dropdown-logout {
+  color: #c0392b !important;
+}
+.nav-user-dropdown .dropdown-logout svg { opacity: 0.7; }
+
+/* ── Solid navbar override for avatar ───────────────────── */
+.is-solid .nav-user-btn {
+  border-color: rgba(31, 61, 46, 0.4);
+  color: #1a1a1a;
+}
+
+/* ── Mobile: hide avatar and show plain link ─────────────── */
+.mobile-nav-user-section {
+  padding: 0.5rem 1.25rem;
+  border-top: 1px solid rgba(31, 61, 46, 0.12);
+  margin-top: 0.25rem;
+}
+.mobile-nav-user-name {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-bottom: 0.3rem;
+}
+.mobile-nav-signout {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.5rem;
+  margin-top: 0.35rem;
+  border: 0;
+  border-top: 1px solid #f0ece5;
+  color: #b42318;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-nav-signout svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.mobile-nav-signout:hover {
+  color: #8f1d14;
+  background: #faf7f2;
+}
+.mobile-nav-signout:focus-visible {
+  outline: 2px solid rgba(184, 115, 58, 0.6);
+  outline-offset: 2px;
+}

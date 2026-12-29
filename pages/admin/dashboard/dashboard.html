@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live booking, food order, room inventory, and verified payment overview for Trogon's Perch.">
+  <title>Admin Dashboard | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <style>
+    .dashboard-live-state { margin: 14px 36px 0; color: #6b7a6f; font-size: 0.875rem; }
+    .dashboard-live-state.is-error { color: #9a2020; }
+    .dash-quick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 36px 0; }
+    .dash-quick-actions__title { margin-right: auto; color: #1a2a20; font: 500 17px var(--font-serif); }
+    .dash-action { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 15px; border: 1px solid #d7ddd7; border-radius: 9px; color: #244333; background: #fff; font-size: 0.8125rem; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s, transform .15s; }
+    .dash-action:hover { transform: translateY(-1px); border-color: #9caea0; background: #f7faf7; }
+    .dash-action:focus-visible, .dash-refresh:focus-visible, .dash-filter:focus-visible { outline: 3px solid #c8a96e; outline-offset: 2px; }
+    .dash-action svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .dash-stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 18px 36px 0; }
+    .dash-stat { display: flex; min-width: 0; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid #e8e4dc; border-radius: 14px; background: #fff; box-shadow: 0 2px 8px rgba(26,42,32,.035); }
+    .dash-stat__icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: #1b3a2a; background: #eaf1eb; }
+    .dash-stat__icon svg { width: 20px; height: 20px; }
+    .dash-stat__body { display: block; min-width: 0; }
+    .dash-stat__label { color: #6b7a6f; font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .dash-stat__value { display: block; margin-top: 7px; color: #1a2a20; font: 500 26px/1.1 var(--font-serif); overflow-wrap: anywhere; }
+    .dash-stat__hint { display: block; margin-top: 6px; color: #86918a; font-size: 0.75rem; line-height: 1.45; }
+    .dash-table-panel { margin: 20px 36px 0; border: 1px solid #e8e4dc; border-radius: 14px; background: #fff; box-shadow: 0 2px 8px rgba(26,42,32,.035); overflow: hidden; }
+    .dash-table-panel:last-of-type { margin-bottom: 36px; }
+    .dash-table-panel__header { display: flex; min-height: 66px; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; }
+    .dash-table-panel__heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; }
+    .dash-table-panel__title { color: #1a2a20; font: 500 18px var(--font-serif); }
+    .dash-table-panel__header a { color: #1b3a2a; font-size: 0.8125rem; font-weight: 600; text-decoration: none; }
+    .dash-table-panel__header a:hover { text-decoration: underline; }
+    .dash-panel-state { margin: 0 20px 12px; color: #6b7a6f; font-size: 0.8125rem; }
+    .dash-panel-state.is-error { color: #9a2020; }
+    .dash-table-panel .data-empty { padding: 26px; color: #86918a; text-align: center; }
+    .dash-table-panel .admin-table { width: 100%; }
+    .dash-table-panel .admin-table--inventory { min-width: 620px; }
+    .dash-table-panel .admin-table--reservations { min-width: 920px; }
+    .dash-table-panel .admin-table--orders { min-width: 760px; }
+    .dash-filter { min-height: 36px; min-width: 165px; padding: 0 30px 0 11px; border: 1px solid #d9ded8; border-radius: 8px; color: #34493b; background: #fff; font: inherit; font-size: 0.8125rem; }
+    .dash-filter-dropdown { width: 165px; flex: 0 0 165px; }
+    .dash-refresh { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid #cdd5cf; border-radius: 8px; color: #1b3a2a; background: #fff; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+    .dash-refresh:hover { background: #f0f5f1; }
+    .dash-refresh:disabled { opacity: .6; cursor: wait; }
+    .dash-refresh svg { width: 15px; height: 15px; }
+    .dash-table-panel .admin-table td .status { white-space: nowrap; }
+    .dash-table-panel .admin-table td .status.confirmed, .dash-table-panel .admin-table td .status.checked_in { color: #1a5fa0; background: #e0eeff; }
+    .dash-table-panel .admin-table td .status.pending_payment, .dash-table-panel .admin-table td .status.pending_confirmation { color: #9a6020; background: #fdf0df; }
+    .dash-table-panel .admin-table td .status.expired { color: #626a64; background: #eceeeb; }
+    .dash-table-panel .admin-table td .status.published, .dash-table-panel .admin-table td .status.ready, .dash-table-panel .admin-table td .status.verified { color: #1a6640; background: #e3f5eb; }
+    .dash-table-panel .admin-table td .status.draft, .dash-table-panel .admin-table td .status.preparing, .dash-table-panel .admin-table td .status.pending, .dash-table-panel .admin-table td .status.pending_confirmation, .dash-table-panel .admin-table td .status.paid { color: #9a6020; background: #fdf0df; }
+    .dash-table-panel .admin-table td .status.archived { color: #626a64; background: #eceeeb; }
+    .dash-table-panel .admin-table td .status.cancelled, .dash-table-panel .admin-table td .status.failed { color: #9a2a2a; background: #fde8e8; }
+    .dash-table-panel .admin-table td .status.pending, .dash-table-panel .admin-table td .status.confirmed, .dash-table-panel .admin-table td .status.checked_in, .dash-table-panel .admin-table td .status.completed, .dash-table-panel .admin-table td .status.cancelled { text-transform: capitalize; }
+    .dash-cell-detail { display: block; margin-top: 4px; color: #86918a; font-size: 0.75rem; line-height: 1.4; }
+    .dash-order-items { max-width: 250px; line-height: 1.55; }
+    .dash-order-total { white-space: nowrap; font-weight: 600; }
+    .dash-table-panel .admin-table td a { color: #1b3a2a; font-weight: 600; text-decoration: none; }
+    .dash-table-panel .admin-table td a:hover { text-decoration: underline; }
+    .dash-table-panel .admin-table td a:focus-visible { outline: 2px solid #c8a96e; outline-offset: 2px; }
+    .dash-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 1100px) { .dash-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 992px) { .dash-quick-actions, .dash-stat-row { padding-right: 16px; padding-left: 16px; } .dash-table-panel { margin-right: 16px; margin-left: 16px; } .dashboard-live-state { margin-right: 16px; margin-left: 16px; } }
+    @media (max-width: 640px) { .page-heading .heading-actions { width: 100%; flex-wrap: wrap; flex-shrink: 1; justify-content: space-between; } .dash-quick-actions { align-items: stretch; } .dash-quick-actions__title { width: 100%; } .dash-action { flex: 1 1 145px; justify-content: center; } .dash-table-panel__header { align-items: flex-start; flex-direction: column; } .dash-table-panel__header--reservations { align-items: stretch; } .dash-filter-dropdown { width: 100%; flex-basis: auto; } .dash-filter { width: 100%; } }
+    @media (max-width: 480px) { .dash-stat-row { grid-template-columns: 1fr; } .dash-stat { padding: 15px; } }
+  </style>
+</head>
+<body class="admin-app admin-dashboard-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" data-current="dashboard"></aside>
+    <main class="admin-main">
+      <header class="page-heading">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p>Bookings, room availability, food orders, and verified revenue in one place.</p>
+        </div>
+        <div class="heading-actions">
+          <span id="dashboard-today"></span>
+          <span class="heading-user" id="admin-heading-user"></span>
+          <button type="button" class="dash-refresh" id="dashboard-refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.7 16a8 8 0 0 0 13.7 1.5L20 12M4 17v-5h5"/><path d="M19.3 8A8 8 0 0 0 5.6 6.5L4 12"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <p class="dashboard-live-state" id="admin-dashboard-state" role="status" aria-live="polite">Loading live dashboard data…</p>
+
+      <section class="dash-quick-actions" aria-label="Quick actions">
+        <h2 class="dash-quick-actions__title">Quick actions</h2>
+        <a class="dash-action" href="../reservations/reservations.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          Reservations
+        </a>
+        <a class="dash-action" href="../accommodations/accommodations.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9l9-6 9 6v11"/><path d="M7 20v-6h10v6M3 20h18"/></svg>
+          Rooms &amp; rates
+        </a>
+        <a class="dash-action" href="../availability/availability.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m8 15 2 2 4-4"/></svg>
+          Availability calendar
+        </a>
+        <a class="dash-action" href="../orders/orders.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-1 16H5L4 4Z"/><path d="M9 8a3 3 0 0 0 6 0"/></svg>
+          Food orders
+        </a>
+        <a class="dash-action" href="../messages/messages.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+          Guest messages
+        </a>
+      </section>
+
+      <section class="dash-stat-row" aria-label="Booking and revenue metrics">
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">All reservations</span><strong class="dash-stat__value" id="metric-all">—</strong><span class="dash-stat__hint">Every reservation status</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-6 9 6v11"/><path d="M7 20v-6h10v6M3 20h18"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Active bookings</span><strong class="dash-stat__value" id="metric-active">—</strong><span class="dash-stat__hint">Live holds, bookings awaiting admin approval, confirmed stays, and checked-in guests</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-6 9 6v11"/><path d="M7 20v-6h10v6M3 20h18"/><path d="M8 11h8"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Upcoming bookings</span><strong class="dash-stat__value" id="metric-upcoming">—</strong><span class="dash-stat__hint">Bookings awaiting admin approval, confirmed stays, and live holds checking in today or later</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Bookings awaiting payment</span><strong class="dash-stat__value" id="metric-pending">—</strong><span class="dash-stat__hint">Unexpired booking holds not yet paid</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Awaiting admin approval</span><strong class="dash-stat__value" id="metric-approval">—</strong><span class="dash-stat__hint">Review room and stay details; payment may be online or due at the property</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v4h14v-4"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Today's check-ins</span><strong class="dash-stat__value" id="metric-checkins">—</strong><span class="dash-stat__hint">Expected arrivals and guests already checked in</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m-5 5 5-5 5 5"/><path d="M5 7V3h14v4"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Today's check-outs</span><strong class="dash-stat__value" id="metric-checkouts">—</strong><span class="dash-stat__hint">Checked-in guests and completed stays due out today</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Completed stays</span><strong class="dash-stat__value" id="metric-completed">—</strong><span class="dash-stat__hint">Reservations checked out and completed</span></span>
+        </article>
+        <article class="dash-stat">
+          <span class="dash-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span class="dash-stat__body"><span class="dash-stat__label">Net verified revenue</span><strong class="dash-stat__value" id="metric-revenue">—</strong><span class="dash-stat__hint">All time · reservations and food orders, less verified refunds</span></span>
+        </article>
+      </section>
+
+      <section class="dash-table-panel" aria-labelledby="room-inventory-heading">
+        <div class="dash-table-panel__header">
+          <div class="dash-table-panel__heading">
+            <h2 class="dash-table-panel__title" id="room-inventory-heading">Room inventory</h2>
+            <a href="../accommodations/accommodations.html">Manage rooms, units &amp; rates</a>
+          </div>
+        </div>
+        <p id="admin-room-inventory-state" class="dash-panel-state" role="status" aria-live="polite">Loading published rooms…</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--inventory">
+            <caption class="dash-sr-only">Published room types, active unit counts, capacity, and current or next reservations</caption>
+            <thead>
+              <tr><th scope="col">Room type</th><th scope="col">Status</th><th scope="col">Capacity</th><th scope="col">Active units</th><th scope="col">Current / next stay</th></tr>
+            </thead>
+            <tbody id="admin-room-inventory">
+              <tr><td class="data-empty" colspan="5">Loading room inventory…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dash-table-panel" aria-labelledby="recent-reservations-heading">
+        <div class="dash-table-panel__header dash-table-panel__header--reservations">
+          <div class="dash-table-panel__heading">
+            <h2 class="dash-table-panel__title" id="recent-reservations-heading">Recent reservations</h2>
+            <a href="../reservations/reservations.html">View all reservations</a>
+          </div>
+          <div class="admin-contained-select dash-filter-dropdown" data-admin-contained-select data-label="Filter recent reservations by status" data-trigger-class="dash-filter">
+            <select class="dash-filter" id="dashboard-reservation-status">
+              <option value="">All statuses</option>
+              <option value="pending_payment">Pending payment</option>
+              <option value="pending_confirmation">Awaiting admin approval</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="checked_in">Checked in</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+        </div>
+        <p id="admin-recent-reservations-state" class="dash-panel-state" role="status" aria-live="polite">Loading reservations…</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--reservations">
+            <caption class="dash-sr-only">Most recent guest reservations</caption>
+            <thead>
+              <tr><th scope="col">Booking reference</th><th scope="col">Guest</th><th scope="col">Room / unit</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Status</th><th scope="col">Total</th></tr>
+            </thead>
+            <tbody id="admin-recent-reservations">
+              <tr><td class="data-empty" colspan="7">Loading reservations…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dash-table-panel" aria-labelledby="recent-orders-heading">
+        <div class="dash-table-panel__header">
+          <div class="dash-table-panel__heading">
+            <h2 class="dash-table-panel__title" id="recent-orders-heading">Recent food orders</h2>
+            <a href="../orders/orders.html">View all food orders</a>
+          </div>
+        </div>
+        <p id="admin-recent-orders-state" class="dash-panel-state" role="status" aria-live="polite">Loading food orders…</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--orders">
+            <caption class="dash-sr-only">Most recent submitted food orders</caption>
+            <thead>
+              <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">Fulfillment</th><th scope="col">Status / payment</th><th scope="col">Total</th></tr>
+            </thead>
+            <tbody id="admin-recent-orders">
+              <tr><td class="data-empty" colspan="6">Loading food orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/admin-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-contained-dropdowns.js?v=20261203a"></script>
+  <script src="../../../assets/js/admin-dashboard-data.js?v=20261202b"></script>
+  <script src="../../../assets/js/admin-room-inventory.js?v=20261202b"></script>
+</body>
+</html>

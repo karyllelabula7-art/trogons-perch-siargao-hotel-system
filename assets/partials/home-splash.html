@@ -1,0 +1,87 @@
+<section
+  class="home-splash"
+  id="home-splash"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="home-splash-title"
+  aria-describedby="home-splash-copy">
+  <a class="home-splash__brand" href="index.html" tabindex="-1" aria-label="Trogon's Perch home">
+    <img src="assets/images/logo.png" alt="" />
+    <span>Trogon's Perch</span>
+  </a>
+
+  <div class="home-splash__content">
+    <div class="home-splash__intro" id="home-splash-intro">
+      <p class="home-splash__eyebrow">Siargao Island &middot; Philippines</p>
+      <h1 id="home-splash-title">Your island<br /><em>escape awaits.</em></h1>
+      <p class="home-splash__copy" id="home-splash-copy">
+      Discover oceanfront stays, thoughtful island dining, and unhurried days at Trogon's Perch, Siargao.
+      </p>
+      <button class="home-splash__enter" id="home-splash-enter" type="button" tabindex="-1">
+        Explore the resort
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <p class="home-splash__account-prompt">
+        Don't have an account?
+        <a class="home-splash__register-link" href="pages/auth/register/register.html">Create an account</a>
+      </p>
+    </div>
+
+    <section class="home-splash__email" id="home-splash-email" aria-labelledby="home-splash-email-title" hidden>
+      <ol class="home-splash__progress" aria-label="Email verification progress">
+        <li class="is-current" id="home-email-step-email" aria-current="step">
+          <span class="home-splash__progress-number">01</span>
+          <span>Email</span>
+        </li>
+        <li id="home-email-step-code">
+          <span class="home-splash__progress-number">02</span>
+          <span>Verification</span>
+        </li>
+      </ol>
+      <p class="home-splash__email-kicker" id="home-email-kicker">YOUR RESORT PREVIEW</p>
+      <h2 id="home-splash-email-title">Explore Trogon's Perch</h2>
+      <p class="home-splash__email-copy" id="home-email-copy">
+        Enter your email and we'll send you a one-time code to unlock the resort preview.
+      </p>
+      <form id="home-email-form" novalidate>
+        <label for="home-email-address">Email address</label>
+        <div class="home-splash__email-row">
+          <input id="home-email-address" name="email" type="email" autocomplete="email" maxlength="180" required />
+          <button class="home-splash__enter" id="home-email-send" type="submit">Send code</button>
+        </div>
+      </form>
+      <form id="home-email-code-form" hidden novalidate>
+        <label for="home-email-code">6-digit code</label>
+        <div class="home-splash__email-row">
+          <input id="home-email-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+          <button class="home-splash__enter" id="home-email-verify" type="submit">Verify</button>
+        </div>
+      </form>
+      <div class="home-splash__verified-email" id="home-email-confirmed" hidden>
+        <span class="home-splash__verified-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m6.5 12.5 3.6 3.6 7.4-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="home-splash__verified-label">Verified email</span>
+          <span class="home-splash__verified-address" id="home-email-confirmed-address"></span>
+        </span>
+      </div>
+      <p class="home-splash__email-status" id="home-email-status" role="status" aria-live="polite"></p>
+      <div class="home-splash__email-actions" id="home-email-actions" hidden>
+        <a class="home-splash__email-link" id="home-email-account-link" href="#">Sign in</a>
+        <button class="home-splash__email-continue" id="home-email-continue" type="button">Continue to homepage</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="home-splash__footer">
+    <span>Siargao Island, Philippines <span aria-hidden="true">&middot;</span> A slower rhythm by the sea</span>
+    <button class="home-splash__skip" id="home-splash-skip" type="button" tabindex="-1">
+      <span>Skip Now</span>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Step 3: Enter guest contact details and arrival information for your Trogon's Perch reservation." />
+  <title>Step 3: Guest Information — Trogon's Perch Booking</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg?v=3" />
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d" />
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/navbar.css?v=20261208b" />
+  <link rel="stylesheet" href="../../../assets/css/nav-user.css?v=20261202b" />
+  <link rel="stylesheet" href="../../../assets/css/booking-flow.css?v=20261202c" />
+  <link rel="stylesheet" href="../../../assets/css/footer.css?v=20261123a" />
+</head>
+<body class="booking-page" data-booking-auth-required="true">
+
+  <!-- Site Luxury Navbar -->
+  <nav class="navbar is-transparent" data-transparent="true">
+    <div class="navbar-inner">
+      <a href="../../../index.html" class="navbar-brand">
+        <img src="../../../assets/images/logo.png" alt="Trogon's Perch Logo" class="navbar-brand__logo-img" />
+        <span class="navbar-brand__name">Trogon's Perch</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="../../../index.html" class="nav-link">Home</a></li>
+        <li><a href="../accommodations/accommodations.html" class="nav-link">Accommodations</a></li>
+        <li><a href="../experiences/experiences.html" class="nav-link">Experiences</a></li>
+        <li><a href="../gallery/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="../about/about.html" class="nav-link">About</a></li>
+        <li><a href="../contact/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="../../auth/login/login.html" class="btn-nav-login">Sign In</a>
+        <a href="step-1-dates.html" class="btn btn-outline btn-sm">Modify Stay</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Step Progress Indicator Bar -->
+  <div class="booking-progress-bar">
+    <div class="container">
+      <ul class="booking-progress-steps">
+        <li class="progress-step is-complete">
+          <span class="step-num-badge">&check;</span>
+          <span>Dates &amp; Guests</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step is-complete">
+          <span class="step-num-badge">&check;</span>
+          <span>Select Room</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step is-active">
+          <span class="step-num-badge">3</span>
+          <span>Guest Info</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step">
+          <span class="step-num-badge">4</span>
+          <span>Summary</span>
+        </li>
+        <span class="step-chevron">&rsaquo;</span>
+        <li class="progress-step">
+          <span class="step-num-badge">5</span>
+          <span>Confirmation</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <section class="section-pad" style="background-color: var(--color-beige); min-height: 75vh;">
+    <div class="container">
+      <span class="section-eyebrow">&bull; STEP 3 OF 5</span>
+      <h1 class="section-title">Guest Information</h1>
+      <p class="section-subtitle" style="margin-bottom: 2.5rem;">
+        Please fill out your contact details. This will be linked to your reservation confirmation and check-in QR code.
+      </p>
+
+      <div class="booking-layout-grid">
+        <div class="booking-card-box">
+          <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-forest-dark); margin-bottom: 1.5rem;">
+            Primary Guest Details
+          </h3>
+
+          <div class="auth-form">
+            <div class="booking-field-grid">
+              <div class="field-group">
+                <label class="field-label">FIRST NAME</label>
+                <input type="text" id="guest-first-name" class="field-input" autocomplete="given-name" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label">LAST NAME</label>
+                <input type="text" id="guest-last-name" class="field-input" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <div class="booking-field-grid">
+              <div class="field-group">
+                <label class="field-label">EMAIL ADDRESS</label>
+                <input type="email" id="guest-email" class="field-input" autocomplete="email" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label">PHONE NUMBER</label>
+                <input type="tel" id="guest-phone" class="field-input" autocomplete="tel" required />
+              </div>
+            </div>
+
+            <div class="booking-field-grid">
+              <div class="field-group">
+                <label class="field-label" for="guest-country">COUNTRY OF RESIDENCE</label>
+                <select id="guest-country" class="field-input" required>
+                  <option value="">Select country</option>
+                  <option value="Philippines">Philippines</option>
+                  <option value="Germany">Germany</option>
+                  <option value="United States">United States</option>
+                  <option value="Australia">Australia</option>
+                  <option value="France">France</option>
+                  <option value="Japan">Japan</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="guest-date-of-birth">DATE OF BIRTH (OPTIONAL)</label>
+                <input type="date" id="guest-date-of-birth" class="field-input" autocomplete="bday" />
+              </div>
+            </div>
+
+            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--color-forest-dark); margin-top: 2rem; margin-bottom: 1.25rem;">
+              Special Accommodations &amp; Arrival
+            </h3>
+
+            <div class="field-group">
+              <label class="field-label">ARRIVAL / DEPARTURE TIMES</label>
+              <p id="booking-guest-times" style="font-size:.875rem;color:var(--color-text-muted);">Choose times in Step 1.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">SPECIAL REQUESTS</label>
+              <textarea id="guest-special-requests" class="field-input" maxlength="2000" style="height: 100px; padding-top: 0.875rem;" placeholder="Add any requests for your stay."></textarea>
+            </div>
+
+            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--color-forest-dark); margin-top: 2rem; margin-bottom: 1.25rem;">
+              Optional Luxury Add-ons
+            </h3>
+
+            <div class="booking-transfer-option" style="background-color: var(--color-cream); border-radius: 12px; padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(22, 40, 28, 0.1);">
+              <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
+                <input type="checkbox" id="guest-airport-transfer" style="width: 18px; height: 18px; margin-top: 3px; accent-color: var(--color-forest);" />
+                <div>
+                  <div style="font-size: 0.9rem; font-weight: 600; color: var(--color-forest-dark);">Private Sayak Airport (IAO) Transfer</div>
+                  <div style="font-size: 0.78125rem; color: var(--color-text-muted);">Air-conditioned private vehicle directly to Trogon's Perch deck.</div>
+                </div>
+              </div>
+              <span id="guest-transfer-price" style="font-weight: 700; color: var(--color-forest); font-size: 0.95rem;">+ ₱2,500</span>
+            </div>
+
+            <div class="booking-terms-row" style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.8125rem; color: var(--color-text-muted);">
+              <input type="checkbox" id="booking-terms-accepted" style="accent-color: var(--color-forest);" required />
+              <span>I agree to the Trogon's Perch <a href="../../legal/terms-of-service.html" style="color: var(--color-forest); text-decoration: underline;">Cancellation Policy</a> and resort rules.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Summary Card -->
+        <aside class="sidebar-summary-card">
+          <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-forest-dark); margin-bottom: 1.25rem;">
+            Summary
+          </h3>
+
+          <div style="border-bottom: 1px solid rgba(22, 40, 28, 0.08); padding-bottom: 1rem; margin-bottom: 1rem;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--color-copper); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem;">DESTINATION SANCTUARY</div>
+            <div id="booking-summary-room-name" style="font-size: 1.125rem; font-weight: 600; color: var(--color-forest-dark); margin: 0.25rem 0;">Room selected in Step 2</div>
+            <div style="font-size: 0.8125rem; color: var(--color-text-muted);"><span id="booking-summary-dates">Selected stay dates</span> &bull; <span id="booking-summary-guests">Guest count</span></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; border-bottom: 1px solid rgba(22, 40, 28, 0.08); padding-bottom: 1rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
+            <div style="display: flex; justify-content: space-between; color: var(--color-text-muted);">
+              <span>Room Subtotal</span>
+              <span id="booking-summary-subtotal" style="font-weight: 600; color: var(--color-forest-dark);">₱72,500</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--color-text-muted);">
+              <span>Airport Transfer</span>
+              <span id="booking-summary-transfer" style="font-weight: 600; color: var(--color-forest-dark);">₱2,500</span>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem;">
+            <span style="font-size: 0.9375rem; font-weight: 600; color: var(--color-forest-dark);">Estimated total incl. 5% levy</span>
+            <span id="booking-summary-pre-tax-total" style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--color-forest);">₱75,000</span>
+          </div>
+
+          <a href="step-4-summary.html" id="booking-step3-continue" class="btn btn-primary" style="width: 100%; justify-content: center; text-align: center; border-radius: 50px; padding: 0.9rem 1.5rem; font-weight: 600;">
+            Continue to Summary &rarr;
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Site Footer -->
+  <div data-site-footer="full"></div>
+
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/global.js?v=20261207a"></script>
+  <script src="../../../assets/js/booking-auth.js?v=20261123a"></script>
+  <script src="../../../assets/js/booking-flow.js?v=20261207a"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../../../assets/js/animations.js?v=20261122d"></script>
+  <script src="../../../assets/js/site-footer.js?v=20261125c"></script>
+</body>
+</html>

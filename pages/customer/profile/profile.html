@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage the personal details on your Trogon's Perch guest account.">
+  <title>My Profile | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/dashboard.css?v=20261202b">
+</head>
+<body class="customer-app">
+  <div class="customer-shell">
+    <aside class="customer-sidebar" id="customer-sidebar" data-current="profile"></aside>
+    <main class="customer-main">
+      <div class="customer-page">
+        <header class="customer-page-heading">
+          <div>
+            <h1>My Profile</h1>
+            <p>Update the contact details used for your account and future reservations.</p>
+          </div>
+        </header>
+
+        <form id="customer-profile-form" class="customer-panel profile-card">
+          <div class="profile-banner">
+            <span class="customer-avatar profile-avatar" aria-hidden="true">
+              <img id="profile-image" alt="" hidden>
+              <span id="profile-initials">—</span>
+            </span>
+            <div class="profile-summary">
+              <strong id="profile-name">Loading profile…</strong>
+              <small id="profile-email"></small>
+              <em id="profile-member-since"></em>
+            </div>
+            <div class="profile-photo-controls">
+              <button class="customer-button is-small" id="profile-image-button" type="button">Change photo</button>
+              <input id="profile-image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <small>JPG, PNG, or WebP · up to 5 MB</small>
+            </div>
+          </div>
+
+          <div class="customer-form-grid">
+            <label class="customer-field">First name
+              <input name="first_name" type="text" maxlength="80" autocomplete="given-name" required>
+            </label>
+            <label class="customer-field">Last name
+              <input name="last_name" type="text" maxlength="80" autocomplete="family-name" required>
+            </label>
+            <label class="customer-field">Email address
+              <input name="email" type="email" maxlength="180" autocomplete="email" required>
+            </label>
+            <label class="customer-field">Phone number
+              <input name="phone" type="tel" maxlength="30" autocomplete="tel">
+            </label>
+          </div>
+
+          <div class="profile-actions">
+            <span class="saved-note" id="profile-status" role="status" aria-live="polite"></span>
+            <div class="profile-action-buttons">
+              <a class="customer-button" href="../settings/settings.html">Account settings</a>
+              <button class="customer-button is-primary" type="submit">Save Profile</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/customer-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/customer-profile.js?v=20261202b"></script>
+</body>
+</html>

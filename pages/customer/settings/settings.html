@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account Settings | Trogon's Perch</title>
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <link rel="stylesheet" href="../../../assets/css/dashboard.css?v=20261202b">
+</head>
+<body class="customer-app">
+  <div class="customer-shell">
+    <aside class="customer-sidebar" id="customer-sidebar" data-current="settings"></aside>
+    <main class="customer-main">
+      <div class="customer-page">
+        <header class="customer-page-heading">
+          <div><h1>Account Settings</h1><p>Manage your sign-in and communication preferences</p></div>
+        </header>
+        <div class="profile-layout">
+          <section class="customer-panel profile-card">
+            <h2>Sign-in &amp; Security</h2>
+            <form id="change-password-form">
+              <label class="customer-field" style="margin-top:16px">
+                Email Address
+                <input type="email" id="settings-email" data-user-email readonly>
+              </label>
+              <label class="customer-field" style="margin-top:12px">
+                Current Password
+                <input type="password" name="current_password" autocomplete="current-password" required>
+              </label>
+              <label class="customer-field" style="margin-top:12px">
+                New Password
+                <input type="password" name="new_password" autocomplete="new-password" minlength="8" maxlength="72" required>
+              </label>
+              <label class="customer-field" style="margin-top:12px">
+                Confirm New Password
+                <input type="password" name="confirm_password" autocomplete="new-password" minlength="8" maxlength="72" required>
+              </label>
+              <p id="password-change-message" role="status" aria-live="polite"></p>
+              <button type="submit" class="customer-button is-primary" style="margin-top:16px">Update Password</button>
+            </form>
+            <p style="margin-top:12px">Forgot your current password? <a href="../../auth/forgot-password/forgot-password.html">Reset it by email</a>.</p>
+          </section>
+          <section class="customer-panel notification-card">
+            <h2>Communication Preferences</h2>
+            <form id="communication-preferences-form">
+              <div class="preference-row"><span><strong>Email booking updates</strong><small>Reservation confirmations and changes</small></span><label class="customer-switch"><input type="checkbox" name="email_booking_updates"><span></span></label></div>
+              <div class="preference-row"><span><strong>Email offers and guides</strong><small>Optional resort news and travel inspiration</small></span><label class="customer-switch"><input type="checkbox" name="email_offers"><span></span></label></div>
+              <div class="preference-row"><span><strong>SMS alerts</strong><small>Optional time-sensitive messages</small></span><label class="customer-switch"><input type="checkbox" name="sms_alerts"><span></span></label></div>
+              <p class="settings-note">Your choices are saved to your account. Email or SMS delivery requires the resort's messaging service to be configured. In-app booking, order, and message updates remain available in your account.</p>
+              <div class="settings-preference-actions">
+                <p id="preferences-message" class="saved-note" role="status" aria-live="polite"></p>
+                <button type="submit" class="customer-button is-primary" disabled>Save Preferences</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+  <script src="../../../assets/js/customer-shell.js?v=20261203a"></script>
+  <script src="../../../assets/js/customer-settings.js?v=20261202a"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../../../assets/js/animations.js"></script>
+</body>
+</html>

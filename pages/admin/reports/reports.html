@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Real transaction-based food order and room reservation data report.">
+  <title>Foods &amp; Room Reservations Report | Trogon's Perch</title>
+  <link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/global.css?v=20261122d">
+  <link rel="stylesheet" href="../../../assets/css/admin.css?v=20261203d">
+  <link rel="stylesheet" href="../../../assets/css/toast-notifications.css?v=20261202a">
+  <style>
+    .admin-report-page .report-actions { flex-wrap: wrap; gap: 9px; }
+    .admin-report-page .report-state { margin: 14px 36px 0; color: #68796d; font-size: .8125rem; }
+    .admin-report-page .report-state.is-error { color: #9a2020; }
+    .admin-report-page .report-summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px 36px 0;
+    }
+    .admin-report-page .report-metric {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid #e2e7e1;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(26, 42, 32, .035);
+    }
+    .admin-report-page .report-metric small {
+      display: block;
+      color: #68796d;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .admin-report-page .report-metric strong {
+      display: block;
+      margin-top: 8px;
+      color: #1c3e2b;
+      font: 500 1.65rem/1.1 var(--font-serif);
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-report-page .report-metric p {
+      margin-top: 8px;
+      color: #75827a;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+    .admin-report-page .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px 36px 0;
+    }
+    .admin-report-page .report-panel {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #e2e7e1;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(26, 42, 32, .04);
+    }
+    .admin-report-page .report-panel__heading {
+      padding: 15px 18px 12px;
+      border-bottom: 1px solid #edf0ec;
+    }
+    .admin-report-page .report-panel__heading h2 {
+      color: #1a2a20;
+      font: 500 1.12rem var(--font-serif);
+    }
+    .admin-report-page .report-panel__heading p {
+      margin-top: 4px;
+      color: #75827a;
+      font-size: .74rem;
+      line-height: 1.45;
+    }
+    .admin-report-page .report-chart {
+      display: grid;
+      min-height: 230px;
+      grid-template-columns: none;
+      grid-auto-columns: minmax(52px, 1fr);
+      grid-auto-flow: column;
+      align-items: end;
+      gap: 12px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .admin-report-page .report-chart__month {
+      display: grid;
+      min-width: 0;
+      height: 100%;
+      grid-template-rows: auto 1fr auto;
+      justify-items: center;
+      gap: 7px;
+      color: #65756a;
+      font-size: .68rem;
+      text-align: center;
+    }
+    .admin-report-page .report-chart__value {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .admin-report-page .report-chart__track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      border-bottom: 1px solid #e6ece5;
+    }
+    .admin-report-page .report-chart__bar {
+      display: block;
+      width: 34%;
+      max-width: 22px;
+      min-height: 2px;
+      height: var(--report-bar-height);
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, #759d82, #1d5035);
+    }
+    .admin-report-page .report-chart__bar.is-food {
+      background: linear-gradient(180deg, #d7b77d, #9a7041);
+    }
+    .admin-report-page .report-status {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 18px;
+    }
+    .admin-report-page .report-status__group {
+      padding: 14px;
+      border: 1px solid #e6ebe5;
+      border-radius: 11px;
+      background: #fafbf9;
+    }
+    .admin-report-page .report-status__group h3 {
+      color: #1c3e2b;
+      font: 600 .82rem var(--font-sans);
+    }
+    .admin-report-page .report-status__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 9px;
+      color: #65756a;
+      font-size: .76rem;
+    }
+    .admin-report-page .report-status__row strong {
+      color: #1c3e2b;
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-report-page .report-ranking {
+      display: grid;
+      gap: 13px;
+      padding: 18px;
+    }
+    .admin-report-page .report-ranking__label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      color: #4e6254;
+      font-size: .8rem;
+    }
+    .admin-report-page .report-ranking__label strong {
+      color: #1c3e2b;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .admin-report-page .report-ranking__track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf1ec;
+    }
+    .admin-report-page .report-ranking__fill {
+      display: block;
+      height: 100%;
+      min-width: 2px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #1d5035, #7e9d80);
+    }
+    .admin-report-page .report-ranking__row:nth-child(even) .report-ranking__fill {
+      background: linear-gradient(90deg, #947044, #d2b47b);
+    }
+    .admin-report-page .report-empty {
+      display: grid;
+      min-height: 110px;
+      grid-column: 1 / -1;
+      place-items: center;
+      padding: 18px;
+      color: #75827a;
+      font-size: .82rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .admin-report-page .report-transactions {
+      margin: 18px 36px 0;
+    }
+    .admin-report-page .report-transactions .admin-table-wrap {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .admin-report-page .report-transactions .report-panel__heading {
+      padding: 15px 18px 12px;
+    }
+    .admin-report-page .report-transaction-table {
+      min-width: 1280px;
+    }
+    .admin-report-page .report-transaction-table td {
+      overflow-wrap: anywhere;
+    }
+    .admin-report-page .report-transaction-type {
+      color: #1c3e2b;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .admin-report-page .report-transaction-empty {
+      padding: 24px !important;
+      color: #86918a !important;
+      text-align: center;
+    }
+    .admin-report-page .report-note {
+      margin: 14px 36px 32px;
+      padding: 13px 16px;
+      border: 1px solid #e5e9e1;
+      border-radius: 11px;
+      color: #647568;
+      background: #f8faf7;
+      font-size: .76rem;
+      line-height: 1.6;
+    }
+    .admin-report-page .report-note strong { color: #34493b; }
+    .admin-report-page .print-report-header,
+    .admin-report-page .print-report-layout,
+    .admin-report-page .print-report-footer { display: none; }
+    @media (max-width: 1120px) {
+      .admin-report-page .report-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 992px) {
+      .admin-report-page .report-summary,
+      .admin-report-page .report-grid {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+      .admin-report-page .report-transactions {
+        margin-right: 16px;
+        margin-left: 16px;
+      }
+      .admin-report-page .report-state,
+      .admin-report-page .report-note {
+        margin-right: 16px;
+        margin-left: 16px;
+      }
+    }
+    @media (max-width: 680px) {
+      .admin-report-page .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .admin-report-page .report-grid { grid-template-columns: 1fr; }
+      .admin-report-page .report-metric { padding: 14px; }
+      .admin-report-page .report-metric strong { font-size: 1.45rem; }
+      .admin-report-page .report-status { grid-template-columns: 1fr; }
+    }
+    @media print {
+      html, body, .admin-app, .admin-shell, .admin-main {
+        min-height: 0;
+        width: auto;
+        background: #fff !important;
+      }
+      body { color: #1a2a20; font-size: 6pt; print-color-adjust: exact; }
+      .admin-shell { display: block; width: auto; }
+      .admin-sidebar, .admin-mobile-header, .admin-sidebar-backdrop,
+      .screen-report-layout { display: none !important; }
+      .admin-main {
+        display: flex;
+        box-sizing: border-box;
+        height: 198mm;
+        min-height: 0;
+        flex-direction: column;
+        padding: 3mm;
+        margin: 0;
+        border: 1px solid #d5ddd6;
+        overflow: hidden;
+      }
+      .admin-report-page .print-report-header {
+        display: grid;
+        flex-shrink: 0;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px 8px;
+        margin-bottom: 3px;
+        padding-bottom: 3px;
+        border-bottom: 2px solid #1d5035;
+      }
+      .admin-report-page .print-report-brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .admin-report-page .print-report-brand img {
+        width: 9mm;
+        height: 9mm;
+        padding: 2px;
+        border: 1px solid #dce5dc;
+        border-radius: 50%;
+      }
+      .admin-report-page .print-report-brand strong {
+        display: block;
+        color: #1d5035;
+        font: 600 10pt/1.1 var(--font-serif);
+      }
+      .admin-report-page .print-report-brand small {
+        display: block;
+        margin-top: 1px;
+        color: #647568;
+        font-size: 5pt;
+        letter-spacing: .12em;
+      }
+      .admin-report-page .print-report-title { text-align: right; }
+      .admin-report-page .print-report-title h1 {
+        color: #1d5035;
+        font: 600 11pt/1.1 var(--font-serif);
+      }
+      .admin-report-page .print-report-title p {
+        margin-top: 1px;
+        color: #647568;
+        font-size: 5pt;
+      }
+      .admin-report-page .print-report-meta {
+        display: flex;
+        justify-content: space-between;
+        grid-column: 1 / -1;
+        padding: 3px 6px;
+        border: 1px solid #dce5dc;
+        background: #f7faf7;
+      }
+      .admin-report-page .print-report-meta span {
+        display: block;
+        color: #647568;
+        font-size: 4.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .admin-report-page .print-report-meta strong { font-size: 6pt; }
+      .admin-report-page .print-report-layout {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+        padding-top: 2mm;
+        overflow: hidden;
+      }
+      .admin-report-page .print-summary {
+        display: grid;
+        flex-shrink: 0;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 3mm;
+        margin-bottom: 3mm;
+      }
+      .admin-report-page .print-summary article {
+        padding: 3mm;
+        border: 1px solid #dce5dc;
+        border-radius: 4px;
+        background: #fff;
+      }
+      .admin-report-page .print-summary span {
+        display: block;
+        color: #647568;
+        font-size: 4.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .admin-report-page .print-summary strong {
+        display: block;
+        margin-top: 1mm;
+        color: #1d5035;
+        font: 600 10pt/1 var(--font-serif);
+      }
+      .admin-report-page .print-summary small {
+        display: block;
+        margin-top: 1mm;
+        color: #647568;
+        font-size: 4.5pt;
+      }
+      .admin-report-page .print-analytics {
+        display: grid;
+        min-height: 0;
+        flex: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 3mm;
+      }
+      .admin-report-page .print-panel {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        padding: 3mm;
+        border: 1px solid #d5ddd6;
+        border-radius: 4px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .admin-report-page .print-panel h2 {
+        margin: 0;
+        padding-bottom: 1mm;
+        border-bottom: 1px solid #d5ddd6;
+        color: #1d5035;
+        font: 600 9pt/1.1 var(--font-serif);
+      }
+      .admin-report-page .print-panel p {
+        margin: 1mm 0 0;
+        color: #647568;
+        font-size: 5pt;
+      }
+      .admin-report-page .print-chart {
+        display: grid;
+        min-height: 0;
+        flex: 1;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: end;
+        gap: 2mm;
+        padding-top: 2mm;
+      }
+      .admin-report-page .print-chart__month {
+        display: grid;
+        min-width: 0;
+        height: 100%;
+        grid-template-rows: 1fr auto;
+        justify-items: center;
+        gap: 1mm;
+        color: #647568;
+        font-size: 4.5pt;
+        text-align: center;
+      }
+      .admin-report-page .print-chart__bars {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 1mm;
+        border-bottom: 1px solid #dce5dc;
+      }
+      .admin-report-page .print-chart__bar {
+        width: 28%;
+        min-height: 1mm;
+        height: var(--print-bar-height);
+        border-radius: 2px 2px 0 0;
+        background: #1d5035;
+      }
+      .admin-report-page .print-chart__bar.is-food { background: #b88746; }
+      .admin-report-page .print-status-grid {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2mm;
+        align-content: center;
+      }
+      .admin-report-page .print-status-grid article {
+        padding: 2mm;
+        border: 1px solid #e0e6e0;
+        border-radius: 3px;
+        text-align: center;
+      }
+      .admin-report-page .print-status-grid span {
+        display: block;
+        color: #647568;
+        font-size: 5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .admin-report-page .print-status-grid strong {
+        display: block;
+        margin-top: 1mm;
+        color: #1d5035;
+        font: 600 13pt/1 var(--font-serif);
+      }
+      .admin-report-page .print-ranking {
+        display: grid;
+        flex: 1;
+        align-content: center;
+        gap: 2mm;
+        margin: 0;
+        padding: 2mm 0 0;
+        list-style: none;
+      }
+      .admin-report-page .print-ranking li {
+        display: flex;
+        justify-content: space-between;
+        gap: 3mm;
+        padding: 1.5mm 0;
+        border-bottom: 1px dotted #dce5dc;
+        font-size: 5.5pt;
+      }
+      .admin-report-page .print-ranking strong { color: #1d5035; }
+      .admin-report-page .print-report-footer {
+        display: block;
+        flex-shrink: 0;
+        margin-top: 2mm;
+        padding-top: 1mm;
+        border-top: 1px solid #d9e0da;
+        color: #647568;
+        font-size: 4pt;
+      }
+
+      @page { size: A3 portrait; margin: 7mm; }
+      html, body, .admin-app, .admin-shell, .admin-main {
+        min-height: 0;
+        width: auto;
+        background: #fff !important;
+      }
+      body { font-size: 7pt; }
+      .admin-main {
+        width: 100%;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        overflow: visible;
+      }
+      .admin-report-page .print-report-header {
+        gap: 6px 12px;
+        margin-bottom: 11px;
+        padding-bottom: 9px;
+        border-bottom: 2px solid #1d5035;
+      }
+      .admin-report-page .print-report-brand img {
+        width: 16mm;
+        height: 16mm;
+        padding: 3px;
+      }
+      .admin-report-page .print-report-brand strong {
+        font: 600 14pt/1.2 var(--font-serif);
+      }
+      .admin-report-page .print-report-brand small {
+        font-size: 6pt;
+      }
+      .admin-report-page .print-report-title h1 {
+        font: 600 17pt/1.15 var(--font-serif);
+      }
+      .admin-report-page .print-report-title p {
+        font-size: 6.5pt;
+      }
+      .admin-report-page .print-report-meta {
+        padding: 7px 10px;
+      }
+      .admin-report-page .print-report-meta span {
+        font-size: 5.5pt;
+      }
+      .admin-report-page .print-report-meta strong {
+        font-size: 8pt;
+      }
+      .admin-report-page .print-report-layout {
+        display: block;
+        padding-top: 0;
+        overflow: visible;
+      }
+      .admin-report-page .print-summary {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 11px;
+      }
+      .admin-report-page .print-summary article {
+        padding: 10px 11px;
+        border-radius: 4px;
+      }
+      .admin-report-page .print-summary article:nth-child(5) {
+        display: none;
+      }
+      .admin-report-page .print-summary span {
+        font-size: 6pt;
+      }
+      .admin-report-page .print-summary strong {
+        margin-top: 4px;
+        font-size: 15pt;
+      }
+      .admin-report-page .print-summary small {
+        margin-top: 3px;
+        font-size: 6pt;
+      }
+      .admin-report-page .print-analytics {
+        display: grid;
+        flex: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        gap: 9px;
+      }
+      .admin-report-page .print-panel {
+        padding: 8px 10px;
+        border-radius: 4px;
+        overflow: visible;
+      }
+      .admin-report-page .print-panel h2 {
+        padding-bottom: 5px;
+        font-size: 10pt;
+      }
+      .admin-report-page .print-panel p {
+        margin-top: 3px;
+        font-size: 6.5pt;
+      }
+      .admin-report-page .print-chart {
+        height: 135px;
+        min-height: 135px;
+        flex: none;
+        gap: 7px;
+        padding-top: 10px;
+      }
+      .admin-report-page .print-chart__month {
+        font-size: 6.5pt;
+      }
+      .admin-report-page .print-status-grid {
+        min-height: 135px;
+        flex: none;
+        gap: 8px;
+      }
+      .admin-report-page .print-status-grid article {
+        padding: 8px 6px;
+      }
+      .admin-report-page .print-status-grid span {
+        font-size: 6pt;
+      }
+      .admin-report-page .print-status-grid strong {
+        margin-top: 4px;
+        font-size: 12pt;
+      }
+      .admin-report-page .print-ranking {
+        min-height: 135px;
+        flex: none;
+        gap: 5px;
+        padding-top: 8px;
+      }
+      .admin-report-page .print-ranking li {
+        padding: 4px 0;
+        font-size: 6.5pt;
+      }
+      .admin-report-page .print-table-panel {
+        min-width: 0;
+        margin: 0;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+      .admin-report-page .print-table-panel h2 {
+        margin-bottom: 5px;
+        padding: 4px 6px;
+        border-left: 2px solid #b88746;
+        border-bottom: 1px solid #dce5dc;
+        background: #f5f8f5;
+        color: #1d5035;
+        font: 600 8pt/1.2 var(--font-serif);
+      }
+      .admin-report-page .print-data-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-variant-numeric: tabular-nums;
+      }
+      .admin-report-page .print-data-table th {
+        padding: 3px 4px;
+        border: 1px solid #d2ded5;
+        color: #fff;
+        background: #1d5035 !important;
+        font-size: 5pt;
+        font-weight: 700;
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: .025em;
+      }
+      .admin-report-page .print-data-table td {
+        padding: 3px 4px;
+        border: 1px solid #dce5de;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+        font-size: 5pt;
+        line-height: 1.15;
+      }
+      .admin-report-page .print-data-table tr:nth-child(even) td {
+        background: #f3f7f3 !important;
+      }
+      .admin-report-page .print-transaction-table th:nth-child(1),
+      .admin-report-page .print-transaction-table td:nth-child(1) { width: 7%; }
+      .admin-report-page .print-transaction-table th:nth-child(2),
+      .admin-report-page .print-transaction-table td:nth-child(2) { width: 11%; }
+      .admin-report-page .print-transaction-table th:nth-child(3),
+      .admin-report-page .print-transaction-table td:nth-child(3) { width: 12%; }
+      .admin-report-page .print-transaction-table th:nth-child(4),
+      .admin-report-page .print-transaction-table td:nth-child(4) { width: 12%; }
+      .admin-report-page .print-transaction-table th:nth-child(5),
+      .admin-report-page .print-transaction-table td:nth-child(5) { width: 24%; }
+      .admin-report-page .print-transaction-table th:nth-child(6),
+      .admin-report-page .print-transaction-table td:nth-child(6) { width: 12%; }
+      .admin-report-page .print-transaction-table th:nth-child(7),
+      .admin-report-page .print-transaction-table td:nth-child(7) { width: 8%; }
+      .admin-report-page .print-transaction-table th:nth-child(8),
+      .admin-report-page .print-transaction-table td:nth-child(8) { width: 6%; }
+      .admin-report-page .print-transaction-table th:nth-child(9),
+      .admin-report-page .print-transaction-table td:nth-child(9) { width: 8%; }
+      .admin-report-page .print-data-table .print-empty-cell {
+        padding: 3px;
+        color: #647568;
+        text-align: center;
+      }
+      .admin-report-page .print-report-footer {
+        margin-top: 10px;
+        padding-top: 7px;
+        font-size: 6pt;
+      }
+      .admin-report-page .print-analytics {
+        display: none !important;
+      }
+      .admin-report-page .print-summary {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin: 0 0 8px;
+      }
+      .admin-report-page .print-summary article {
+        min-width: 0;
+        padding: 8px 7px;
+        border: 1px solid #dce5dc;
+        border-radius: 6px;
+        background: #f7faf7 !important;
+      }
+      .admin-report-page .print-summary article:nth-child(5) {
+        display: block !important;
+      }
+      .admin-report-page .print-summary span {
+        display: block;
+        color: #647568;
+        font-size: 9pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .admin-report-page .print-summary strong {
+        display: block;
+        margin-top: 3px;
+        color: #1d5035;
+        font: 600 20pt/1.1 var(--font-serif);
+      }
+      .admin-report-page .print-summary small {
+        display: block;
+        margin-top: 1px;
+        color: #647568;
+        font-size: 7pt;
+        line-height: 1.25;
+      }
+      .admin-report-page .admin-main {
+        display: flex;
+        height: 406mm;
+        min-height: 0;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .admin-report-page .print-report-layout {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 5px;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .admin-report-page .print-summary { flex-shrink: 0; }
+      .admin-report-page .print-report-header {
+        flex-shrink: 0;
+        margin-bottom: 5px;
+        padding-bottom: 4px;
+      }
+      .admin-report-page .print-report-brand img {
+        width: 14mm;
+        height: 14mm;
+        padding: 1.5px;
+      }
+      .admin-report-page .print-report-brand strong {
+        font-size: 13pt;
+      }
+      .admin-report-page .print-report-brand small {
+        font-size: 7pt;
+      }
+      .admin-report-page .print-report-title h1 {
+        font-size: 17pt;
+      }
+      .admin-report-page .print-report-title p {
+        font-size: 8pt;
+      }
+      .admin-report-page .print-report-meta {
+        padding: 5px 7px;
+      }
+      .admin-report-page .print-report-meta span {
+        font-size: 8pt;
+      }
+      .admin-report-page .print-report-meta strong {
+        font-size: 10pt;
+      }
+      .admin-report-page .print-table-panel {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+        width: 100%;
+        overflow: hidden;
+      }
+      .admin-report-page .print-table-panel h2 {
+        flex-shrink: 0;
+        margin-bottom: 4px;
+        padding: 4px 6px;
+        font-size: 12pt;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .admin-report-page .print-data-table th {
+        padding: 6px 6px;
+        font-size: 10pt;
+      }
+      .admin-report-page .print-data-table td {
+        padding: 8px 6px;
+        font-size: 12pt;
+        line-height: 1.2;
+      }
+      .admin-report-page .print-transaction-table {
+        height: 0;
+        min-height: 0;
+        flex: 1;
+      }
+      .admin-report-page .print-data-table .print-empty-cell {
+        padding: 8px;
+        font-size: 8pt;
+      }
+      .admin-report-page .print-report-footer {
+        margin-top: 3px;
+        padding-top: 3px;
+        font-size: 6pt;
+      }
+      .admin-report-page .print-data-table thead {
+        display: table-header-group;
+      }
+      .admin-report-page .print-data-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="admin-app admin-report-page">
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="admin-sidebar" data-current="reports"></aside>
+  <main class="admin-main">
+    <header class="print-report-header">
+      <div class="print-report-brand">
+        <img src="../../../assets/images/logo.svg" alt="">
+        <div><strong>Trogon's Perch</strong><small>DATA REPORT</small></div>
+      </div>
+      <div class="print-report-title">
+        <h1>Foods &amp; Room Reservations Report</h1>
+        <p>Real transaction-based booking and revenue summary</p>
+      </div>
+      <div class="print-report-meta">
+        <div><span>Reporting period</span><strong id="print-report-period">Loading…</strong></div>
+        <div><span>Prepared</span><strong id="print-generated-at">Loading…</strong></div>
+        <div><span>Time zone</span><strong>Asia/Manila</strong></div>
+      </div>
+    </header>
+
+    <div class="screen-report-layout" id="screen-report-layout">
+      <header class="page-heading">
+        <div>
+          <h1>Foods &amp; Room Reservations</h1>
+          <p>Professional data report based on real guest transactions.</p>
+        </div>
+        <div class="heading-actions report-actions">
+          <span class="control-pill" id="report-period-label">Loading reporting period…</span>
+          <button class="admin-button button-outline" id="print-report-btn" type="button" disabled>Print / Save PDF</button>
+          <button class="admin-button button-primary" id="export-report-btn" type="button" disabled>Export CSV</button>
+        </div>
+      </header>
+
+      <p class="report-state" id="report-state" role="status" aria-live="polite">Loading real transaction data…</p>
+
+      <section class="report-summary" aria-label="Report summary">
+        <article class="report-metric">
+          <small>Room reservations</small>
+          <strong id="room-reservation-count">—</strong>
+          <p>All room bookings in the report history.</p>
+        </article>
+        <article class="report-metric">
+          <small>Room revenue</small>
+          <strong id="room-revenue">—</strong>
+          <p>Verified room payments less refunds across all records.</p>
+        </article>
+        <article class="report-metric">
+          <small>Food orders</small>
+          <strong id="food-order-count">—</strong>
+          <p>All food orders in the report history.</p>
+        </article>
+        <article class="report-metric">
+          <small>Food revenue</small>
+          <strong id="food-revenue">—</strong>
+          <p>Verified food totals less refunds across all records.</p>
+        </article>
+        <article class="report-metric">
+          <small>Overall revenue</small>
+          <strong id="overall-revenue">—</strong>
+          <p>Combined verified revenue across all records.</p>
+        </article>
+      </section>
+
+      <section class="report-grid" aria-label="Data report analytics">
+        <article class="report-panel">
+          <header class="report-panel__heading">
+            <h2>Monthly bookings</h2>
+            <p>Green: room reservations · gold: food orders.</p>
+          </header>
+          <div class="report-chart" id="report-monthly-chart" role="img" aria-label="Monthly room reservations and food orders"></div>
+        </article>
+        <article class="report-panel">
+          <header class="report-panel__heading">
+            <h2>Booking status summary</h2>
+            <p>Current transaction status for rooms and foods.</p>
+          </header>
+          <div class="report-status" id="report-status-summary"></div>
+        </article>
+        <article class="report-panel">
+          <header class="report-panel__heading">
+            <h2>Most booked rooms</h2>
+            <p>Room types with the highest booking count.</p>
+          </header>
+          <div class="report-ranking" id="report-popular-rooms"></div>
+        </article>
+        <article class="report-panel">
+          <header class="report-panel__heading">
+            <h2>Most ordered foods</h2>
+            <p>Food items with the highest ordered quantity.</p>
+          </header>
+          <div class="report-ranking" id="report-popular-foods"></div>
+        </article>
+      </section>
+
+      <section class="report-transactions" aria-label="All room and food transactions">
+        <article class="report-panel">
+          <header class="report-panel__heading">
+            <h2>All Room &amp; Food Transactions</h2>
+            <p>Room reservations and food orders, newest first.</p>
+          </header>
+          <div class="admin-table-wrap">
+            <table class="admin-table res-table admin-table--wide report-transaction-table">
+              <caption class="admin-sr-only">Room reservation and food order details, newest first</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Type</th><th scope="col">Reference</th><th scope="col">Guest / Customer</th>
+                  <th scope="col">Room</th><th scope="col">Food Items</th><th scope="col">Stay / Created</th>
+                  <th scope="col">Status</th><th scope="col">Total</th><th scope="col">Net paid / Payment</th>
+                </tr>
+              </thead>
+              <tbody id="report-transaction-rows">
+                <tr><td class="report-transaction-empty" colspan="9">Loading transactions…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <p class="report-note">
+        <strong>Report basis:</strong>
+        This report uses actual room reservations and food orders. Revenue counts verified room payments minus verified room refunds,
+        plus verified food totals minus verified food refunds. It includes all records to date in Asia/Manila time.
+      </p>
+    </div>
+
+    <section class="print-report-layout" aria-label="Printable data report">
+      <section class="print-summary" aria-label="Print summary">
+        <article><span>Room reservations</span><strong id="print-room-count">—</strong><small>All recorded bookings</small></article>
+        <article><span>Room revenue</span><strong id="print-room-revenue">—</strong><small>Verified net payments</small></article>
+        <article><span>Food orders</span><strong id="print-food-count">—</strong><small>All recorded orders</small></article>
+        <article><span>Food revenue</span><strong id="print-food-revenue">—</strong><small>Verified net totals</small></article>
+        <article><span>Overall revenue</span><strong id="print-overall-revenue">—</strong><small>Combined verified revenue</small></article>
+      </section>
+
+      <div class="print-analytics">
+        <section class="print-panel">
+          <h2>Monthly bookings</h2>
+          <p>Green: room reservations · gold: food orders.</p>
+          <div class="print-chart" id="print-monthly-chart"></div>
+        </section>
+        <section class="print-panel">
+          <h2>Booking status summary</h2>
+          <p>Room and food transaction status counts.</p>
+          <div class="print-status-grid" id="print-status-grid"></div>
+        </section>
+        <section class="print-panel">
+          <h2>Most booked rooms</h2>
+          <p>Highest room booking count.</p>
+          <ul class="print-ranking" id="print-popular-rooms"></ul>
+        </section>
+        <section class="print-panel">
+          <h2>Most ordered foods</h2>
+          <p>Highest food order quantity.</p>
+          <ul class="print-ranking" id="print-popular-foods"></ul>
+        </section>
+      </div>
+
+      <section class="print-table-panel print-transaction-table-panel">
+        <h2>Latest 12 Room &amp; Food Transactions</h2>
+        <table class="print-data-table print-transaction-table">
+          <thead>
+            <tr>
+              <th>Type</th><th>Reference</th><th>Guest / Customer</th><th>Room</th><th>Food Items</th>
+              <th>Stay / Created</th><th>Status</th><th>Total</th><th>Net paid / Payment</th>
+            </tr>
+          </thead>
+          <tbody id="print-transaction-rows">
+            <tr><td class="print-empty-cell" colspan="9">Loading transactions…</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <footer class="print-report-footer">
+      Source: actual room reservation and food order transaction records. Overall verified revenue:
+      <strong id="print-overall-revenue-footer">—</strong>.
+    </footer>
+  </main>
+</div>
+<script src="../../../assets/js/toast-notifications.js?v=20261202a"></script>
+<script src="../../../assets/js/admin-shell.js?v=20261214a"></script>
+<script src="../../../assets/js/admin-reports-data.js?v=20261217d-linked-orders"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\backend\\python_api\\.venv\\Scripts\\python.exe",
+  "python-envs.pythonProjects": [
+    {
+      "path": "backend/python_api",
+      "envManager": "ms-python.python:venv",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
+}
